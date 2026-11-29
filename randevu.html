@@ -31,7 +31,7 @@
 </style>
 </head>
 <body>
-<header><div class="kap"><h1 id="baslik">Randevu talebi</h1><p>Talebinizi bırakın, size dönüş yapılsın</p></div></header>
+<header><div class="kap"><h1 id="baslik">Randevu talebi</h1><p id="altBaslik">Talebinizi bırakın, size dönüş yapılsın</p></div></header>
 <main>
 <p id="yukleniyor" class="soluk">Yükleniyor…</p>
 <div id="bulunamadi" class="hata" hidden>Bu bağlantı şu an kullanılamıyor. İşletmeyle doğrudan iletişime geçebilirsiniz.</div>
@@ -128,6 +128,7 @@
     if (b.tur === 'saha_hizmeti') { $('adresAlani').hidden = false; $('kvkkAdres').hidden = false; }
     if (b.otomatik) {
       otomatik = true;
+      $('altBaslik').textContent = 'Boş bir saati seçin, randevunuz hemen onaylansın';
       $('bilgi').innerHTML = 'Günü seçin ve boş bir saati seçin: <strong>randevunuz hemen onaylanır</strong>. Saat seçmezseniz talebiniz işletmeye iletilir ve işletme sizinle iletişime geçer.';
     }
     (b.hizmetler || []).forEach(function (h) {
