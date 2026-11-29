@@ -37,7 +37,7 @@
 <div id="bulunamadi" class="hata" hidden>Bu bağlantı şu an kullanılamıyor. İşletmeyle doğrudan iletişime geçebilirsiniz.</div>
 
 <form id="form" hidden novalidate>
-  <div class="kutu soluk">Bu bir <strong>randevu değil, talep</strong> formudur. Günü seçince dolu ve boş saatleri görürsünüz; boş bir saati seçin. İşletme talebinizi onaylayıp sizinle iletişime geçer.</div>
+  <div class="kutu soluk" id="bilgi">Bu bir <strong>randevu değil, talep</strong> formudur. Günü seçince dolu ve boş saatleri görürsünüz; boş bir saati seçin. İşletme talebinizi onaylayıp sizinle iletişime geçer.</div>
 
   <label for="hizmet">Hizmet (isteğe bağlı)</label>
   <select id="hizmet"><option value="">Henüz karar vermedim</option></select>
@@ -82,6 +82,7 @@
   <button type="submit" id="gonder">Talebi gönder</button>
 </form>
 
+<div id="randevuTamam" class="tamam" hidden role="status"><strong>Randevunuz onaylandı.</strong><br><span id="randevuZamani"></span><br>Değiştirmek ya da iptal etmek için işletmeyle iletişime geçin.</div>
 <div id="tamam" class="tamam" hidden role="status"><strong>Talebiniz alındı.</strong><br>İşletme talebinizi onaylamak için sizinle telefonla ya da WhatsApp'tan iletişime geçecek. Randevunuz bu aşamada kesinleşmemiştir.</div>
 </main>
 <footer><nav><a href="gizlilik.html">Gizlilik</a><a href="destek.html">Destek</a></nav></footer>
@@ -125,8 +126,14 @@
     $('baslik').textContent = b.ad;
     $('isletmeAdi').textContent = b.ad;
     if (b.tur === 'saha_hizmeti') { $('adresAlani').hidden = false; $('kvkkAdres').hidden = false; }
+    if (b.otomatik) {
+      otomatik = true;
+      $('bilgi').innerHTML = 'Günü seçin ve boş bir saati seçin: <strong>randevunuz hemen onaylanır</strong>. Saat seçmezseniz talebiniz işletmeye iletilir ve işletme sizinle iletişime geçer.';
+    }
     (b.hizmetler || []).forEach(function (h) {
-      var o = document.createElement('option'); o.value = h.id; o.textContent = h.ad; $('hizmet').appendChild(o);
+      var o = document.createElement('option'); o.value = h.id;
+      o.textContent = h.ad + (h.sure ? ' · ' + h.sure + ' dk' : '') + (h.fiyat > 0 ? ' · ' + Number(h.fiyat).toLocaleString('tr-TR') + ' ₺' : '');
+      $('hizmet').appendChild(o);
     });
     tumCalisan = b.calisanlar || []; kisitli = b.kisitli || {};
     calisanlariCiz();
@@ -139,7 +146,7 @@
   });
 
   // Çalışan düğmeleri seçilen hizmete göre daralır: işletme bir hizmeti yalnız belirli kişilere bağladıysa (kisitli) yalnız onlar görünür.
-  var tumCalisan = [], kisitli = {};
+  var tumCalisan = [], kisitli = {}, otomatik = false;
   function calisanlariCiz() {
     var h = $('hizmet').value, cs = document.querySelector('input[name=calisan]:checked'), onceki = cs ? cs.value : '';
     var liste = tumCalisan.filter(function (c) { return !h || !kisitli[h] || kisitli[h].indexOf(c.id) >= 0; });
@@ -229,6 +236,11 @@
       p_kvkk: $('kvkk').checked, p_tuzak: $('web').value, p_adres: $('adres').value || null, p_personel: (document.querySelector('input[name=calisan]:checked') || {}).value || null
     }).then(function (s) {
       if (s === 'tamam') { $('form').hidden = true; $('tamam').hidden = false; window.scrollTo(0, 0); return; }
+      if (s === 'randevu') {
+        var g = $('gun').value.split('-');
+        $('randevuZamani').textContent = g[2] + '.' + g[1] + '.' + g[0] + ' · ' + (saatSecim ? saatSecim.value : '');
+        $('form').hidden = true; $('randevuTamam').hidden = false; window.scrollTo(0, 0); return;
+      }
       hata.textContent = MESAJ[s] || 'Talep gönderilemedi. Tekrar deneyin.'; hata.hidden = false; $('gonder').disabled = false;
     }).catch(function () {
       hata.textContent = 'Talep gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'; hata.hidden = false; $('gonder').disabled = false;
