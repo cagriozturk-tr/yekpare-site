@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Mesaj izni">
+<meta property="og:description" content="Kampanya ve fırsat mesajları almak isteyip istemediğinizi belirtin.">
+<meta property="og:type" content="website">
+<title>Mesaj izni</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+  .buyuk { font-size:22px; font-weight:700; margin:4px 0; }
+  button { font:inherit; font-weight:700; width:100%; margin-top:14px; padding:16px; border:0; border-radius:12px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .evet { background:var(--marka); color:#fff; }
+  .hayir { background:var(--yuzey); color:var(--metin); border:1px solid var(--cizgi); }
+  .hata { background:#FCEBEB; color:#A32D2D; border-radius:12px; padding:12px 16px; margin:16px 0; }
+  .tamam { background:#EAF3DE; color:#3B6D11; border-radius:12px; padding:16px; margin:16px 0; }
+  .bilgi { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:16px; margin:16px 0; }
+  header p { color:#fff; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><div class="kap"><h1 id="baslik">Mesaj izni</h1><p>Kampanya ve fırsat mesajları almak ister misiniz?</p></div></header>
+<main>
+<p id="yukleniyor" class="soluk">Yükleniyor…</p>
+<div id="gecersiz" class="hata" hidden>Bu bağlantı geçerli değil. İşletmeyle doğrudan iletişime geçebilirsiniz.</div>
+
+<div id="icerik" hidden>
+  <div class="bilgi">
+    <div class="buyuk" id="selam"></div>
+    <p><strong id="isletme">İşletme</strong>, size zaman zaman kampanya ve fırsat mesajları (örneğin boş saat, indirim) göndermek istiyor. Bu mesajlar yalnızca siz kabul ederseniz gönderilir ve istediğiniz zaman vazgeçebilirsiniz.</p>
+    <p class="soluk">Randevu onayı, hatırlatma ve değişiklik mesajları bu seçime bağlı değildir. Kişisel verileriniz hakkında <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>'na bakabilirsiniz.</p>
+  </div>
+  <div id="durumNotu" class="kutu soluk" hidden></div>
+  <button type="button" class="evet" id="evet">Evet, mesaj almak istiyorum</button>
+  <button type="button" class="hayir" id="hayir">Hayır, mesaj almak istemiyorum</button>
+</div>
+
+<div id="hata" class="hata" hidden role="alert"></div>
+<div id="sonuc" class="tamam" hidden role="status"></div>
+</main>
+<footer><nav><a href="gizlilik.html">Gizlilik</a><a href="destek.html">Destek</a></nav></footer>
+
+<script>
+(function () {
+  // Herkese açık anahtar (publishable): yalnız izin_bilgi ve izin_cevapla işlevlerine erişir; tablolar kapalıdır.
+  var API = 'https://vvrsmicxkakfoprihorp.supabase.co/rest/v1/rpc/';
+  var ANAHTAR = 'sb_publishable_Tdrenv1t7daOEJEUpsHXzg_zGshYREZ';
+  var kod = (new URLSearchParams(location.search).get('k') || '').toLowerCase().trim();
+  var $ = function (id) { return document.getElementById(id); };
+
+  function cagir(ad, govde) {
+    return fetch(API + ad, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + ANAHTAR },
+      body: JSON.stringify(govde)
+    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function gizle() { ['yukleniyor', 'gecersiz', 'icerik', 'hata', 'sonuc'].forEach(function (i) { $(i).hidden = true; }); }
+  function mesaj(id, metin) { gizle(); $(id).textContent = metin; $(id).hidden = false; window.scrollTo(0, 0); }
+
+  if (!/^[0-9a-f]{20}$/.test(kod)) { mesaj('gecersiz', 'Bu bağlantı geçerli değil. İşletmeyle doğrudan iletişime geçebilirsiniz.'); return; }
+
+  cagir('izin_bilgi', { p_kod: kod }).then(function (b) {
+    if (!b) { mesaj('gecersiz', 'Bu bağlantı geçerli değil. İşletmeyle doğrudan iletişime geçebilirsiniz.'); return; }
+    document.title = b.isletme + ' · Mesaj izni';
+    $('baslik').textContent = b.isletme;
+    $('isletme').textContent = b.isletme;
+    $('selam').textContent = 'Merhaba ' + (b.ad || '');
+    if (b.izin) {
+      var n = $('durumNotu'); n.hidden = false;
+      n.textContent = 'Şu an mesaj almayı kabul etmiş görünüyorsunuz. Vazgeçmek için aşağıdaki ikinci düğmeye dokunun.';
+    }
+    gizle(); $('icerik').hidden = false;
+  }).catch(function () { mesaj('hata', 'Sayfa şu an açılamadı. Bağlantınızı kontrol edip tekrar deneyin.'); });
+
+  function gonder(evet) {
+    $('evet').disabled = true; $('hayir').disabled = true;
+    cagir('izin_cevapla', { p_kod: kod, p_evet: evet }).then(function (s) {
+      if (s === 'tamam') {
+        mesaj('sonuc', evet ? 'Teşekkürler, tercihiniz kaydedildi. İstediğiniz zaman “dur” yazarak ya da bu bağlantıdan vazgeçebilirsiniz.' : 'Tamamdır, size kampanya ve fırsat mesajı gönderilmeyecek. Randevu onay ve hatırlatma mesajları etkilenmez.');
+      } else {
+        mesaj('hata', 'İşlem tamamlanamadı. Lütfen işletmeyle iletişime geçin.');
+      }
+    }).catch(function () {
+      mesaj('hata', 'İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.');
+    });
+  }
+  $('evet').addEventListener('click', function () { gonder(true); });
+  $('hayir').addEventListener('click', function () { gonder(false); });
+})();
+</script>
+</body>
+</html>

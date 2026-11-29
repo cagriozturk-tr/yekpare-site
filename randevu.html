@@ -77,6 +77,7 @@
   <div class="tuzak" aria-hidden="true"><label for="web">Web sitesi</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
 
   <label class="onay"><input type="checkbox" id="kvkk"><span>Adımın, telefonumun <span id="kvkkAdres" hidden>ve adresimin </span>randevu talebime dönüş yapılması amacıyla <strong id="isletmeAdi">işletme</strong> ile paylaşılmasını kabul ediyorum. Ayrıntı için <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>.</span></label>
+  <label class="onay"><input type="checkbox" id="iletiIzni"><span><em>İsteğe bağlı:</em> <strong class="isletmeAdi2">işletme</strong> bana kampanya ve fırsat mesajları (örn. boş saat, indirim) gönderebilir. İstediğim zaman “dur” yazarak vazgeçebilirim. Randevu onayı ve hatırlatma mesajları bu seçime bağlı değildir.</span></label>
 
   <div id="hata" class="hata" hidden role="alert"></div>
   <button type="submit" id="gonder">Talebi gönder</button>
@@ -125,6 +126,7 @@
     document.title = b.ad + ' · Randevu talebi';
     $('baslik').textContent = b.ad;
     $('isletmeAdi').textContent = b.ad;
+    document.querySelectorAll('.isletmeAdi2').forEach(function (e) { e.textContent = b.ad; });
     if (b.tur === 'saha_hizmeti') { $('adresAlani').hidden = false; $('kvkkAdres').hidden = false; }
     if (b.otomatik) {
       otomatik = true;
@@ -234,7 +236,7 @@
     cagir('online_talep_gonder', {
       p_ad: salon, p_hizmet: $('hizmet').value || null, p_musteri_ad: $('ad').value, p_telefon: $('telefon').value,
       p_gun: $('gun').value || null, p_dilim: 'farketmez', p_saat: saatSecim && saatSecim.value ? saatSecim.value : null, p_not: $('not').value || null,
-      p_kvkk: $('kvkk').checked, p_tuzak: $('web').value, p_adres: $('adres').value || null, p_personel: (document.querySelector('input[name=calisan]:checked') || {}).value || null
+      p_kvkk: $('kvkk').checked, p_ileti_izni: $('iletiIzni').checked, p_tuzak: $('web').value, p_adres: $('adres').value || null, p_personel: (document.querySelector('input[name=calisan]:checked') || {}).value || null
     }).then(function (s) {
       if (s === 'tamam') { $('form').hidden = true; $('tamam').hidden = false; window.scrollTo(0, 0); return; }
       if (s === 'randevu') {
