@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<header><div class="kap"><h1>Gizlilik Politikası</h1><p>Yekpare · Son güncelleme: 29 Ekim 2026</p></div></header>
+<header><div class="kap"><h1>Gizlilik Politikası</h1><p>Yekpare · Son güncelleme: 7 Kasım 2026</p></div></header>
 <main>
 <p>Yekpare, küçük işletmelerin müşterilerini, randevularını ve kasasını tek yerde tutmasını sağlayan bir mobil uygulamadır. Bu metin, uygulamayı kullanırken hangi verilerin neden işlendiğini, kimlerle paylaşıldığını ve haklarınızı sade bir dille anlatır.</p>
 
@@ -20,10 +20,15 @@
 <table>
 <tr><th>Veri</th><th>Nereden gelir</th><th>Ne için</th></tr>
 <tr><td>E-posta adresi, şifre (şifrelenmiş saklanır), ad</td><td>Kayıt olurken siz girersiniz</td><td>Hesabınızı açmak, giriş ve doğrulama kodu göndermek</td></tr>
+<tr><td>Google veya Apple hesabınızın e-posta adresi ve adı</td><td>"Google ile devam et" ya da "Apple ile devam et"i seçerseniz hesabınızı sağlayan Google veya Apple iletir (Apple, e-postanızı gizlerseniz size özel bir yönlendirme adresi verebilir)</td><td>Şifre ve e-posta kodu olmadan giriş yapmak, hesabınızı açmak. Google ve Apple şifrenizi Yekpare'ye vermez</td></tr>
 <tr><td>İşletme adı, türü, ekip üyeleri ve rolleri</td><td>Siz girersiniz</td><td>Uygulamayı işletmenize göre kurmak, ekip yetkilerini uygulamak</td></tr>
 <tr><td>Müşteri kayıtları (ad, telefon, e-posta, not)</td><td>Siz girersiniz ya da rehberinizden seçersiniz</td><td>Müşteri listenizi tutmak</td></tr>
 <tr><td>Randevular, hizmetler, paketler</td><td>Siz girersiniz</td><td>Takvim, hatırlatma ve seans takibi</td></tr>
 <tr><td>Gelir, gider, alacak, borç ve ödeme kayıtları</td><td>Siz girersiniz</td><td>Kasa ve özetler (çalışan rolü bu kayıtları göremez)</td></tr>
+<tr><td>Personel kayıtları (ad, isteğe bağlı telefon) ve devam kaydı (gün gün geldi, yarım gün, izinli, mazeretli, gelmedi)</td><td>İşletme sahibi ya da yöneticisi girer</td><td>Çalışan listesini tutmak, randevuda sorumlu kişiyi göstermek ve işletmenin kendi devam takibi. Devam kaydını yalnız sahip ve yönetici görür; çalışan rolü görmez. Resmî puantaj ya da bordro değildir</td></tr>
+<tr><td>Stok kayıtları (malzeme adı, marka, miktar, tedarikçi adı ve telefonu)</td><td>Siz girersiniz</td><td>Malzeme takibi ve azalan stok uyarısı</td></tr>
+<tr><td>Online randevu talebi: ad soyad, telefon, istenen gün ve gün dilimi, isteğe bağlı not</td><td>İşletmenin paylaştığı bağlantıdaki formu dolduran kişi (müşteri) girer; hesap açmasına gerek yoktur</td><td>İşletmenin talebi görüp müşteriyle iletişime geçmesi. Talep randevu değildir; işletme onaylayana kadar takvime işlenmez</td></tr>
+<tr><td>Randevu onay bağlantısı: müşteriye özel rastgele kod, "Evet" ya da "Hayır" cevabı ve cevap zamanı</td><td>İşletmenin müşteriye gönderdiği mesajdaki bağlantıyı açan müşteri</td><td>Randevunun onaylanması ya da iptal edilmesi. Bağlantı yalnız o randevu için çalışır; randevu geçince ya da iptal edilince kapanır</td></tr>
 <tr><td>Cihaz takvimi (izninizle)</td><td>Telefonunuz</td><td>Randevularınızı telefon takviminize yazmak ve takvimdeki değişikliği uygulamaya almak</td></tr>
 <tr><td>Rehber (izninizle)</td><td>Telefonunuz</td><td>Yalnız <strong>sizin seçtiğiniz</strong> kişileri müşteri olarak eklemek</td></tr>
 <tr><td>Bildirim izni</td><td>Telefonunuz</td><td>Gün sonu özeti gibi yerel bildirimler</td></tr>
@@ -47,6 +52,8 @@
 <tr><th>Sağlayıcı</th><th>Ne için</th><th>Konum</th></tr>
 <tr><td>Supabase</td><td>Veritabanı ve hesap girişi (verilerin tamamı burada saklanır)</td><td>Frankfurt, Almanya (AB)</td></tr>
 <tr><td>Meta (WhatsApp Business Platform)</td><td><strong>Yalnızca</strong> işletmenin uygulamaya bağladığı WhatsApp hattı varsa: müşteri mesajlarının alınması ve gönderilmesi (mesaj metni, telefon numarası, gönderim durumu)</td><td>Meta altyapısı (AB dışı olabilir)</td></tr>
+<tr><td>Google (Google ile giriş) ve Apple (Apple ile giriş)</td><td><strong>Yalnızca</strong> bu girişi seçerseniz: kimliğinizin doğrulanması. Yekpare yalnız e-posta adresinizi ve adınızı alır; kişi, takvim ya da Drive gibi başka Google veya Apple verilerinize erişmez</td><td>ABD ve diğer ülkeler (Google ve Apple altyapısı)</td></tr>
+<tr><td>GitHub (GitHub Pages)</td><td>Müşteri sayfalarının (randevu talebi, randevu onayı) ve bu sayfaların barındırılması. Sayfayı açan kişinin IP adresi ve tarayıcı bilgisi GitHub'ın teknik kayıtlarında görülebilir; Yekpare bu kayıtlara erişmez</td><td>ABD ve diğer ülkeler (GitHub altyapısı)</td></tr>
 <tr><td>Resend</td><td>Doğrulama ve şifre sıfırlama kodu e-postalarının gönderimi (yalnızca e-posta adresiniz ve kod)</td><td>İrlanda (AB)</td></tr>
 </table>
 <p><strong>WhatsApp:</strong> Uygulamadaki “Hızlı mesaj” özelliği mesajı göndermez; hazır metinle telefonunuzdaki WhatsApp’ı açar, göndermek size kalır ve bu sırada Yekpare sunucularına mesaj gitmez. Yalnızca işletmenin isteğe bağlı olarak bağladığı WhatsApp Business hattında mesajlar Meta üzerinden Yekpare’ye iletilir ve işletmenin hesabında saklanır.</p>
@@ -54,7 +61,7 @@
 <p><strong>Yurt dışına aktarım:</strong> Sağlayıcılar Türkiye dışında (AB) bulunduğundan verileriniz yurt dışına aktarılmış olur. Aktarım, KVKK m.9 kapsamındaki yöntemlerle yapılır; bu yöntemler ve gereken bildirimler hukuki incelemeyle netleştirilmektedir. Sorularınız için iletişim adresimize yazabilirsiniz.</p>
 
 <h2>6. Ne kadar saklanır, nasıl silinir?</h2>
-<p>Verileriniz hesabınız açık olduğu sürece saklanır. Hesabınızı uygulamadan <strong>Hesap → Hesabımı sil</strong> ile silebilirsiniz; hesabınız ve yalnızca sizin olduğunuz işletmelerin tüm kayıtları (müşteriler, randevular, ödemeler) kalıcı olarak silinir. Başka üyelerin olduğu bir işletmenin tek sahibiyseniz önce sahipliği devretmeniz gerekir. Silme işlemi geri alınamaz. Teknik yedek kopyalar yedekleme döngüsü tamamlandığında silinmiş olur. Ayrıntı ve uygulamaya erişemeyenler için yol: <a href="hesap-silme.html">Hesap silme</a>.</p>
+<p>Verileriniz hesabınız açık olduğu sürece saklanır. Hesabınızı uygulamadan <strong>Hesap → Hesabımı sil</strong> ile silebilirsiniz; hesabınız ve yalnızca sizin olduğunuz işletmelerin tüm kayıtları (müşteriler, randevular, ödemeler) kalıcı olarak silinir. Başka üyelerin olduğu bir işletmenin tek sahibiyseniz önce sahipliği devretmeniz gerekir. Silme işlemi geri alınamaz. Online randevu talepleri ve onay cevapları işletmenin kayıtlarıyla birlikte tutulur ve işletme hesabı silindiğinde silinir; talebi bırakan kişi silinmesini istiyorsa ilgili işletmeye ya da iletişim adresimize başvurabilir. Teknik yedek kopyalar yedekleme döngüsü tamamlandığında silinmiş olur. Ayrıntı ve uygulamaya erişemeyenler için yol: <a href="hesap-silme.html">Hesap silme</a>.</p>
 
 <h2>7. Güvenlik</h2>
 <p>Bağlantılar şifreli (TLS) kurulur. Her işletmenin verisi satır düzeyinde yetkilendirmeyle diğer işletmelerden ayrılır; başka bir işletmenin verisine erişim veritabanı tarafından engellenir. Çalışan rolü para verilerine erişemez. Şifreler tek yönlü şifrelenerek saklanır. Hiçbir sistem tam güvenli değildir; bir ihlal olursa mevzuatın öngördüğü bildirimleri yaparız.</p>
@@ -64,6 +71,7 @@
 
 <h2>9. İşletme sahipleri için: müşterilerinizin verisi</h2>
 <p>Yekpare'ye girdiğiniz müşteri bilgilerinin veri sorumlusu sizsiniz. Müşterilerinize KVKK kapsamında aydınlatma yapmak, gereken yerde onay almak ve taleplerini karşılamak sizin yükümlülüğünüzdür. Biz bu verileri yalnızca sizin talimatınızla, hizmeti sunmak için saklarız ve başka amaçla kullanmayız. Rehberinizden aktarırken yalnızca işinizle ilgili kişileri seçmeniz gerekir; uygulama aile ve arkadaşlarınızı seçmemeniz için sizi uyarır.</p>
+<p><strong>Online randevu talebi ve onay bağlantısı:</strong> Bu bağlantıları müşterilerinize siz paylaşır ve gönderirsiniz. Talep formunu dolduran müşteri, adı ve telefonunun size iletilmesini formda onaylar. Müşterinize ayrıca aydınlatma yapmak, çalışanlarınızın devam kayıtlarını ve kişisel bilgilerini mevzuata uygun işlemek ve kayıtlarınızın (devam kaydına sağlık bilgisi, rapor ya da hastalık nedeni yazmadan) yalnızca gerekli ölçüde tutulmasını sağlamak sizin sorumluluğunuzdadır. Talep bırakan müşteriye pazarlama mesajı göndermek için ayrıca izin almanız gerekir; bu talep, yalnızca randevuya dönüş içindir.</p>
 
 <h2>10. Haklarınız</h2>
 <p>KVKK m.11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan üçüncü kişileri öğrenme, itiraz etme ve zarar hâlinde tazminat isteme haklarına sahipsiniz. Başvurunuzu <strong><a href="mailto:cagriozzturk@gmail.com">cagriozzturk@gmail.com</a></strong> adresine iletebilirsiniz; en geç 30 gün içinde yanıtlarız. Kendi hesabınızın verilerini uygulama içinden de düzeltebilir ve silebilirsiniz.</p>
