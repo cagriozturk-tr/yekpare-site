@@ -6,8 +6,32 @@
 <link rel="canonical" href="https://yekpare.xyz/planlar">
 <title>Yekpare — Planlar ve fiyatlar</title>
 <meta name="description" content="Yekpare planları ve tanıtım fiyatları. 30 gün ücretsiz deneyin; devam etmek isterseniz talebinizi bırakın, sizi arayalım.">
-<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://vvrsmicxkakfoprihorp.supabase.co" crossorigin>
 <style>
+/* stil.css burada satır içi: açılışta ayrı bir stil dosyası beklenmez (daha hızlı ilk görüntü). stil.css değişirse bu blok da güncellenmeli. */
+:root { color-scheme: light dark; --zemin:#F3F8FF; --yuzey:#fff; --metin:#0F1F3D; --ikinci:#4A5B78; --cizgi:rgba(15,31,61,.14); --marka:#2563FF; --uyari-z:#FAEEDA; --uyari:#854F0B; }
+@media (prefers-color-scheme: dark) { :root { --zemin:#0C1424; --yuzey:#142038; --metin:#EAF1FF; --ikinci:#A9B8D3; --cizgi:rgba(255,255,255,.16); --marka:#6CA6FF; --uyari-z:#412402; --uyari:#FAC775; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--zemin); color:var(--metin); font:17px/1.65 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+header { background:var(--marka); color:#fff; padding:28px 20px; }
+header .kap, main { max-width:760px; margin:0 auto; padding:0 20px; }
+header h1 { margin:0; font-size:26px; }
+header p { margin:4px 0 0; opacity:.9; }
+main { padding-top:24px; padding-bottom:56px; }
+h2 { font-size:20px; margin:32px 0 8px; }
+p, li { color:var(--metin); }
+.soluk { color:var(--ikinci); font-size:15px; }
+a { color:var(--marka); }
+table { width:100%; border-collapse:collapse; margin:12px 0; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:10px; overflow:hidden; font-size:15px; }
+th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--cizgi); }
+th { background:rgba(37,99,255,.08); }
+tr:last-child td { border-bottom:0; }
+.kutu { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:14px 16px; margin:16px 0; }
+.dikkat { background:var(--uyari-z); color:var(--uyari); border-radius:12px; padding:12px 16px; margin:16px 0; }
+nav a { margin-right:14px; }
+footer { color:var(--ikinci); font-size:14px; max-width:760px; margin:0 auto; padding:0 20px 40px; }
+
   .planlar { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0; }
   .plan { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:14px; padding:18px; }
   .plan h3 { margin:0 0 4px; font-size:19px; }
@@ -134,6 +158,7 @@
     $('hata').hidden = true;
     var btn = $('gonder');
     btn.disabled = true;
+    btn.textContent = 'Gönderiliyor…';
     fetch(API + 'plan_talep_gonder', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + ANAHTAR },
@@ -144,8 +169,8 @@
       })
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (s) {
       if (s === 'tamam') { $('form').hidden = true; $('tamam').hidden = false; window.scrollTo(0, 0); return; }
-      $('hata').textContent = MESAJ[s] || MESAJ.genel; $('hata').hidden = false; btn.disabled = false;
-    }).catch(function () { $('hata').textContent = MESAJ.genel; $('hata').hidden = false; btn.disabled = false; });
+      $('hata').textContent = MESAJ[s] || MESAJ.genel; $('hata').hidden = false; btn.disabled = false; btn.textContent = 'Talebimi gönder';
+    }).catch(function () { $('hata').textContent = MESAJ.genel; $('hata').hidden = false; btn.disabled = false; btn.textContent = 'Talebimi gönder'; });
   });
 })();
 </script>
