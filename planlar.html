@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://yekpare.xyz/planlar">
+<title>Yekpare — Planlar ve fiyatlar</title>
+<meta name="description" content="Yekpare planları ve tanıtım fiyatları. 30 gün ücretsiz deneyin; devam etmek isterseniz talebinizi bırakın, sizi arayalım.">
+<link rel="stylesheet" href="stil.css">
+<style>
+  .planlar { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0; }
+  .plan { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:14px; padding:18px; }
+  .plan h3 { margin:0 0 4px; font-size:19px; }
+  .plan .fiyat { font-size:30px; font-weight:800; margin:8px 0 0; letter-spacing:-.5px; }
+  .plan .fiyat small { font-size:15px; font-weight:600; color:var(--ikinci); }
+  .plan p { margin:6px 0 0; font-size:15px; color:var(--ikinci); }
+  label { display:block; font-weight:600; margin:16px 0 6px; }
+  input[type=text], input[type=tel], input[type=email], select, textarea { width:100%; font:inherit; padding:12px; border:1px solid var(--cizgi); border-radius:10px; background:var(--yuzey); color:var(--metin); }
+  .secenekler { display:flex; flex-wrap:wrap; gap:8px; }
+  .secenekler label { margin:0; font-weight:500; border:1px solid var(--cizgi); border-radius:999px; padding:10px 16px; background:var(--yuzey); cursor:pointer; }
+  .secenekler input { position:absolute; opacity:0; pointer-events:none; }
+  .secenekler label.secili { border-color:var(--marka); background:var(--marka); color:#fff; }
+  .secenekler label:has(input:focus-visible) { outline:3px solid var(--marka); outline-offset:2px; }
+  .onay { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; }
+  .onay input { margin-top:4px; width:20px; height:20px; flex:none; }
+  button { font:inherit; font-weight:700; width:100%; margin-top:22px; padding:14px; border:0; border-radius:12px; background:var(--marka); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .hata { background:#FCEBEB; color:#A32D2D; border-radius:12px; padding:12px 16px; margin:16px 0; }
+  .tamam { background:#EAF3DE; color:#3B6D11; border-radius:12px; padding:16px; margin:16px 0; }
+  .tuzak { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  [hidden] { display:none !important; }
+  header p { color:#fff; }
+</style>
+</head>
+<body>
+<header><div class="kap"><h1>Planlar ve fiyatlar</h1><p>Önce 30 gün ücretsiz deneyin, sonra size uygun planı seçin.</p></div></header>
+<main>
+<div class="kutu"><strong>30 gün ücretsiz, kart gerekmez.</strong> <a href="https://app.yekpare.xyz/?kayit=1">Hemen deneyin</a>. Ödemeyi şimdilik elle, sizinle konuşarak alıyoruz: aşağıdaki formu doldurun, sizi arayalım ve en uygun yolu (kart ya da havale) birlikte belirleyelim.</div>
+
+<h2>Planlar</h2>
+<div class="planlar">
+  <div class="plan"><h3>Tek</h3><div class="fiyat">499 ₺ <small>/ ay</small></div><p>Tek kişilik işletme. Yıllık 4.999 ₺.</p></div>
+  <div class="plan"><h3>Orta</h3><div class="fiyat">799 ₺ <small>/ ay</small></div><p>2–5 çalışanlı işletme. Yıllık 7.999 ₺.</p></div>
+  <div class="plan"><h3>Çok şubeli</h3><div class="fiyat">999 ₺ <small>/ ay</small></div><p>2 ve daha fazla şube. Yıllık 9.999 ₺.</p></div>
+</div>
+<p class="soluk">Aylık planlarda <strong>ilk 3 ay %33 indirimli</strong>. Bunlar tanıtım fiyatlarıdır; KDV ve fatura bilgisi şirketimiz kurulunca netleşecek, size önceden söylenir. Sizden izin almadan hiçbir ödeme alınmaz.</p>
+
+<h2>Talebinizi bırakın</h2>
+<form id="form" novalidate>
+  <label for="ad">Adınız soyadınız</label>
+  <input type="text" id="ad" autocomplete="name" maxlength="120" required>
+
+  <label for="isletme">İşletmenizin adı (isteğe bağlı)</label>
+  <input type="text" id="isletme" autocomplete="organization" maxlength="120">
+
+  <label for="telefon">Cep telefonunuz</label>
+  <input type="tel" id="telefon" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="20" required>
+
+  <label for="eposta">E-posta (isteğe bağlı)</label>
+  <input type="email" id="eposta" autocomplete="email" maxlength="160">
+
+  <label>Hangi plan?</label>
+  <div class="secenekler" id="plan">
+    <label><input type="radio" name="plan" value="tek">Tek</label>
+    <label><input type="radio" name="plan" value="orta">Orta</label>
+    <label><input type="radio" name="plan" value="cok_subeli">Çok şubeli</label>
+    <label><input type="radio" name="plan" value="bilmiyorum" checked>Emin değilim</label>
+  </div>
+
+  <label>Ödeme dönemi</label>
+  <div class="secenekler" id="donem">
+    <label><input type="radio" name="donem" value="aylik" checked>Aylık</label>
+    <label><input type="radio" name="donem" value="yillik">Yıllık</label>
+  </div>
+
+  <label>Nasıl ödemek istersiniz?</label>
+  <div class="secenekler" id="odeme">
+    <label><input type="radio" name="odeme" value="kart">Kredi kartı</label>
+    <label><input type="radio" name="odeme" value="havale">Havale / EFT</label>
+    <label><input type="radio" name="odeme" value="fark_etmez" checked>Fark etmez</label>
+  </div>
+
+  <label for="not">Eklemek istediğiniz not (isteğe bağlı)</label>
+  <textarea id="not" rows="3" maxlength="300" placeholder="Örn. En uygun arama saati"></textarea>
+
+  <div class="tuzak" aria-hidden="true"><label for="web">Web sitesi</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
+
+  <label class="onay"><input type="checkbox" id="kvkk"><span>Adımın, telefonumun ve (yazdıysam) e-postamın, talebime dönüş yapılması amacıyla işlenmesine ilişkin <a href="aday-aydinlatma.html" target="_blank" rel="noopener">aydınlatma metnini</a> okudum.</span></label>
+  <label class="onay"><input type="checkbox" id="iletiIzni"><span><em>İsteğe bağlı:</em> Yekpare, bana yeni özellik ve fırsatlarla ilgili tanıtım mesajları (SMS, e-posta, WhatsApp) gönderebilir. İstediğim zaman vazgeçebilirim. Bu kutuyu işaretlememek talebimi etkilemez.</span></label>
+
+  <div id="hata" class="hata" hidden></div>
+  <button type="submit" id="gonder">Talebimi gönder</button>
+</form>
+
+<div id="tamam" class="tamam" hidden><strong>Talebiniz alındı, teşekkürler.</strong><br>Sizi en kısa sürede arayacağız. Bu arada <a href="https://app.yekpare.xyz/?kayit=1">30 günlük ücretsiz denemeyi</a> başlatabilirsiniz.</div>
+</main>
+<footer><nav><a href="gizlilik.html">Gizlilik</a><a href="aday-aydinlatma.html">Aday aydınlatma</a><a href="destek.html">Destek</a></nav></footer>
+
+<script>
+(function () {
+  // Herkese açık anahtar (publishable): yalnız açık işlevlere erişir; tablolar kapalıdır. Bu sayfa yalnız plan_talep_gonder'i çağırır.
+  var API = 'https://vvrsmicxkakfoprihorp.supabase.co/rest/v1/rpc/';
+  var ANAHTAR = 'sb_publishable_Tdrenv1t7daOEJEUpsHXzg_zGshYREZ';
+  var $ = function (id) { return document.getElementById(id); };
+  var MESAJ = {
+    kvkk: 'Devam etmek için aydınlatma metnini okuduğunuzu işaretleyin.',
+    ad: 'Adınızı ve soyadınızı yazın.',
+    telefon: 'Cep telefonunuzu doğru yazın. Örn. 0532 123 45 67',
+    eposta: 'E-posta adresini doğru yazın ya da boş bırakın.',
+    plan: 'Bir seçenek eksik görünüyor. Sayfayı yenileyip tekrar deneyin.',
+    limit: 'Çok sayıda talep gönderildi. Lütfen biraz sonra tekrar deneyin ya da bizi arayın.',
+    genel: 'Talebiniz gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'
+  };
+  function deger(ad) { var x = document.querySelector('input[name="' + ad + '"]:checked'); return x ? x.value : null; }
+  function secimleriBoya() {
+    ['plan', 'donem', 'odeme'].forEach(function (g) {
+      document.querySelectorAll('#' + g + ' label').forEach(function (l) { l.classList.toggle('secili', l.querySelector('input').checked); });
+    });
+  }
+  document.addEventListener('change', secimleriBoya);
+  secimleriBoya();
+
+  // Reklam etiketi: ?utm_source=...&utm_campaign=... ya da aynı oturumda ana sayfadan taşınan değer (kişisel veri yok).
+  var kaynak = null, kampanya = null;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('utm_source')) sessionStorage.setItem('yk_utm', JSON.stringify({ s: q.get('utm_source'), k: q.get('utm_campaign') }));
+    var v = JSON.parse(sessionStorage.getItem('yk_utm') || 'null');
+    if (v) { kaynak = v.s; kampanya = v.k; }
+  } catch (e) { /* önemsiz */ }
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('hata').hidden = true;
+    var btn = $('gonder');
+    btn.disabled = true;
+    fetch(API + 'plan_talep_gonder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + ANAHTAR },
+      body: JSON.stringify({
+        p_ad: $('ad').value, p_isletme_ad: $('isletme').value || null, p_telefon: $('telefon').value, p_eposta: $('eposta').value || null,
+        p_plan: deger('plan'), p_donem: deger('donem'), p_odeme: deger('odeme'), p_not: $('not').value || null,
+        p_kvkk: $('kvkk').checked, p_ileti_izni: $('iletiIzni').checked, p_kaynak: kaynak, p_kampanya: kampanya, p_tuzak: $('web').value
+      })
+    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (s) {
+      if (s === 'tamam') { $('form').hidden = true; $('tamam').hidden = false; window.scrollTo(0, 0); return; }
+      $('hata').textContent = MESAJ[s] || MESAJ.genel; $('hata').hidden = false; btn.disabled = false;
+    }).catch(function () { $('hata').textContent = MESAJ.genel; $('hata').hidden = false; btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
