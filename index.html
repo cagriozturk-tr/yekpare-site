@@ -273,6 +273,14 @@ footer nav a { color: var(--metin); text-underline-offset: 3px; }
 <script>
 /* Kayıt kaynağı ölçümü: reklam bağlantısındaki utm_source / utm_campaign, uygulamaya giden bağlantılara taşınır (kişisel veri yok; yalnız bu sekmenin oturumunda tutulur). */
 (function(){try{var p=new URLSearchParams(location.search),s=p.get('utm_source');if(s){sessionStorage.setItem('yk_utm',JSON.stringify({s:s,k:p.get('utm_campaign')}))}var v=JSON.parse(sessionStorage.getItem('yk_utm')||'null');if(!v)return;document.querySelectorAll('a[href^="https://app.yekpare.xyz"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('utm_source',v.s);if(v.k)u.searchParams.set('utm_campaign',v.k);a.href=u.toString()})}catch(e){}})();
+/* Ziyaret sayımı (0079, D-008): kişi kaydı yok (IP, çerez, kimlik tutulmaz); yalnız gün + olay + utm etiketi başına bir sayı, kendi veritabanımızda.
+   Ziyaret sekme oturumunda bir kez sayılır; Kayıt ol / Giriş yap / bize yazın tıklamaları ayrı sayılır. Yalnız yekpare.xyz'de çalışır. */
+(function(){if(location.hostname!=='yekpare.xyz')return;var API='https://vvrsmicxkakfoprihorp.supabase.co/rest/v1/rpc/site_olay',A='sb_publishable_Tdrenv1t7daOEJEUpsHXzg_zGshYREZ',v=null;try{v=JSON.parse(sessionStorage.getItem('yk_utm')||'null')}catch(x){}
+function gonder(o){try{return fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:A,Authorization:'Bearer '+A},body:JSON.stringify({p_sayfa:'index',p_olay:o,p_kaynak:v&&v.s,p_kampanya:v&&v.k})}).catch(function(){})}catch(x){return Promise.resolve()}}
+try{if(!sessionStorage.getItem('yk_z'))gonder('ziyaret');sessionStorage.setItem('yk_z','1')}catch(x){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,o=/^https:\/\/app\.yekpare\.xyz/.test(h)?(/[?&]kayit=1/.test(h)?'kayit':'giris'):/^mailto:/.test(h)?'iletisim':null;if(!o)return;
+if(o==='iletisim'||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button){gonder(o);return}
+e.preventDefault();var git=function(){location.href=h};Promise.race([gonder(o),new Promise(function(r){setTimeout(r,400)})]).then(git,git)})})();
 </script>
 </body>
 </html>
