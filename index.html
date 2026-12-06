@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yekpare · Küçük işletmeler için randevu, müşteri ve kasa</title>
-<meta name="description" content="Yekpare; randevuyla çalışan küçük işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
+<title>Yekpare · İşletmeler için randevu, müşteri ve kasa</title>
+<meta name="description" content="Yekpare; randevuyla çalışan işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
 <meta name="theme-color" content="#2563FF">
 <link rel="icon" href="favicon.png">
 <link rel="canonical" href="https://yekpare.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Yekpare">
-<meta property="og:title" content="Yekpare · Küçük işletmeler için randevu, müşteri ve kasa">
-<meta property="og:description" content="Yekpare; randevuyla çalışan küçük işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
+<meta property="og:title" content="Yekpare · İşletmeler için randevu, müşteri ve kasa">
+<meta property="og:description" content="Yekpare; randevuyla çalışan işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
 <meta property="og:url" content="https://yekpare.xyz/">
 <meta property="og:image" content="https://yekpare.xyz/paylasim.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yekpare · Küçük işletmeler için randevu, müşteri ve kasa">
-<meta name="twitter:description" content="Yekpare; randevuyla çalışan küçük işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
+<meta name="twitter:title" content="Yekpare · İşletmeler için randevu, müşteri ve kasa">
+<meta name="twitter:description" content="Yekpare; randevuyla çalışan işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.">
 <meta name="twitter:image" content="https://yekpare.xyz/paylasim.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://yekpare.xyz/#org","name":"Yekpare","url":"https://yekpare.xyz/","logo":"https://yekpare.xyz/ikon.png"},
 {"@type":"WebSite","@id":"https://yekpare.xyz/#site","url":"https://yekpare.xyz/","name":"Yekpare","inLanguage":"tr-TR","publisher":{"@id":"https://yekpare.xyz/#org"}},
-{"@type":"SoftwareApplication","name":"Yekpare","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Web","inLanguage":"tr-TR","description":"Yekpare; randevuyla çalışan küçük işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.","url":"https://yekpare.xyz/","publisher":{"@id":"https://yekpare.xyz/#org"}}
+{"@type":"SoftwareApplication","name":"Yekpare","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Web","inLanguage":"tr-TR","description":"Yekpare; randevuyla çalışan işletmeler için müşteri, randevu, kasa ve WhatsApp mesajlarını tek uygulamada toplar.","url":"https://yekpare.xyz/","publisher":{"@id":"https://yekpare.xyz/#org"}}
 ]}
 </script>
 <style>
@@ -184,8 +184,10 @@ footer nav a { color: var(--metin); text-underline-offset: 3px; }
       <h1>Randevu defteriniz telefonunuzda.</h1>
       <!-- İlk ekran sade tutulur (5.12.2026, D-009): başlık, tek satır, Kayıt ol, teklif. Ayrıntılar aşağıdaki bölümlerde. -->
       <p class="alt">Müşteri, randevu, kasa ve WhatsApp hatırlatma tek uygulamada.</p>
+      <!-- D-013: reklamdan gelen, reklamın vaadini görür (başlık utm_campaign'a göre). Yalnız ilk ekran metni değişir; etiket yoksa varsayılan kalır. Vaatler yalnız uygulamada olan özelliklerdir. -->
+      <script>(function(){var m={'ilk-hatirlat':['Yarın 4 randevu var. Kaçı unutacak?','Hatırlatma mesajı hazır açılır; WhatsApp’tan tek dokunuşla gönderirsiniz.'],'ilk-koltuk':['Koltuk boş kalmasın.','Uzun süredir gelmeyen müşteriyi Yekpare size gösterir; hazır mesaj WhatsApp’ta açılır, göndermek sizde.'],'ilk-gunu-kapat':['Salon kapanıyor. Peki hesap?','Akşam tek düğme: kim geldi, kim gelmedi, tahsilatı girilmemiş iş ve gecikmiş alacak aynı ekranda.']};var c=(location.search.match(/[?&]utm_campaign=([^&#]*)/)||[])[1],t=c&&m[decodeURIComponent(c)];if(!t)return;var h=document.querySelector('.hero h1'),a=document.querySelector('.hero p.alt');if(h)h.textContent=t[0];if(a)a.textContent=t[1];})();</script>
       <div class="dugmeler">
-        <a class="dugme" href="https://app.yekpare.xyz/?kayit=1">30 gün ücretsiz deneyin</a>
+        <a class="dugme" href="https://app.yekpare.xyz/?kayit=1">Ücretsiz deneyin</a>
         <a class="dugme wa" href="https://wa.me/905327656900?text=Merhaba%2C%20Yekpare%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>
       </div>
       <p class="teklif">30 gün ücretsiz, kart istenmez.</p>
@@ -240,7 +242,7 @@ footer nav a { color: var(--metin); text-underline-offset: 3px; }
 
   <section class="bolum alt">
     <div class="kap">
-      <h2>Küçük işletmede gerçekten işe yarayanlar</h2>
+      <h2>İşletmenizde gerçekten işe yarayanlar</h2>
       <p class="giris">Karmaşık menüler yok. Her şey ana ekrandaki sekiz kutudan açılır.</p>
       <ul class="liste">
         <li><b>Randevu</b><span>Gün ve hafta takvimi, çakışma uyarısı, telefonunuzun takvimiyle eşitleme.</span></li>
