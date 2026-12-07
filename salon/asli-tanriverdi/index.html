@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- TASLAK: yayın kararı ve Aslı'nın fotoğraf izni gelmeden noindex kalır. -->
 <meta name="robots" content="noindex">
-<title>Nail Artist by Aslı Tanrıverdi · Çekmeköy nail art ve kalıcı oje</title>
-<meta name="description" content="Çekmeköy'de nail art, kalıcı oje, jel ve protez tırnak. Google'da 4,7 puan, 211 yorum. Online randevu alın ya da WhatsApp'tan yazın.">
+<title>Nail Artist by Aslı Tanrıverdi · Çekmeköy manikür, pedikür, protez tırnak</title>
+<meta name="description" content="Çekmeköy'de medikal ve klasik manikür, pedikür, protez tırnak, nail art, microblading, dudak renklendirme ve ipek kirpik. Google'da 4,7 puan, 211 yorum.">
 <meta name="theme-color" content="#2B1220">
 <link rel="canonical" href="https://yekpare.xyz/salon/asli-tanriverdi/">
 <meta property="og:url" content="https://yekpare.xyz/salon/asli-tanriverdi/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Nail Artist by Aslı Tanrıverdi · Çekmeköy">
-<meta property="og:description" content="Nail art, kalıcı oje, jel ve protez tırnak. Google'da 4,7 puan, 211 yorum.">
+<meta property="og:description" content="Manikür, pedikür, protez tırnak ve nail art. Google'da 4,7 puan, 211 yorum.">
+<meta property="og:image" content="https://yekpare.xyz/salon/asli-tanriverdi/img/vitrin.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B1220'/%3E%3Cpath d='M32 12c-8 0-12 9-12 20v16a12 12 0 0024 0V32c0-11-4-20-12-20z' fill='%23E7A6B4'/%3E%3C/svg%3E">
 
 <!-- Local GEO: ad-adres-telefon burada, sayfadaki metinde ve Google Haritalar kaydında AYNI yazılmalı. -->
@@ -23,7 +24,8 @@
   "@type": "NailSalon",
   "@id": "https://yekpare.xyz/salon/asli-tanriverdi/#isletme",
   "name": "Nail Artist by Aslı Tanrıverdi",
-  "description": "Çekmeköy'de nail art, kalıcı oje, jel ve protez tırnak hizmeti veren tırnak sanatçısı.",
+  "description": "Çekmeköy'de medikal ve klasik manikür, pedikür, protez tırnak, nail art, microblading, dudak renklendirme ve ipek kirpik hizmeti veren güzellik salonu.",
+  "image": "https://yekpare.xyz/salon/asli-tanriverdi/img/vitrin.jpg",
   "url": "https://yekpare.xyz/salon/asli-tanriverdi/",
   "telephone": "+90 530 212 71 17",
   "address": {
@@ -38,15 +40,16 @@
     {"@type": "AdministrativeArea", "name": "Sancaktepe"}
   ],
   "hasMap": "https://maps.google.com/?cid=4415271898463827249",
-  "sameAs": ["https://maps.google.com/?cid=4415271898463827249"],
+  "sameAs": ["https://maps.google.com/?cid=4415271898463827249", "https://www.instagram.com/nail.artist_asli/"],
   "knowsLanguage": "tr",
   "makesOffer": [
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nail art"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Kalıcı oje"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jel tırnak"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Medikal manikür ve pedikür"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasik ve spa pedikür"}},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Protez tırnak"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manikür"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pedikür"}}
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nail art"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Microblading ve kaş tasarımı"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dudak renklendirme"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "İpek kirpik"}}
   ],
   "potentialAction": {
     "@type": "ReserveAction",
@@ -111,18 +114,15 @@
   .birincil { background:var(--gul); color:var(--murdum); box-shadow:0 10px 30px -10px rgba(231,166,180,.7); }
   .ikincil { border:1px solid rgba(255,248,245,.35); color:var(--krem); }
 
-  /* Tırnak vitrini (fotoğraf izni gelene kadar çizim) */
-  .vitrin { display:flex; justify-content:center; align-items:flex-end; gap:14px; height:250px; }
-  .tirnak { width:58px; border-radius:29px 29px 14px 14px; position:relative; box-shadow:0 18px 40px -16px rgba(0,0,0,.6);
-    animation:suz 6s ease-in-out infinite; }
-  .tirnak::after { content:""; position:absolute; top:12px; left:12px; width:12px; height:40%; border-radius:8px; background:rgba(255,255,255,.35); }
-  .tirnak:nth-child(1){ height:150px; background:linear-gradient(160deg,#F6C9D3,#E7A6B4); animation-delay:-1s; }
-  .tirnak:nth-child(2){ height:200px; background:linear-gradient(160deg,#C9A26B,#8C6A3E); animation-delay:-2s; }
-  .tirnak:nth-child(3){ height:230px; background:linear-gradient(160deg,#9B3B63,#5C2440); animation-delay:-3s; }
-  .tirnak:nth-child(4){ height:200px; background:repeating-linear-gradient(135deg,#F8E8EA 0 10px,#E7A6B4 10px 20px); animation-delay:-4s; }
-  .tirnak:nth-child(5){ height:140px; background:linear-gradient(160deg,#FFF8F5,#E9D6D9); animation-delay:-5s; }
-  @keyframes suz { 50% { transform:translateY(-10px); } }
-  @media (prefers-reduced-motion: reduce) { .tirnak { animation:none; } html { scroll-behavior:auto; } }
+  /* Vitrin fotoğrafı: kemer çerçeve */
+  .kemer { position:relative; margin:0 auto; width:min(78vw, 340px); }
+  .kemer::before { content:""; position:absolute; inset:-12px; border:1px solid rgba(201,162,107,.55); border-radius:999px 999px 28px 28px; }
+  .kemer img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:999px 999px 22px 22px;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.7); }
+  .rozet { position:absolute; left:-14px; bottom:28px; background:var(--krem); color:var(--murdum); font-weight:600; font-size:14px;
+    padding:10px 16px; border-radius:999px; box-shadow:0 12px 30px -12px rgba(0,0,0,.5); }
+  .rozet .yildiz { letter-spacing:0; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 
   /* Bölümler */
   section { padding:64px 0; }
@@ -137,15 +137,7 @@
   .hizmet p { position:relative; margin:0; color:var(--ikinci); font-size:15px; }
 
   .galeri { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); }
-  .kare { aspect-ratio:4/5; border-radius:20px; display:flex; align-items:flex-end; padding:14px; color:#fff;
-    font-size:12px; font-weight:600; letter-spacing:.04em; position:relative; overflow:hidden; }
-  .kare span { background:rgba(43,18,32,.55); padding:5px 10px; border-radius:999px; backdrop-filter:blur(4px); }
-  .kare:nth-child(1){ background:linear-gradient(150deg,#F6C9D3,#B85C7A); }
-  .kare:nth-child(2){ background:linear-gradient(150deg,#C9A26B,#5C2440); }
-  .kare:nth-child(3){ background:radial-gradient(circle at 30% 30%,#FFF8F5,#E7A6B4 60%,#9B3B63); }
-  .kare:nth-child(4){ background:repeating-linear-gradient(45deg,#F8E8EA 0 14px,#F1D1D8 14px 28px); color:var(--murdum); }
-  .kare:nth-child(5){ background:linear-gradient(150deg,#43203A,#9B3B63); }
-  .kare:nth-child(6){ background:linear-gradient(150deg,#E9D6D9,#C9A26B); }
+  .kare { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:20px; background:var(--pudra); }
   .instagram { display:inline-flex; margin-top:20px; font-weight:600; color:var(--murdum-2); }
 
   .yorum-bant { background:var(--murdum); color:var(--krem); border-radius:28px; padding:40px 28px; display:grid; gap:24px; }
@@ -182,9 +174,8 @@
 
   @media (min-width: 820px) {
     .ust-izgara { grid-template-columns:1.25fr 1fr; }
-    .vitrin { height:320px; gap:18px; }
-    .tirnak { width:70px; }
-    .galeri { grid-template-columns:repeat(3, 1fr); }
+    .kemer { width:380px; }
+    .galeri { grid-template-columns:repeat(4, 1fr); }
     .yorum-bant { grid-template-columns:auto 1fr; align-items:center; padding:48px; }
     .iletisim { grid-template-columns:1fr 1fr; }
     .alt-cubuk { display:none; }
@@ -194,7 +185,7 @@
 </head>
 <body>
 
-<div class="taslak" role="note">Taslak sayfa · fotoğraflar yer tutucu, yayında değil</div>
+<div class="taslak" role="note">Taslak sayfa · bilgiler henüz son hâlinde değil</div>
 
 <header class="ust">
   <div class="kap">
@@ -205,7 +196,7 @@
     <div class="ust-izgara">
       <div>
         <h1>Nail Artist<br>by <em>Aslı Tanrıverdi</em></h1>
-        <p class="alt-baslik">Çekmeköy'de nail art, kalıcı oje, jel ve protez tırnak. Her tırnak ayrı bir tasarım.</p>
+        <p class="alt-baslik">Çekmeköy'de manikür, pedikür, protez tırnak ve nail art. Her tırnak ayrı bir tasarım.</p>
         <a class="puan" href="https://maps.google.com/?cid=4415271898463827249" rel="noopener">
           <span class="yildiz" aria-hidden="true">★★★★★</span>
           <span><strong>4,7</strong> · Google'da 211 yorum</span>
@@ -221,9 +212,10 @@
           </a>
         </div>
       </div>
-      <div class="vitrin" aria-hidden="true">
-        <div class="tirnak"></div><div class="tirnak"></div><div class="tirnak"></div><div class="tirnak"></div><div class="tirnak"></div>
-      </div>
+      <figure class="kemer">
+        <img src="img/vitrin.jpg" width="880" height="1100" alt="Aslı Tanrıverdi'nin yaptığı badem tırnaklarda altın detaylı nail art" fetchpriority="high">
+        <figcaption class="rozet"><span class="yildiz">★</span> 4,7 · 211 yorum</figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -233,15 +225,15 @@
     <div class="kap">
       <p class="ust-yazi">Hizmetler</p>
       <h2>Tırnaklarınız için her şey</h2>
-      <!-- TASLAK: hizmet listesi Aslı'yla doğrulanacak; fiyat yazılmadı. -->
-      <p class="giris">Sade bir kalıcı ojeden el boyaması nail art'a kadar. Hangi tasarımın size uyduğunu randevuda birlikte seçeriz.</p>
+      <!-- Hizmetler Instagram profilindeki tanıtım yazısından (7.12.2026); fiyat yazılmadı. -->
+      <p class="giris">Bakımlı, sade tırnaklardan el boyaması nail art'a; kaştan kirpiğe. Hangi tasarımın size uyduğunu randevuda birlikte seçeriz.</p>
       <div class="hizmetler">
-        <article class="hizmet"><h3>Nail art</h3><p>El boyaması desenler, taş ve süsleme, özel gün tasarımları.</p></article>
-        <article class="hizmet"><h3>Kalıcı oje</h3><p>Parlak, uzun süre dayanan renk; düzgün ve temiz uygulama.</p></article>
-        <article class="hizmet"><h3>Jel tırnak</h3><p>Kendi tırnağınızı güçlendiren, doğal görünümlü jel kaplama.</p></article>
+        <article class="hizmet"><h3>Manikür</h3><p>Medikal ve klasik manikür; tırnak ve et bakımı, şekillendirme.</p></article>
+        <article class="hizmet"><h3>Pedikür</h3><p>Medikal, klasik ve spa pedikür; ayak tırnağı bakımı.</p></article>
         <article class="hizmet"><h3>Protez tırnak</h3><p>İstediğiniz uzunluk ve biçimde tırnak; bakım ve dolgu.</p></article>
-        <article class="hizmet"><h3>Manikür</h3><p>Tırnak ve et bakımı, şekillendirme, el bakımı.</p></article>
-        <article class="hizmet"><h3>Pedikür</h3><p>Ayak tırnağı bakımı ve kalıcı oje.</p></article>
+        <article class="hizmet"><h3>Nail art</h3><p>El boyaması desenler, fransız, kedi gözü ve özel gün tasarımları.</p></article>
+        <article class="hizmet"><h3>Microblading ve kaş</h3><p>Kaş tasarımı ve microblading ile doğal görünümlü kaşlar.</p></article>
+        <article class="hizmet"><h3>Dudak ve kirpik</h3><p>Dudak renklendirme, kalıcı makyaj ve ipek kirpik.</p></article>
       </div>
     </div>
   </section>
@@ -250,15 +242,17 @@
     <div class="kap">
       <p class="ust-yazi">Galeri</p>
       <h2>Son çalışmalar</h2>
-      <!-- TASLAK: Aslı'nın yazılı izni gelmeden Instagram fotoğrafları buraya konmaz. İzinden sonra her kare bir <img loading="lazy"> olur. -->
       <div class="galeri">
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
-        <div class="kare"><span>Fotoğraf · izin bekleniyor</span></div>
+        <img class="kare" src="img/calisma-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve nude tonlarda çizgi desenli kısa tırnaklar">
+        <img class="kare" src="img/calisma-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve pembe çizgili, yıldız desenli nail art">
+        <img class="kare" src="img/calisma-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Gri mavi kedi gözü badem tırnaklar">
+        <img class="kare" src="img/calisma-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı fransız uçlu uzun badem tırnaklar">
+        <img class="kare" src="img/calisma-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Yeşil, bordo ve gri kedi gözü tırnaklar">
+        <img class="kare" src="img/calisma-6.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde nude badem tırnaklar">
+        <img class="kare" src="img/calisma-7.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde leopar desenli tırnaklar">
+        <img class="kare" src="img/calisma-8.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Lila renkli kısa badem tırnaklar">
       </div>
+      <a class="instagram" href="https://www.instagram.com/nail.artist_asli/" rel="noopener">Daha fazlası Instagram'da: @nail.artist_asli →</a>
     </div>
   </section>
 
