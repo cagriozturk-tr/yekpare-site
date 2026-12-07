@@ -6,7 +6,7 @@
 <!-- TASLAK: yayın kararı ve Aslı'nın fotoğraf izni gelmeden noindex kalır. -->
 <meta name="robots" content="noindex">
 <title>Nail Artist by Aslı Tanrıverdi · Çekmeköy manikür, pedikür, protez tırnak</title>
-<meta name="description" content="Çekmeköy'de medikal ve klasik manikür, pedikür, protez tırnak, nail art, microblading, dudak renklendirme ve ipek kirpik. Google'da 4,7 puan, 211 yorum.">
+<meta name="description" content="Çekmeköy'de protez tırnak, nail art, manikür, pedikür, kaş ve kirpik, microblading, dudak renklendirme, cilt bakımı, lazer epilasyon ve masaj. Google'da 4,7 puan, 211 yorum.">
 <meta name="theme-color" content="#2B1220">
 <link rel="canonical" href="https://yekpare.xyz/salon/asli-tanriverdi/">
 <meta property="og:url" content="https://yekpare.xyz/salon/asli-tanriverdi/">
@@ -21,10 +21,13 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "NailSalon",
+  "@type": [
+    "NailSalon",
+    "BeautySalon"
+  ],
   "@id": "https://yekpare.xyz/salon/asli-tanriverdi/#isletme",
   "name": "Nail Artist by Aslı Tanrıverdi",
-  "description": "Çekmeköy'de medikal ve klasik manikür, pedikür, protez tırnak, nail art, microblading, dudak renklendirme ve ipek kirpik hizmeti veren güzellik salonu.",
+  "description": "Çekmeköy'de protez tırnak, nail art, manikür, pedikür, kaş ve kirpik, kalıcı makyaj, cilt bakımı, ağda ve lazer epilasyon ile masaj hizmeti veren güzellik salonu.",
   "image": "https://yekpare.xyz/salon/asli-tanriverdi/img/vitrin.jpg",
   "url": "https://yekpare.xyz/salon/asli-tanriverdi/",
   "telephone": "+90 530 212 71 17",
@@ -35,26 +38,664 @@
     "addressCountry": "TR"
   },
   "areaServed": [
-    {"@type": "AdministrativeArea", "name": "Çekmeköy"},
-    {"@type": "AdministrativeArea", "name": "Ümraniye"},
-    {"@type": "AdministrativeArea", "name": "Sancaktepe"}
+    {
+      "@type": "AdministrativeArea",
+      "name": "Çekmeköy"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Ümraniye"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Sancaktepe"
+    }
   ],
   "hasMap": "https://maps.google.com/?cid=4415271898463827249",
-  "sameAs": ["https://maps.google.com/?cid=4415271898463827249", "https://www.instagram.com/nail.artist_asli/"],
-  "knowsLanguage": "tr",
-  "makesOffer": [
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Medikal manikür ve pedikür"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasik ve spa pedikür"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Protez tırnak"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nail art"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Microblading ve kaş tasarımı"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dudak renklendirme"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "İpek kirpik"}}
+  "sameAs": [
+    "https://maps.google.com/?cid=4415271898463827249",
+    "https://www.instagram.com/nail.artist_asli/",
+    "https://randevuyla.com/branch/nail-artist-by-asli-tanriverdi"
   ],
+  "knowsLanguage": "tr",
   "potentialAction": {
     "@type": "ReserveAction",
     "target": "https://yekpare.xyz/randevu.html?salon=asli-tanriverdi",
     "name": "Online randevu talebi"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Hizmetler",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "Protez ve jel tırnak",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Protez tırnak"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kapsül (protez) tırnak"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Protez bakımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Güçlendirme / jel tırnak"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Jel tırnak bakımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tek tırnak protez (el ve ayak)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Protez tırnak ayak kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Protez çıkarma"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tırnak tamiri"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Manikür ve kalıcı oje",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Klasik manikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kuru manikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Spa manikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Japon manikürü"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "İtme manikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "İtme manikür jel bazlı kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kuru manikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Klasik manikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Oje yenileme"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Törpü oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kalıcı oje çıkarma"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "El peeling"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Erkek manikür"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Nail art ve süsleme",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Nail art"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "French"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ombre"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cat eye / disko oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Krom ayna tozu"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "İnci tozu"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Taş / charm"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Pedikür",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Klasik pedikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kuru pedikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Spa pedikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Premium medikal pedikür"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "İtme pedikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kuru pedikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Klasik pedikür kalıcı oje"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kalıcı oje çıkarma (ayak)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Topuk ponza peeling"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ayak peeling"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Batık tırnak tedavisi"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Erkek pedikür"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Kaş ve kirpik",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kaş alımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Altın oran kaş alımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kaş laminasyon"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kirpik lifting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kirpik bakımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Natural ipek kirpik"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Orta volume kirpik"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mega volume kirpik"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kirpik çıkarma"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Kalıcı makyaj",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Microblading"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pudralama"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Dudak renklendirme"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Eyeliner"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Dipliner"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kalıcı makyaj silme"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Profesyonel makyaj"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Cilt bakımı",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Klasik cilt bakımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Medikal cilt bakımı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Altın maske"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Leke tedavisi"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sırt bakımı"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Ağda ve epilasyon",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Komple yüz ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Dudak üstü / bıyık"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kaş-bıyık"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kol altı ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tüm kol ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yarım bacak ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tam bacak ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Genital ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Komple ağda"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lazer epilasyon: yüz, kol altı, kollar, sırt, genital, yarım ve tüm bacak"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lazer tüm vücut (kadın ve erkek)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lazer 3 bölge"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lazer tarama"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "İğneli epilasyon"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Masaj",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Masaj"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "30 dk sırt masajı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yüz masajı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ayak masajı"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "G5 masajı (tek seans ve 8 seans)"
+            }
+          }
+        ]
+      }
+    ]
   }
 }
 </script>
@@ -168,11 +809,14 @@
   h2 { font-family:var(--serif); font-weight:400; font-size:clamp(32px, 7vw, 46px); line-height:1.1; margin:0 0 14px; }
   .giris { color:var(--ikinci); max-width:56ch; margin:0 0 32px; }
 
-  .hizmetler { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+  .hizmetler { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); align-items:start; }
   .hizmet { background:#fff; border:1px solid var(--cizgi); border-radius:22px; padding:22px; position:relative; overflow:hidden; }
   .hizmet::before { content:""; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%; background:var(--pudra); }
   .hizmet h3 { position:relative; font-family:var(--serif); font-weight:400; font-size:24px; margin:0 0 6px; }
   .hizmet p { position:relative; margin:0; color:var(--ikinci); font-size:15px; }
+  .hizmet ul { position:relative; list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .hizmet li { font-size:13.5px; line-height:1.3; padding:6px 11px; border-radius:999px; background:var(--pudra); color:var(--murdum-2); }
+  .dipnot { color:var(--ikinci); font-size:14px; margin:18px 0 0; }
 
   .galeri { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); }
   .kare { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:20px; background:var(--pudra); }
@@ -235,7 +879,7 @@
     <div class="ust-izgara">
       <div>
         <h1>Nail Artist<br>by <em class="parilti">Aslı Tanrıverdi</em></h1>
-        <p class="alt-baslik">Çekmeköy'de manikür, pedikür, protez tırnak ve nail art. Her tırnak ayrı bir tasarım.</p>
+        <p class="alt-baslik">Çekmeköy'de protez tırnak, nail art, manikür ve pedikür; kaş, kirpik, kalıcı makyaj, cilt bakımı ve epilasyon.</p>
         <a class="puan" href="https://maps.google.com/?cid=4415271898463827249" rel="noopener">
           <span class="yildiz" aria-hidden="true">★★★★★</span>
           <span><strong>4,7</strong> · Google'da 211 yorum</span><span aria-hidden="true" style="opacity:.7">→</span>
@@ -262,17 +906,57 @@
   <section id="hizmetler">
     <div class="kap">
       <p class="ust-yazi">Hizmetler</p>
-      <h2>Tırnaklarınız için her şey</h2>
-      <!-- Hizmetler Instagram profilindeki tanıtım yazısından (7.12.2026); fiyat yazılmadı. -->
-      <p class="giris">Bakımlı, sade tırnaklardan el boyaması nail art'a; kaştan kirpiğe. Hangi tasarımın size uyduğunu randevuda birlikte seçeriz.</p>
+      <h2>Tırnaktan cilde, hepsi tek adreste</h2>
+      <!-- Hizmetler işletmenin Instagram profilindeki randevu bağlantısından (randevuyla.com, 7.12.2026); fiyat bilerek yazılmadı. -->
+      <p class="giris">Protez tırnaktan nail art'a, kaş ve kirpikten kalıcı makyaja, cilt bakımından lazer epilasyon ve masaja kadar.</p>
       <div class="hizmetler">
-        <article class="hizmet gor"><h3>Manikür</h3><p>Medikal ve klasik manikür; tırnak ve et bakımı, şekillendirme.</p></article>
-        <article class="hizmet gor"><h3>Pedikür</h3><p>Medikal, klasik ve spa pedikür; ayak tırnağı bakımı.</p></article>
-        <article class="hizmet gor"><h3>Protez tırnak</h3><p>İstediğiniz uzunluk ve biçimde tırnak; bakım ve dolgu.</p></article>
-        <article class="hizmet gor"><h3>Nail art</h3><p>El boyaması desenler, fransız, kedi gözü ve özel gün tasarımları.</p></article>
-        <article class="hizmet gor"><h3>Microblading ve kaş</h3><p>Kaş tasarımı ve microblading ile doğal görünümlü kaşlar.</p></article>
-        <article class="hizmet gor"><h3>Dudak ve kirpik</h3><p>Dudak renklendirme, kalıcı makyaj ve ipek kirpik.</p></article>
+        <article class="hizmet gor">
+          <h3>Protez ve jel tırnak</h3>
+          <p>İstediğiniz uzunluk ve biçimde, sağlam ve doğal tırnaklar.</p>
+          <ul><li>Protez tırnak</li><li>Kapsül (protez) tırnak</li><li>Protez bakımı</li><li>Güçlendirme / jel tırnak</li><li>Jel tırnak bakımı</li><li>Tek tırnak protez (el ve ayak)</li><li>Protez tırnak ayak kalıcı oje</li><li>Protez çıkarma</li><li>Tırnak tamiri</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Manikür ve kalıcı oje</h3>
+          <p>Temiz et bakımı, düzgün şekil, uzun süre dayanan renk.</p>
+          <ul><li>Klasik manikür</li><li>Kuru manikür</li><li>Spa manikür</li><li>Japon manikürü</li><li>İtme manikür kalıcı oje</li><li>İtme manikür jel bazlı kalıcı oje</li><li>Kuru manikür kalıcı oje</li><li>Klasik manikür kalıcı oje</li><li>Kalıcı oje</li><li>Oje yenileme</li><li>Törpü oje</li><li>Kalıcı oje çıkarma</li><li>El peeling</li><li>Erkek manikür</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Nail art ve süsleme</h3>
+          <p>Desen, parlaklık ve küçük detaylarla size özel tasarım.</p>
+          <ul><li>Nail art</li><li>French</li><li>Ombre</li><li>Cat eye / disko oje</li><li>Krom ayna tozu</li><li>İnci tozu</li><li>Taş / charm</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Pedikür</h3>
+          <p>Ayak bakımında hijyen ve konfor; medikalden spaya.</p>
+          <ul><li>Klasik pedikür</li><li>Kuru pedikür</li><li>Spa pedikür</li><li>Premium medikal pedikür</li><li>İtme pedikür kalıcı oje</li><li>Kuru pedikür kalıcı oje</li><li>Klasik pedikür kalıcı oje</li><li>Kalıcı oje çıkarma (ayak)</li><li>Topuk ponza peeling</li><li>Ayak peeling</li><li>Batık tırnak tedavisi</li><li>Erkek pedikür</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Kaş ve kirpik</h3>
+          <p>Yüzünüze uygun kaş, doğal ya da hacimli kirpik.</p>
+          <ul><li>Kaş alımı</li><li>Altın oran kaş alımı</li><li>Kaş laminasyon</li><li>Kirpik lifting</li><li>Kirpik bakımı</li><li>Natural ipek kirpik</li><li>Orta volume kirpik</li><li>Mega volume kirpik</li><li>Kirpik çıkarma</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Kalıcı makyaj</h3>
+          <p>Sabah makyajsız da hazır görünmek için.</p>
+          <ul><li>Microblading</li><li>Pudralama</li><li>Dudak renklendirme</li><li>Eyeliner</li><li>Dipliner</li><li>Kalıcı makyaj silme</li><li>Profesyonel makyaj</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Cilt bakımı</h3>
+          <p>Arınmış, nemli ve canlı bir cilt.</p>
+          <ul><li>Klasik cilt bakımı</li><li>Medikal cilt bakımı</li><li>Altın maske</li><li>Leke tedavisi</li><li>Sırt bakımı</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Ağda ve epilasyon</h3>
+          <p>Ağda, lazer ve iğneli epilasyonla pürüzsüz bir cilt.</p>
+          <ul><li>Komple yüz ağda</li><li>Dudak üstü / bıyık</li><li>Kaş-bıyık</li><li>Kol altı ağda</li><li>Tüm kol ağda</li><li>Yarım bacak ağda</li><li>Tam bacak ağda</li><li>Genital ağda</li><li>Komple ağda</li><li>Lazer epilasyon: yüz, kol altı, kollar, sırt, genital, yarım ve tüm bacak</li><li>Lazer tüm vücut (kadın ve erkek)</li><li>Lazer 3 bölge</li><li>Lazer tarama</li><li>İğneli epilasyon</li></ul>
+        </article>
+        <article class="hizmet gor">
+          <h3>Masaj</h3>
+          <p>Günün yorgunluğunu bırakmanız için.</p>
+          <ul><li>Masaj</li><li>30 dk sırt masajı</li><li>Yüz masajı</li><li>Ayak masajı</li><li>G5 masajı (tek seans ve 8 seans)</li></ul>
+        </article>
       </div>
+      <p class="dipnot gor">Fiyat ve süre bilgisi için WhatsApp'tan yazabilir ya da online randevu sayfasına bakabilirsiniz.</p>
     </div>
   </section>
 
