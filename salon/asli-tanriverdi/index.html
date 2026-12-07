@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="js-yok">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -119,10 +119,48 @@
   .kemer::before { content:""; position:absolute; inset:-12px; border:1px solid rgba(201,162,107,.55); border-radius:999px 999px 28px 28px; }
   .kemer img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:999px 999px 22px 22px;
     box-shadow:0 30px 60px -24px rgba(0,0,0,.7); }
-  .rozet { position:absolute; left:-14px; bottom:28px; background:var(--krem); color:var(--murdum); font-weight:600; font-size:14px;
-    padding:10px 16px; border-radius:999px; box-shadow:0 12px 30px -12px rgba(0,0,0,.5); }
-  .rozet .yildiz { letter-spacing:0; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  /* Işıltı ve hareket */
+  .isiltilar { position:absolute; inset:0; pointer-events:none; z-index:0; }
+  .isilti { position:absolute; width:var(--b,10px); height:var(--b,10px); color:var(--altin); opacity:0;
+    animation:parla var(--s,3.2s) ease-in-out var(--g,0s) infinite; }
+  .isilti svg { width:100%; height:100%; display:block; filter:drop-shadow(0 0 6px rgba(255,220,160,.8)); }
+  @keyframes parla { 0%,100% { opacity:0; transform:scale(.3) rotate(0deg); } 45% { opacity:1; transform:scale(1) rotate(45deg); } 60% { opacity:.9; } }
+  .parilti { background:linear-gradient(100deg, var(--gul) 0%, var(--gul) 38%, #FFF3E0 50%, var(--gul) 62%, var(--gul) 100%);
+    background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:isik 5s ease-in-out infinite; }
+  @keyframes isik { 0% { background-position:120% 0; } 60%,100% { background-position:-30% 0; } }
+  .kemer { overflow:visible; }
+  .kemer .cerceve { position:relative; overflow:hidden; border-radius:999px 999px 22px 22px; box-shadow:0 30px 60px -24px rgba(0,0,0,.7); }
+  .kemer .cerceve img { box-shadow:none; border-radius:0; }
+  .kemer .cerceve::after { content:""; position:absolute; inset:0; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+    transform:translateX(-120%); animation:parilda 6s ease-in-out 1.2s infinite; }
+  @keyframes parilda { 0% { transform:translateX(-120%); } 30%,100% { transform:translateX(120%); } }
+  .kemer::before { animation:hale 4s ease-in-out infinite; }
+  @keyframes hale { 50% { border-color:rgba(231,190,130,.95); box-shadow:0 0 28px rgba(201,162,107,.35); } }
+  .ust-izgara > div > * { animation:belir .9s cubic-bezier(.2,.7,.2,1) both; }
+  .ust-izgara > div > *:nth-child(2) { animation-delay:.12s; } .ust-izgara > div > *:nth-child(3) { animation-delay:.24s; } .ust-izgara > div > *:nth-child(4) { animation-delay:.36s; }
+  .kemer { animation:belir 1.1s cubic-bezier(.2,.7,.2,1) .2s both; }
+  @keyframes belir { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  .birincil { position:relative; overflow:hidden; }
+  .birincil::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+    transform:translateX(-130%); animation:parilda 4.5s ease-in-out 2s infinite; }
+  html:not(.js-yok) .gor { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--gecikme,0s); }
+  html:not(.js-yok) .gor.gorundu { opacity:1; transform:none; }
+  .kare, .ekip img, .salon img { transition:transform .5s ease, box-shadow .5s ease, opacity .8s ease; }
+  @media (hover:hover) { .kare:hover, .ekip img:hover, .salon img:hover { transform:scale(1.03); box-shadow:0 20px 40px -18px rgba(43,18,32,.45); } }
+
+  .ekip { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); }
+  .ekip img, .salon img { display:block; width:100%; height:auto; object-fit:cover; border-radius:20px; background:var(--pudra); }
+  .ekip img { aspect-ratio:4/5; }
+  .ekip .ekip-buyuk { grid-column:1 / -1; aspect-ratio:4/3; object-position:center 30%; border-radius:999px 999px 20px 20px; }
+  .salon { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); }
+  .salon img { aspect-ratio:4/5; }
+  .salon .salon-genis { grid-column:1 / -1; aspect-ratio:640/470; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .isilti, .parilti, .kemer, .kemer::before, .kemer .cerceve::after, .birincil::after, .ust-izgara > div > * { animation:none !important; }
+    .isilti { opacity:.7; } .parilti { color:var(--gul); background:none; }
+    html .gor { opacity:1 !important; transform:none !important; transition:none !important; }
+  }
 
   /* Bölümler */
   section { padding:64px 0; }
@@ -140,9 +178,6 @@
   .kare { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:20px; background:var(--pudra); }
   .instagram { display:inline-flex; margin-top:20px; font-weight:600; color:var(--murdum-2); }
 
-  .yorum-bant { background:var(--murdum); color:var(--krem); border-radius:28px; padding:40px 28px; display:grid; gap:24px; }
-  .buyuk-puan { font-family:var(--serif); font-size:88px; line-height:1; }
-  .yorum-bant p { margin:0; opacity:.85; }
 
   details { background:#fff; border:1px solid var(--cizgi); border-radius:18px; padding:4px 20px; margin-bottom:10px; }
   summary { cursor:pointer; font-weight:600; padding:16px 0; list-style:none; display:flex; justify-content:space-between; gap:16px; }
@@ -176,7 +211,10 @@
     .ust-izgara { grid-template-columns:1.25fr 1fr; }
     .kemer { width:380px; }
     .galeri { grid-template-columns:repeat(4, 1fr); }
-    .yorum-bant { grid-template-columns:auto 1fr; align-items:center; padding:48px; }
+    .ekip { grid-template-columns:repeat(4, 1fr); grid-template-rows:auto auto; }
+    .ekip .ekip-buyuk { grid-column:1 / 3; grid-row:1 / 3; aspect-ratio:auto; height:100%; }
+    .salon { grid-template-columns:2fr 1fr 1fr; align-items:stretch; }
+    .salon .salon-genis { grid-column:auto; aspect-ratio:auto; height:100%; }
     .iletisim { grid-template-columns:1fr 1fr; }
     .alt-cubuk { display:none; }
     footer { padding-bottom:40px; }
@@ -188,6 +226,7 @@
 <div class="taslak" role="note">Taslak sayfa · bilgiler henüz son hâlinde değil</div>
 
 <header class="ust">
+  <div class="isiltilar" aria-hidden="true"></div>
   <div class="kap">
     <div class="marka">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-3 0-4.5 3.4-4.5 7.5v6a4.5 4.5 0 009 0v-6C16.5 5.4 15 2 12 2z" fill="#E7A6B4"/></svg>
@@ -195,11 +234,11 @@
     </div>
     <div class="ust-izgara">
       <div>
-        <h1>Nail Artist<br>by <em>Aslı Tanrıverdi</em></h1>
+        <h1>Nail Artist<br>by <em class="parilti">Aslı Tanrıverdi</em></h1>
         <p class="alt-baslik">Çekmeköy'de manikür, pedikür, protez tırnak ve nail art. Her tırnak ayrı bir tasarım.</p>
         <a class="puan" href="https://maps.google.com/?cid=4415271898463827249" rel="noopener">
           <span class="yildiz" aria-hidden="true">★★★★★</span>
-          <span><strong>4,7</strong> · Google'da 211 yorum</span>
+          <span><strong>4,7</strong> · Google'da 211 yorum</span><span aria-hidden="true" style="opacity:.7">→</span>
         </a>
         <div class="dugmeler">
           <a class="dugme birincil" href="https://yekpare.xyz/randevu.html?salon=asli-tanriverdi">
@@ -213,8 +252,7 @@
         </div>
       </div>
       <figure class="kemer">
-        <img src="img/vitrin.jpg" width="880" height="1100" alt="Aslı Tanrıverdi'nin yaptığı badem tırnaklarda altın detaylı nail art" fetchpriority="high">
-        <figcaption class="rozet"><span class="yildiz">★</span> 4,7 · 211 yorum</figcaption>
+        <div class="cerceve"><img src="img/vitrin.jpg" width="880" height="1100" alt="Aslı Tanrıverdi'nin yaptığı badem tırnaklarda altın detaylı nail art" fetchpriority="high"></div>
       </figure>
     </div>
   </div>
@@ -228,12 +266,12 @@
       <!-- Hizmetler Instagram profilindeki tanıtım yazısından (7.12.2026); fiyat yazılmadı. -->
       <p class="giris">Bakımlı, sade tırnaklardan el boyaması nail art'a; kaştan kirpiğe. Hangi tasarımın size uyduğunu randevuda birlikte seçeriz.</p>
       <div class="hizmetler">
-        <article class="hizmet"><h3>Manikür</h3><p>Medikal ve klasik manikür; tırnak ve et bakımı, şekillendirme.</p></article>
-        <article class="hizmet"><h3>Pedikür</h3><p>Medikal, klasik ve spa pedikür; ayak tırnağı bakımı.</p></article>
-        <article class="hizmet"><h3>Protez tırnak</h3><p>İstediğiniz uzunluk ve biçimde tırnak; bakım ve dolgu.</p></article>
-        <article class="hizmet"><h3>Nail art</h3><p>El boyaması desenler, fransız, kedi gözü ve özel gün tasarımları.</p></article>
-        <article class="hizmet"><h3>Microblading ve kaş</h3><p>Kaş tasarımı ve microblading ile doğal görünümlü kaşlar.</p></article>
-        <article class="hizmet"><h3>Dudak ve kirpik</h3><p>Dudak renklendirme, kalıcı makyaj ve ipek kirpik.</p></article>
+        <article class="hizmet gor"><h3>Manikür</h3><p>Medikal ve klasik manikür; tırnak ve et bakımı, şekillendirme.</p></article>
+        <article class="hizmet gor"><h3>Pedikür</h3><p>Medikal, klasik ve spa pedikür; ayak tırnağı bakımı.</p></article>
+        <article class="hizmet gor"><h3>Protez tırnak</h3><p>İstediğiniz uzunluk ve biçimde tırnak; bakım ve dolgu.</p></article>
+        <article class="hizmet gor"><h3>Nail art</h3><p>El boyaması desenler, fransız, kedi gözü ve özel gün tasarımları.</p></article>
+        <article class="hizmet gor"><h3>Microblading ve kaş</h3><p>Kaş tasarımı ve microblading ile doğal görünümlü kaşlar.</p></article>
+        <article class="hizmet gor"><h3>Dudak ve kirpik</h3><p>Dudak renklendirme, kalıcı makyaj ve ipek kirpik.</p></article>
       </div>
     </div>
   </section>
@@ -243,28 +281,44 @@
       <p class="ust-yazi">Galeri</p>
       <h2>Son çalışmalar</h2>
       <div class="galeri">
-        <img class="kare" src="img/calisma-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve nude tonlarda çizgi desenli kısa tırnaklar">
-        <img class="kare" src="img/calisma-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve pembe çizgili, yıldız desenli nail art">
-        <img class="kare" src="img/calisma-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Gri mavi kedi gözü badem tırnaklar">
-        <img class="kare" src="img/calisma-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı fransız uçlu uzun badem tırnaklar">
-        <img class="kare" src="img/calisma-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Yeşil, bordo ve gri kedi gözü tırnaklar">
-        <img class="kare" src="img/calisma-6.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde nude badem tırnaklar">
-        <img class="kare" src="img/calisma-7.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde leopar desenli tırnaklar">
-        <img class="kare" src="img/calisma-8.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Lila renkli kısa badem tırnaklar">
+        <img class="kare gor" src="img/calisma-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve nude tonlarda çizgi desenli kısa tırnaklar">
+        <img class="kare gor" src="img/calisma-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve pembe çizgili, yıldız desenli nail art">
+        <img class="kare gor" src="img/calisma-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Gri mavi kedi gözü badem tırnaklar">
+        <img class="kare gor" src="img/calisma-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı fransız uçlu uzun badem tırnaklar">
+        <img class="kare gor" src="img/calisma-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Yeşil, bordo ve gri kedi gözü tırnaklar">
+        <img class="kare gor" src="img/calisma-6.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde nude badem tırnaklar">
+        <img class="kare gor" src="img/calisma-7.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde leopar desenli tırnaklar">
+        <img class="kare gor" src="img/calisma-8.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Lila renkli kısa badem tırnaklar">
       </div>
       <a class="instagram" href="https://www.instagram.com/nail.artist_asli/" rel="noopener">Daha fazlası Instagram'da: @nail.artist_asli →</a>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section id="ekip" style="padding-top:0">
     <div class="kap">
-      <div class="yorum-bant">
-        <div class="buyuk-puan">4,7<span style="font-size:32px;color:var(--altin)"> ★</span></div>
-        <div>
-          <p style="font-family:var(--serif);font-size:26px;opacity:1;margin-bottom:8px">Google'da 211 müşteri yorumu</p>
-          <p>Yorumların tamamını Google Haritalar kaydında okuyabilirsiniz.</p>
-          <a class="dugme ikincil" style="margin-top:18px" href="https://maps.google.com/?cid=4415271898463827249" rel="noopener">Yorumları oku</a>
-        </div>
+      <p class="ust-yazi gor">Ekibimiz</p>
+      <h2 class="gor">Güler yüzlü, titiz bir ekip</h2>
+      <p class="giris gor">Manikürden kirpiğe, her hizmette alanında deneyimli uzmanlar. Hijyen ve özen bizim için işin ilk adımı.</p>
+      <!-- Ekip üyelerinin adı ve görevi Aslı'dan alınınca her karenin altına yazılacak. -->
+      <div class="ekip">
+        <img class="ekip-buyuk gor" src="img/ekip-1.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Nail Artist ekibi salonun logolu resepsiyonunda">
+        <img class="gor" src="img/ekip-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Ekipten bir uzman manikür yaparken">
+        <img class="gor" src="img/ekip-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Ekipten bir uzman tırnak bakımı yaparken">
+        <img class="gor" src="img/ekip-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Maskeli ve eldivenli bir uzman çalışırken">
+        <img class="gor" src="img/ekip-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salonda ekipten biri">
+      </div>
+    </div>
+  </section>
+
+  <section id="salon" style="padding-top:0">
+    <div class="kap">
+      <p class="ust-yazi gor">Salonumuz</p>
+      <h2 class="gor">Sizi bekleyen ışıltılı köşe</h2>
+      <p class="giris gor">Aydınlık, ferah ve tertemiz bir çalışma alanı. Kahvenizi için, keyfinize bakın.</p>
+      <div class="salon">
+        <img class="salon-genis gor" src="img/salon-2.jpg" width="640" height="470" loading="lazy" decoding="async" alt="Salondaki altın ışıklı Nail Artist by Aslı Tanrıverdi logosu">
+        <img class="gor" src="img/salon-1.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Logolu duvarın önünde pembe kahve fincanı">
+        <img class="gor" src="img/salon-3.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Salonun beyaz camlı giriş kapısı">
       </div>
     </div>
   </section>
@@ -312,5 +366,34 @@
   <a class="dugme ikincil" href="https://wa.me/905302127117?text=Merhaba%2C%20randevu%20almak%20istiyorum." rel="noopener">WhatsApp</a>
 </nav>
 
+<script>
+(function () {
+  var d = document.documentElement; d.classList.remove('js-yok');
+  var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Üst bölüme altın ışıltılar
+  var kap = document.querySelector('.isiltilar');
+  var yildiz = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>';
+  var adet = innerWidth < 700 ? 14 : 24;
+  for (var i = 0; i < adet; i++) {
+    var s = document.createElement('span'); s.className = 'isilti'; s.innerHTML = yildiz;
+    s.style.left = (Math.random() * 96 + 2) + '%'; s.style.top = (Math.random() * 82 + 4) + '%';
+    s.style.setProperty('--b', (6 + Math.random() * 14).toFixed(0) + 'px');
+    s.style.setProperty('--s', (2.4 + Math.random() * 2.8).toFixed(2) + 's');
+    s.style.setProperty('--g', (Math.random() * 4).toFixed(2) + 's');
+    kap.appendChild(s);
+  }
+  // Kaydırınca beliren öğeler
+  var ogeler = document.querySelectorAll('.gor');
+  if (az || !('IntersectionObserver' in window)) { ogeler.forEach(function (o) { o.classList.add('gorundu'); }); return; }
+  ogeler.forEach(function (o) {
+    var kardes = o.parentElement ? Array.prototype.indexOf.call(o.parentElement.children, o) : 0;
+    o.style.setProperty('--gecikme', Math.min(kardes, 5) * 0.08 + 's');
+  });
+  var io = new IntersectionObserver(function (gl) {
+    gl.forEach(function (g) { if (g.isIntersecting) { g.target.classList.add('gorundu'); io.unobserve(g.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  ogeler.forEach(function (o) { io.observe(o); });
+})();
+</script>
 </body>
 </html>
