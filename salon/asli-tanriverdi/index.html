@@ -852,8 +852,13 @@
   footer a { color:var(--murdum-2); }
 
   @media (min-width: 820px) {
-    .ust-izgara { grid-template-columns:1.25fr 1fr; }
-    .kemer { width:380px; }
+    .ust-izgara { grid-template-columns:1.25fr 1fr; margin-top:clamp(16px, 4vh, 44px); }
+    /* Üst bölüm ilk ekrana tam otursun: yükseklik azsa başlık ve fotoğraf küçülür. */
+    .ust { min-height:calc(100vh - 34px); min-height:calc(100svh - 34px); display:flex; flex-direction:column; justify-content:center; }
+    .ust .kap { width:100%; padding-top:24px; padding-bottom:clamp(72px, 10vh, 110px); }
+    h1 { font-size:clamp(44px, min(6.5vw, 10.5vh), 76px); }
+    .kemer { width:clamp(230px, calc((100vh - 240px) * .8), 380px); }
+    #hizmetler { padding-top:40px; }
     .galeri { grid-template-columns:repeat(4, 1fr); }
     .ekip { grid-template-columns:repeat(4, 1fr); grid-template-rows:auto auto; }
     .ekip .ekip-buyuk { grid-column:1 / 3; grid-row:1 / 3; aspect-ratio:auto; height:100%; }
