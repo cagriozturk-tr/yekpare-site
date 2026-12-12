@@ -67,8 +67,15 @@ a { color: inherit; }
 .not { margin: 14px 0 0; font-size: 15px; color: rgba(255,255,255,.8); }
 .teklif { margin: 14px 0 0; font-size: 17px; font-weight: 600; color: #fff; }
 
+.sonuc { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; max-width: 34em; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.4; }
+.sonuc li { padding-left: 30px; position: relative; color: rgba(255,255,255,.92); }
+.sonuc li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: #FFC83D; }
+.sonuc b { color: #fff; }
+.hero .soru { margin: 10px 0 0; font-size: 16px; }
+.hero .soru a { color: #fff; text-underline-offset: 3px; }
+.ekran-g { display: block; width: 100%; height: 460px; object-fit: cover; object-position: top; border-radius: 35px; background: #F3F8FF; }
 /* telefon + WhatsApp mesajı */
-.sahne { position: relative; justify-self: center; width: min(330px, 86%); margin-bottom: -170px; }
+.sahne { position: relative; justify-self: center; width: min(330px, 86%); margin-bottom: -60px; }
 .telefon { background: #0B1226; border-radius: 44px; padding: 10px; box-shadow: 0 30px 60px rgba(7,20,70,.45); }
 .ekran { background: #F3F8FF; color: #0F1F3D; border-radius: 35px; padding: 18px 14px 220px; font-size: 13px; line-height: 1.35; overflow: hidden; }
 .ekran .tarih { font-size: 12px; color: #4A5B78; }
@@ -191,46 +198,27 @@ footer nav a { color: var(--metin); text-underline-offset: 3px; }
       <a class="giris-dugme" href="https://app.yekpare.xyz/">Giriş yap</a>
     </div>
     <div class="hero-yazi">
-      <h1>Randevu defteriniz telefonunuzda.</h1>
+      <h1>Müşteri unutmasın, koltuk boş kalmasın.</h1>
       <!-- İlk ekran sade tutulur (5.12.2026, D-009): başlık, tek satır, Kayıt ol, teklif. Ayrıntılar aşağıdaki bölümlerde. -->
-      <p class="alt">Randevu, müşteri, kasa, stok ve ekip. Sesle randevu, WhatsApp hatırlatma, online randevu. Hepsi telefonunuzda.</p>
+      <p class="alt">Randevu, müşteri ve kasa defteriniz telefonunuzda.</p>
+      <ul class="sonuc">
+        <li><b>Hatırlatma hazır.</b> Yarınki randevular için mesaj WhatsApp’ta açılır, tek dokunuşla gönderirsiniz.</li>
+        <li><b>Boş koltuk görünür.</b> Uzun süredir gelmeyen müşteriyi Yekpare size gösterir.</li>
+        <li><b>Gün sonu net.</b> Kim ödedi, kimin borcu kaldı, tek ekranda.</li>
+      </ul>
       <!-- D-013: reklamdan gelen, reklamın vaadini görür (başlık utm_campaign'a göre). Yalnız ilk ekran metni değişir; etiket yoksa varsayılan kalır. Vaatler yalnız uygulamada olan özelliklerdir. -->
       <script>(function(){var m={'ilk-hatirlat':['Yarın 4 randevu var. Kaçı unutacak?','Hatırlatma mesajı hazır açılır; WhatsApp’tan tek dokunuşla gönderirsiniz.'],'ilk-koltuk':['Koltuk boş kalmasın.','Uzun süredir gelmeyen müşteriyi Yekpare size gösterir; hazır mesaj WhatsApp’ta açılır, göndermek sizde.'],'ilk-gunu-kapat':['Salon kapanıyor. Peki hesap?','Akşam tek düğme: kim geldi, kim gelmedi, tahsilatı girilmemiş iş ve gecikmiş alacak aynı ekranda.']};var c=(location.search.match(/[?&]utm_campaign=([^&#]*)/)||[])[1],t=c&&m[decodeURIComponent(c)];if(!t)return;var h=document.querySelector('.hero h1'),a=document.querySelector('.hero p.alt');if(h)h.textContent=t[0];if(a)a.textContent=t[1];})();</script>
       <!-- D-013: reklamdan gelen yeni ziyaretçinin hesabı yok; üstteki Giriş yap düğmesi onu hesap isteyen ekrana götürüyordu (Clarity + sayım, 6.12). Reklamsız ziyaret ve alttaki bağlantı değişmez. -->
       <script>(function(){if(/[?&]utm_(source|campaign)=/.test(location.search)){var g=document.querySelector('.giris-dugme');if(g)g.style.display='none'}})();</script>
       <div class="dugmeler">
         <a class="dugme" href="https://app.yekpare.xyz/?kayit=1">Ücretsiz deneyin</a>
-        <a class="dugme wa" aria-label="WhatsApp’tan bize danışın" href="https://wa.me/905327656900?text=Merhaba%2C%20Yekpare%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor" style="margin-right:10px;flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Bize danışın</a>
       </div>
       <p class="teklif">30 gün ücretsiz, kart istenmez.</p>
+      <p class="soru"><a href="https://wa.me/905327656900?text=Merhaba%2C%20Yekpare%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">Sorunuz mu var? WhatsApp’tan yazın</a></p>
     </div>
     <div class="sahne">
-      <div class="telefon" role="group" aria-label="Yekpare uygulamasının Bugün ekranı: sekiz kısayol kutusu, günü kapatma kartı ve bugünün randevuları.">
-        <div class="ekran" aria-hidden="true">
-          <div class="tarih">Çarşamba, 11 Kasım</div>
-          <div class="ad">Kuzey Güzellik</div>
-          <div class="izgara">
-            <a class="kutu ana" href="#ekranlar"><svg><use href="#i-takvim"/></svg>Yeni randevu</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-musteri"/></svg>Müşteri</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-kasa"/></svg>Kasa</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-mesaj"/></svg>Mesaj</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-stok"/></svg>Stok<span class="rozet">2</span></a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-hizmet"/></svg>Hizmet</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-personel"/></svg>Personel</a>
-            <a class="kutu" href="#ekranlar"><svg><use href="#i-link"/></svg>Online</a>
-          </div>
-          <div class="seritcik">Şimdi yap</div>
-          <div class="gunu-kapat">Günü kapat · 2 açık iş</div>
-          <div class="seritcik">Randevular · bugün</div>
-          <div class="randevu"><b>10:30</b><span>Aslı T. · Cilt bakımı</span><i>Onaylı</i></div>
-          <div class="randevu"><b>14:00</b><span>Merve K. · Saç boyama</span><i class="bekliyor">Bekliyor</i></div>
-          <div class="randevu"><b>16:30</b><span>Elif S. · Manikür</span><i>Onaylı</i></div>
-        </div>
-      </div>
-      <div class="mesaj" role="img" aria-label="Örnek WhatsApp hatırlatma mesajı">
-        <span class="kim">Kuzey Güzellik</span>
-        Merhaba Aslı Hanım, yarın saat 10:30’daki cilt bakımı randevunuzu bekliyoruz. Onaylamak ya da iptal etmek için: <u>yekpare.co/o?k=8f3a…</u>
-        <small>18:02</small>
+      <div class="telefon">
+        <img class="ekran-g" src="ekran/3-whatsapp.jpg" width="460" height="1000" alt="Yekpare WhatsApp ekranı: yarınki randevular listelenir, her birinin yanında Hatırlat düğmesi var">
       </div>
     </div>
   </div>
