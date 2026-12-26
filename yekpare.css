@@ -73,3 +73,5 @@ footer .wrap{gap:15px}footer .logo{width:100%}.portrait{max-width:280px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .art{overflow:visible}.art a:hover rect,.art a:focus rect{stroke:#2563ff;stroke-width:2}
+
+.use-case{padding-bottom:52px}.use-case h2{font-size:clamp(24px,2.3vw,32px);margin-bottom:14px}.use-case p{max-width:76ch;line-height:1.65;color:var(--muted);margin-top:10px}.use-case a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
