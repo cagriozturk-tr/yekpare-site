@@ -9,7 +9,21 @@
 #kurucu p+p{margin-top:15px}
 .story{padding:42px 0}.story p{max-width:840px}.story h2{margin:14px 0}
 .facts{padding-bottom:32px}.facts h3{font-size:32px;color:var(--blue);margin-top:0}
-.career{padding-top:16px}.career p{padding:18px 0;border-bottom:1px solid var(--line)}.career b{display:block;color:var(--ink)}
+.background{display:grid;grid-template-columns:1.8fr 1fr;gap:6%;padding:16px 0 64px}
+.background section{padding:0;scroll-margin-top:24px}
+.background h3{margin:3px 0;font-size:clamp(20px,2vw,24px)}
+.background strong{color:var(--blue);font-weight:600}
+.background p{margin-top:5px;font-size:16px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 28px 30px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:not(:last-child)::before{content:"";position:absolute;left:6px;top:12px;height:100%;width:2px;background:#bbd3ff}
+.timeline li::after{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;border:3px solid var(--blue);border-radius:50%;background:white}
+.timeline li:first-child::after{background:var(--blue);box-shadow:0 0 0 4px #e6efff}
+.timeline .period{color:var(--muted);font-size:15px;font-weight:600}
+.education{background:#f5f8ff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.education article+article{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+@media(max-width:900px){.background{grid-template-columns:1fr;gap:38px;padding-bottom:38px}.education{padding:20px}}
 @media(max-width:760px){#kurucu .portrait{grid-row:1;width:168px;justify-self:start}#kurucu{padding-top:20px}.story{padding:30px 0}}
 </style><meta property="og:site_name" content="Yekpare"><meta property="og:locale" content="tr_TR">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://yekpare.co/#org", "name": "Yekpare", "url": "https://yekpare.co/", "logo": "https://yekpare.co/ikon.png", "telephone": "+905554256961", "email": "cozturk@yekpare.co", "founder": {"@id": "https://yekpare.co/hakkimizda/#kurucu", "@type": "Person", "name": "Çağrı Öztürk"}}, {"@type": "WebSite", "@id": "https://yekpare.co/#site", "name": "Yekpare", "url": "https://yekpare.co/", "inLanguage": "tr-TR", "publisher": {"@id": "https://yekpare.co/#org"}}, {"@type": "AboutPage", "url": "https://yekpare.co/hakkimizda/", "name": "Yekpare hakkında | Kurucu Çağrı Öztürk", "description": "Çağrı Öztürk’ün ihracat ve lojistik deneyiminin Yekpare’nin alıcı araştırması, müşteri takibi ve randevu çözümlerine nasıl yön verdiğini okuyun.", "isPartOf": {"@id": "https://yekpare.co/#site"}, "inLanguage": "tr-TR", "about": {"@id": "https://yekpare.co/hakkimizda/#kurucu", "@type": "Person", "name": "Çağrı Öztürk", "sameAs": "https://www.linkedin.com/in/cagriozturktr/"}}]}</script>
@@ -119,10 +133,30 @@ new ResizeObserver(show).observe(mapEl);
   }catch(e){document.getElementById('regions').remove();document.getElementById("mapbox").innerHTML='<p style="padding:24px;color:var(--muted)">Çalışmaları aşağıdaki listeden inceleyebilirsiniz.</p>'}
 })();
 </script>
-<section class="wrap career"><h2>Kariyer ve eğitim</h2>
-<p><b>2002–2007 · OMSAN Lojistik</b>Uluslararası lojistik ve müşteri yönetimi alanlarında çalıştım.</p>
-<p><b>2007–2008 · Doğu Karadeniz İhracatçılar Birliği</b>İhracatçı birliklerindeki kariyerime uzman yardımcısı olarak başladım.</p>
-<p><b>2008–2026 · İTKİB</b>Tekstil, deri ve halı sektörlerinde üç şubenin kurucu müdürlüğünü üstlendim. 2023–2026 yılları arasında Genel Sekreter Yardımcısı olarak görev yaptım.</p>
-<p><b>Eğitim</b>Bilkent Üniversitesi, Uluslararası İlişkiler lisansı<br>İstanbul Gelişim Üniversitesi, Uluslararası Lojistik yüksek lisansı</p></section>
+<div class="wrap background">
+<section id="kariyer"><h2>Kariyer</h2>
+<ol class="timeline">
+<li><div class="period">2026 – Günümüz</div>
+<h3>Yekpare</h3>
+<strong>Kurucu</strong>
+<p>İşletmelerin alıcı bulmasını, müşterilerini takip etmesini ve randevularını yönetmesini kolaylaştıran yazılımlar geliştiriyorum.</p></li>
+<li><div class="period">2008–2026</div>
+<h3>İTKİB</h3>
+<strong>Genel Sekreter Yardımcısı (2023–2026)</strong>
+<p>Tekstil, deri ve halı sektörlerinde üç şubenin kurucu müdürlüğünü üstlendim.</p></li>
+<li><div class="period">2007–2008</div>
+<h3>Doğu Karadeniz İhracatçılar Birliği</h3>
+<strong>Uzman Yardımcısı</strong></li>
+<li><div class="period">2002–2007</div>
+<h3>OMSAN Lojistik A.Ş.</h3>
+<strong>Müşteri Temsilcisi</strong>
+<p>Uluslararası lojistik operasyonları ve müşteri ilişkileri yönetimi alanlarında görev aldım.</p></li>
+</ol></section>
+<section id="egitim"><h2>Eğitim</h2>
+<div class="education">
+<article><strong>Yüksek Lisans</strong><h3>İstanbul Gelişim Üniversitesi</h3><p>Uluslararası Lojistik</p></article>
+<article><strong>Lisans</strong><h3>Bilkent Üniversitesi</h3><p>Uluslararası İlişkiler</p></article>
+</div></section>
+</div>
 <div class="wrap contact"><h2>İşletmeniz için neye ihtiyacınız var?</h2><a class="btn" href="mailto:cozturk@yekpare.co">cozturk@yekpare.co <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
 <footer><div class="wrap"><a href="/" class="logo"><img src="/ikon.png" alt="">Yekpare</a><a href="tel:+905554256961">0555 425 69 61</a><a href="https://wa.me/905554256961">WhatsApp</a><a href="/randevu/#fiyat">Salon planları</a><a href="/destek">Destek</a><a href="/gizlilik">Gizlilik</a><a href="/hesap-silme">Hesap silme</a><a href="https://www.linkedin.com/in/cagriozturktr/">LinkedIn</a></div></footer></body></html>
