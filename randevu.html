@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Randevu talebi</title>
+<script>
+if (location.pathname === '/randevu' && !new URLSearchParams(location.search).has('salon')) {
+  location.replace('/randevu/' + location.search + location.hash);
+}
+</script>
 <link rel="stylesheet" href="stil.css">
 <style>
   label { display:block; font-weight:600; margin:16px 0 6px; }
