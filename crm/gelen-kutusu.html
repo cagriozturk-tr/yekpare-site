@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birleşik Gelen Kutusu — Konsept Demo</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202e;--muted:#6b7686;--line:#e4e8ee;--brand:#1f4e8c;--wa:#25a244;--ig:#c13584;--mail:#3b6fd4;--sel:#eaf1fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;height:100vh;display:flex;flex-direction:column}
+.demo{background:#14213d;color:#f7f5f0;font-size:12.5px;padding:6px 14px;display:flex;gap:10px;align-items:center}
+.demo b{background:#b8893b;color:#fff;border-radius:4px;padding:1px 7px;font-weight:600}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0 8px 0 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip .n{font-size:12px;background:#0001;border-radius:999px;padding:0 7px}
+.chip.on .n{background:#fff3}
+.sp{flex:1}
+select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
+.main{flex:1;display:grid;grid-template-columns:340px 1fr 290px;min-height:0}
+.list{background:var(--panel);border-right:1px solid var(--line);overflow:auto}
+.row{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:10px}
+.row:hover{background:#f8fafc}.row.sel{background:var(--sel)}
+.av{width:36px;height:36px;border-radius:50%;background:#dfe6f0;display:grid;place-items:center;font-weight:600;color:var(--brand);position:relative}
+.badge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:9px;height:9px;fill:#fff}
+.who{font-weight:600}.prev{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.meta{text-align:right;font-size:12px;color:var(--muted)}
+.unr{display:inline-block;background:#d93025;color:#fff;border-radius:999px;font-size:11.5px;padding:0 6px;margin-top:3px}
+.rep{font-size:11.5px;color:var(--muted)}
+.thread{display:flex;flex-direction:column;min-width:0;min-height:0}
+.th-h{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center}
+.pill{font-size:12px;border-radius:999px;padding:2px 10px;color:#fff}
+.msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:68%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.m.out{align-self:flex-end;background:var(--sel);border-color:#cfe0f6}
+.m small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.day{align-self:center;color:var(--muted);font-size:12px}
+.mailsub{font-weight:600;margin-bottom:2px}
+.reply{background:var(--panel);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px}
+.reply input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.reply button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:0 18px;font:inherit;cursor:pointer}
+.side{background:var(--panel);border-left:1px solid var(--line);padding:16px;overflow:auto}
+.side h3{margin:0 0 4px;font-size:15px}.side .k{color:var(--muted);font-size:12px;margin-top:12px}
+.tag{display:inline-block;background:#eef1f5;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font-size:12.5px}
+.empty{display:grid;place-items:center;color:var(--muted);height:100%}
+@media(max-width:900px){.main{grid-template-columns:1fr}.side,.thread{display:none}.main.open .list{display:none}.main.open .thread{display:flex}}
+body{height:100dvh;--brand:#1558eb;--sel:#eaf1ff;--ink:#0b2045}
+.demo a{color:white;font-weight:600;white-space:nowrap}
+.main{grid-template-columns:320px minmax(0,1fr) 240px}
+.th-h{flex-wrap:wrap;overflow-wrap:anywhere}
+.reply input,.row>div,.list{min-width:0}
+.row{grid-template-columns:36px minmax(0,1fr) auto}
+.m{overflow-wrap:anywhere;flex-shrink:0}
+.back{display:none}
+#chips{display:flex;flex-wrap:wrap;gap:5px}
+@media(max-width:900px){
+.main{grid-template-columns:minmax(0,1fr)}
+.back{display:block;background:white;color:var(--brand);border:1px solid var(--line);border-radius:9px;padding:8px;min-height:44px;cursor:pointer}
+.th-h{padding:8px;gap:7px}.th-h>.rep,.th-h>.av,.th-h>.sp{display:none}
+.top{gap:8px;padding:8px}.top h1{font-size:16px;margin:0}.top label{font-size:12px}
+.top .sp{display:none}#chips{order:3}.chip{font-size:12px;padding:6px}
+.reply{padding:8px}.reply input{font-size:16px}.m{max-width:90%}
+body:has(.main.open) .top{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo"><a href="/crm/">← CRM’ye dön</a><span>Demo · Yanıtlar sadece bu ekranda görünür.</span></div>
+<div class="top">
+  <h1>Gelen Kutusu</h1>
+  <span id="chips"></span>
+  <span class="sp"></span>
+  <label>Temsilci <select id="rep"><option value="">Tüm temsilciler</option></select></label>
+</div>
+<div class="main" id="main">
+  <div class="list" id="list"></div>
+  <div class="thread" id="thread"></div>
+  <div class="side" id="side"></div>
+</div>
+
+<script>
+const CH={wa:{ad:"WhatsApp",renk:"#25a244",ikon:'<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/>'},
+          ig:{ad:"Instagram",renk:"#c13584",ikon:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-3H6a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4z"/>'},
+          mail:{ad:"E-posta",renk:"#3b6fd4",ikon:'<path d="M2 5h20v14H2zM2 5l10 8 10-8" />'}};
+const REPS=["Ayşe K.","Mehmet D.","Selin A."];
+const K=[
+ {
+  "ad": "Deniz Yalçın",
+  "ch": "wa",
+  "rep": "Ayşe K.",
+  "tel": "+90 555 000 0001",
+  "id": 1,
+  "ilgi": [
+   "Deri ayakkabı"
+  ],
+  "asama": "Numune",
+  "butce": "600 çift",
+  "okunmamis": 1,
+  "saat": "15:32",
+  "m": [
+   [
+    "g",
+    "Milano’da görüştüğümüz taba derili modeli hatırlıyor musunuz?",
+    "15:30"
+   ],
+   [
+    "c",
+    "Evet, 412 kodlu model. Siyah ve taba renkleri hazır.",
+    "15:31"
+   ],
+   [
+    "g",
+    "İki renkten de 38 numara numune gönderebilir misiniz?",
+    "15:32"
+   ]
+  ]
+ },
+ {
+  "ad": "Burak Şen",
+  "ch": "ig",
+  "rep": "Mehmet D.",
+  "tel": "@burak.sen.demo",
+  "id": 2,
+  "ilgi": [
+   "Çanta"
+  ],
+  "asama": "Teklif",
+  "butce": "300 adet",
+  "okunmamis": 0,
+  "saat": "14:32",
+  "m": [
+   [
+    "g",
+    "Düsseldorf fuarında gördüğümüz çantanın fiyatını alabilir miyiz?",
+    "14:30"
+   ],
+   [
+    "c",
+    "300 adet için birim fiyatımız 32 avro.",
+    "14:31"
+   ],
+   [
+    "g",
+    "Hamburg teslim nakliye bedelini de paylaşır mısınız?",
+    "14:32"
+   ]
+  ]
+ },
+ {
+  "ad": "Elif Arslan",
+  "ch": "mail",
+  "rep": "Selin A.",
+  "tel": "elif.arslan@example.com",
+  "id": 3,
+  "ilgi": [
+   "Döşemelik deri"
+  ],
+  "asama": "Teknik inceleme",
+  "butce": "1.200 m²",
+  "okunmamis": 0,
+  "saat": "13:32",
+  "m": [
+   [
+    "g",
+    "Koleksiyonun aşınma testi raporu var mı?",
+    "13:30"
+   ],
+   [
+    "c",
+    "Raporu ve renk kartelasını dün ilettim.",
+    "13:31"
+   ],
+   [
+    "g",
+    "Teşekkürler, satın alma ekibimiz inceliyor.",
+    "13:32"
+   ]
+  ],
+  "konu": "Döşemelik deri · Teknik inceleme"
+ },
+ {
+  "ad": "Can Öztaş",
+  "ch": "wa",
+  "rep": "Mehmet D.",
+  "tel": "+90 555 000 0004",
+  "id": 4,
+  "ilgi": [
+   "Spor ayakkabı"
+  ],
+  "asama": "Üretim",
+  "butce": "2.000 çift",
+  "okunmamis": 1,
+  "saat": "12:32",
+  "m": [
+   [
+    "g",
+    "İlk parti ne zaman hazır olur?",
+    "12:30"
+   ],
+   [
+    "c",
+    "Üretim 12 Ocak’ta tamamlanacak.",
+    "12:31"
+   ],
+   [
+    "g",
+    "Sevk öncesi kontrolü 13 Ocak’a planlayalım.",
+    "12:32"
+   ]
+  ]
+ },
+ {
+  "ad": "Zeynep Aksoy",
+  "ch": "ig",
+  "rep": "Ayşe K.",
+  "tel": "@zeynep.aksoy.demo",
+  "id": 5,
+  "ilgi": [
+   "Deri kemer"
+  ],
+  "asama": "Yeni talep",
+  "butce": "500 adet",
+  "okunmamis": 0,
+  "saat": "11:32",
+  "m": [
+   [
+    "g",
+    "Kemerlerde özel logo uyguluyor musunuz?",
+    "11:30"
+   ],
+   [
+    "c",
+    "Evet, sıcak baskı yapabiliyoruz.",
+    "11:31"
+   ],
+   [
+    "g",
+    "500 adet için kalıp maliyetini paylaşabilir misiniz?",
+    "11:32"
+   ]
+  ]
+ },
+ {
+  "ad": "Kemal Er",
+  "ch": "mail",
+  "rep": "Mehmet D.",
+  "tel": "kemal.er@example.com",
+  "id": 6,
+  "ilgi": [
+   "Bot"
+  ],
+  "asama": "Sipariş",
+  "butce": "800 çift",
+  "okunmamis": 0,
+  "saat": "10:32",
+  "m": [
+   [
+    "g",
+    "Numuneleri onayladık.",
+    "10:30"
+   ],
+   [
+    "c",
+    "Teşekkürler, proforma faturayı hazırlıyoruz.",
+    "10:31"
+   ],
+   [
+    "g",
+    "Numara dağılımını da ekledim.",
+    "10:32"
+   ]
+  ],
+  "konu": "Bot · Sipariş"
+ },
+ {
+  "ad": "Ayten Polat",
+  "ch": "wa",
+  "rep": "Selin A.",
+  "tel": "+90 555 000 0007",
+  "id": 7,
+  "ilgi": [
+   "Cüzdan"
+  ],
+  "asama": "Ambalaj",
+  "butce": "1.500 adet",
+  "okunmamis": 1,
+  "saat": "09:32",
+  "m": [
+   [
+    "g",
+    "Hediye kutusu seçeneklerinizi görebilir miyiz?",
+    "09:30"
+   ],
+   [
+    "c",
+    "İki farklı kutu örneği gönderdim.",
+    "09:31"
+   ],
+   [
+    "g",
+    "Lacivert kutuyla ilerleyelim.",
+    "09:32"
+   ]
+  ]
+ },
+ {
+  "ad": "Mert Kaplan",
+  "ch": "ig",
+  "rep": "Selin A.",
+  "tel": "@mert.kaplan.demo",
+  "id": 8,
+  "ilgi": [
+   "Süet"
+  ],
+  "asama": "Sevkiyat",
+  "butce": "750 m²",
+  "okunmamis": 0,
+  "saat": "08:32",
+  "m": [
+   [
+    "g",
+    "Koli listesini iletir misiniz?",
+    "08:30"
+   ],
+   [
+    "c",
+    "Liste ve fatura e-postanızda.",
+    "08:31"
+   ],
+   [
+    "g",
+    "Belgeleri gümrük müşavirimize ilettim.",
+    "08:32"
+   ]
+  ]
+ }
+];
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let kanal="",rep="",sec=1;
+const $=s=>document.querySelector(s);
+const ikon=c=>`<span class="badge" style="background:${CH[c].renk}"><svg viewBox="0 0 24 24">${CH[c].ikon}</svg></span>`;
+const bas=a=>a.split(" ").map(x=>x[0]).slice(0,2).join("");
+function chips(){
+  const say=c=>K.filter(k=>(!rep||k.rep===rep)&&(!c||k.ch===c)).reduce((a,k)=>a+k.okunmamis,0);
+  $("#chips").innerHTML=[["","Tümü"],["wa","WhatsApp"],["ig","Instagram"],["mail","E-posta"]].map(([c,t])=>
+   `<button class="chip ${kanal===c?"on":""}" data-c="${c}">${t}<span class="n">${say(c)}</span></button>`).join(" ");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{kanal=b.dataset.c;ciz()});
+}
+function liste(){
+  const f=K.filter(k=>(!kanal||k.ch===kanal)&&(!rep||k.rep===rep));
+  $("#list").innerHTML=f.map(k=>{const son=k.m[k.m.length-1][0]==="c"?"Siz: ":"";
+   return `<div role="button" tabindex="0" class="row ${k.id===sec?"sel":""}" data-id="${k.id}"><div class="av">${bas(k.ad)}${ikon(k.ch)}</div>
+   <div><div class="who">${k.ad}</div><div class="prev">${son}${esc(k.m[k.m.length-1][1])}</div><div class="rep">Temsilci: ${k.rep}</div></div>
+   <div class="meta">${k.saat}<br>${k.okunmamis?`<span class="unr">${k.okunmamis}</span>`:""}</div></div>`}).join("")||`<div class="empty" style="padding:40px">Bu filtrede konuşma yok</div>`;
+  document.querySelectorAll(".row").forEach(r=>r.onclick=()=>{sec=+r.dataset.id;document.querySelector("#main").classList.add("open");ciz()});
+}
+function ayrinti(){
+  const k=K.find(x=>x.id===sec);
+  if(!k){$("#thread").innerHTML='<div class="empty">Bir konuşma seç</div>';$("#side").innerHTML="";return}
+  $("#thread").innerHTML=`<div class="th-h"><button class="back">← Liste</button><div class="av">${bas(k.ad)}</div><div><b>${k.ad}</b><div class="rep">${k.tel}</div></div><span class="pill" style="background:${CH[k.ch].renk}">${CH[k.ch].ad}</span><span class="sp"></span><span class="rep">Temsilci: ${k.rep}</span></div>
+  <div class="msgs"><div class="day">Bugün</div>${k.konu?`<div class="mailsub">Konu: ${k.konu}</div>`:""}${k.m.map(([y,t,s])=>`<div class="m ${y==="c"?"out":""}">${esc(t)}<small>${s}</small></div>`).join("")}</div>
+  <form class="reply"><input aria-label="Demo yanıtı" maxlength="2000" required placeholder="${CH[k.ch].ad} üzerinden yanıtla…"><button>Gönder</button></form>`;
+  $(".back").onclick=()=>{$("#main").classList.remove("open");$(".row.sel")?.focus()};
+  $(".reply").onsubmit=e=>{
+    e.preventDefault();
+    const text=$(".reply input").value.trim();
+    if(!text)return;
+    k.saat=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+    k.m.push(["c",text,k.saat]);
+    k.okunmamis=0;
+    ciz();
+    $(".msgs").scrollTop=$(".msgs").scrollHeight;
+    $(".reply input").focus();
+  };
+  $("#side").innerHTML=`<h3>${k.ad}</h3><div class="rep">${CH[k.ch].ad} · ${k.tel}</div>
+  <div class="k">Aşama</div><div>${k.asama}</div><div class="k">Talep miktarı</div><div>${k.butce}</div>
+  <div class="k">İlgilendiği</div><div>${k.ilgi.map(i=>`<span class="tag">${i}</span>`).join("")}</div>
+  <div class="k">Sorumlu temsilci</div><div>${k.rep}</div>
+  <div class="k">Diğer kanallar</div><div class="rep">Bu kişinin başka kanaldan yazışması bulunursa aynı kartta birleşir.</div>`;
+}
+function ciz(){
+ const filtered=K.filter(k=>(!kanal||k.ch===kanal)&&(!rep||k.rep===rep));
+ if(!filtered.some(k=>k.id===sec)){sec=filtered[0]?.id;$("#main").classList.remove("open")}
+ chips();liste();ayrinti();
+}
+$("#list").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.closest(".row")?.click()}};
+REPS.forEach(r=>{const o=document.createElement("option");o.value=o.textContent=r;$("#rep").appendChild(o)});
+$("#rep").onchange=e=>{rep=e.target.value;ciz()};
+ciz();
+</script>
+</body>
+</html>

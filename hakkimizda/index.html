@@ -13,7 +13,7 @@
 @media(max-width:760px){#kurucu .portrait{grid-row:1;width:168px;justify-self:start}#kurucu{padding-top:20px}.story{padding:30px 0}}
 </style><meta property="og:site_name" content="Yekpare"><meta property="og:locale" content="tr_TR">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://yekpare.co/#org", "name": "Yekpare", "url": "https://yekpare.co/", "logo": "https://yekpare.co/ikon.png", "telephone": "+905554256961", "email": "cozturk@yekpare.co", "founder": {"@id": "https://yekpare.co/hakkimizda/#kurucu", "@type": "Person", "name": "Çağrı Öztürk"}}, {"@type": "WebSite", "@id": "https://yekpare.co/#site", "name": "Yekpare", "url": "https://yekpare.co/", "inLanguage": "tr-TR", "publisher": {"@id": "https://yekpare.co/#org"}}, {"@type": "AboutPage", "url": "https://yekpare.co/hakkimizda/", "name": "Yekpare hakkında | Kurucu Çağrı Öztürk", "description": "Çağrı Öztürk’ün ihracat ve lojistik deneyiminin Yekpare’nin alıcı araştırması, müşteri takibi ve randevu çözümlerine nasıl yön verdiğini okuyun.", "isPartOf": {"@id": "https://yekpare.co/#site"}, "inLanguage": "tr-TR", "about": {"@id": "https://yekpare.co/hakkimizda/#kurucu", "@type": "Person", "name": "Çağrı Öztürk", "sameAs": "https://www.linkedin.com/in/cagriozturktr/"}}]}</script>
-</head>
+<link rel="stylesheet" href="/ornekler.css?v=4"></head>
 <body><header><div class="wrap"><a href="/" class="logo"><img src="/ikon.png" alt="">Yekpare</a><nav aria-label="Ana menü" id="menu"><a href="/ihracat/">İhracat</a><a href="/randevu/">Randevu ve Kasa</a><a href="/crm/">CRM</a><a href="/hakkimizda/" aria-current="page">Hakkımızda</a></nav>
 <button type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="wrap story" id="cozumler"><div class="eyebrow">YEKPARE HAKKINDA</div>
@@ -26,6 +26,99 @@
 <article class="card"><h3>Yaklaşık %140</h3><p>İTKİB’de yönetiminde görev aldığım deri ve ayakkabı B2B platformlarında kayıtlı profesyonel alıcı sayısı 2.500’den yaklaşık 6.000’e yükseldi.</p></article>
 <article class="card"><h3>170 ülke</h3><p>Bu platformlara kayıtlı alıcıların bulunduğu ülke sayısı 145’ten 170’e çıktı.</p></article>
 <article class="card"><h3>60+ program</h3><p>Uluslararası fuarlar, ticaret heyetleri ve alım heyetleri kapsamında üreticilerle satın alma ekiplerini bir araya getiren çalışmalarda görev aldım.</p></article></div></section>
+<section class="wrap sample" id="dunya"><h2>Uluslararası çalışmalarımdan örnekler</h2>
+<p>Uluslararası fuar ve ticaret heyeti organizasyonlarında görev aldım. 21 ülkeden 80 küresel markanın satın alma ekiplerini Türk ihracatçılarla buluşturan “Dünyayı Türkiye’ye Getiriyoruz” programını yönettim.</p>
+<div class="panel"><div class="choices" id="regions" aria-label="Harita görünümü"><button aria-pressed="true">Dünya</button><button>Avrupa</button><button>Amerika</button><button>Asya</button><button>Orta Doğu ve Afrika</button></div>
+<div id="mapbox"><svg id="harita" viewBox="0 0 960 500" role="group" aria-label="Seçili uluslararası çalışmalar"></svg></div>
+<label for="yer">Bir noktaya dokunun veya listeden seçin</label> <select id="yer"></select><div class="details" id="bilgi" aria-live="polite"></div></div></section><script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+/* Harita verisi: yalnız CV'de adı geçen yerler. Yeni yer eklemek için listeye satır ekle. */
+const YERLER=[
+ {tr:"New York",en:"New York",ll:[-74.0,40.71],t:"merkez",ac:{tr:"Türk Ticaret Merkezi kuruluşu ve işletilmesi, sergi ve ikili iş görüşmeleri",en:"Turkish Trade Centre set-up and operation; exhibition; repeated B2B meetings"}},
+ {tr:"Tahran",en:"Tehran",ll:[51.39,35.69],t:"merkez",ac:{tr:"Türk Ticaret Merkezi kuruluşu ve işletilmesi",en:"Turkish Trade Centre set-up and operation"}},
+ {tr:"Paris",en:"Paris",ll:[2.35,48.86],t:"fuar",ac:{tr:"Première Vision Paris’e millî katılım",en:"National participation at Première Vision Paris"}},
+ {tr:"Münih",en:"Munich",ll:[11.58,48.14],t:"fuar",ac:{tr:"Munich Fabric Start",en:"Munich Fabric Start"}},
+ {tr:"Milano",en:"Milan",ll:[9.19,45.46],t:"fuar",ac:{tr:"Milano fuarları; kriz masası",en:"Milan fairs; crisis desk"}},
+ {tr:"Strazburg",en:"Strasbourg",ll:[7.75,48.58],t:"fuar",ac:{tr:"Türkiye Dokuma Atlası sergisi",en:"Turkish Weaving Atlas exhibition"}},
+ {tr:"Las Vegas",en:"Las Vegas",ll:[-115.14,36.17],t:"fuar",ac:{tr:"Fuar Ziyareti",en:"Trade fair visit"}},
+ {tr:"Japonya",en:"Japan",ll:[139.69,35.68],t:"alim",ac:{tr:"Alım heyeti",en:"Buyer mission"}},
+ {tr:"ABD",en:"USA",ll:[-98,39],t:"alim",ac:{tr:"Alım heyeti",en:"Buyer mission"}},
+ {tr:"Birleşik Krallık",en:"United Kingdom",ll:[-1.5,52.5],t:"alim",ac:{tr:"Alım heyeti",en:"Buyer mission"}},
+ {tr:"Londra",en:"London",ll:[-0.1276,51.5072],t:"fuar",ac:{tr:"Fuar ve ikili iş görüşmeleri (B2B) organizasyonu",en:"Trade fair and B2B meeting organisation"}},
+ {tr:"Moskova",en:"Moscow",ll:[37.62,55.75],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti",en:"Fairs and trade missions"}},
+ {tr:"Seul",en:"Seoul",ll:[126.98,37.57],t:"fuar",ac:{tr:"Fuar ziyareti, resmî ziyaretler ve ikili iş görüşmelerini (B2B) içeren ticaret heyeti organizasyonu",en:"Trade fair visit, official visits and organisation of a trade mission with B2B meetings"}},
+ {tr:"Daegu",en:"Daegu",ll:[128.6014,35.8714],t:"fuar",ac:{tr:"Fuar ziyareti",en:"Trade fair visit"}},
+ {tr:"Hong Kong",en:"Hong Kong",ll:[114.17,22.32],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti",en:"Fairs and trade missions"}},
+ {tr:"Amsterdam",en:"Amsterdam",ll:[4.9,52.37],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Hollanda)",en:"Fairs and trade missions (Netherlands)"}},
+ {tr:"Brüksel",en:"Brussels",ll:[4.35,50.85],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Belçika)",en:"Fairs and trade missions (Belgium)"}},
+ {tr:"Atina",en:"Athens",ll:[23.73,37.98],t:"ziyaret",ac:{tr:"Resmî ziyaret (Yunanistan)",en:"Official visit (Greece)"}},
+ {tr:"Kuveyt",en:"Kuwait",ll:[47.98,29.38],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti",en:"Fairs and trade missions"}},
+ {tr:"Stokholm",en:"Stockholm",ll:[18.07,59.33],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (İsveç)",en:"Fairs and trade missions (Sweden)"}},
+ {tr:"Aşkabat",en:"Ashgabat",ll:[58.38,37.96],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Türkmenistan)",en:"Fairs and trade missions (Turkmenistan)"}},
+ {tr:"Varşova",en:"Warsaw",ll:[21.01,52.23],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Polonya)",en:"Fairs and trade missions (Poland)"}},
+ {tr:"Minsk",en:"Minsk",ll:[27.57,53.9],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Belarus)",en:"Fairs and trade missions (Belarus)"}},
+ {tr:"Valencia",en:"Valencia",ll:[-0.38,39.47],t:"toplanti",ac:{tr:"EURATEX toplantısı",en:"EURATEX meeting"}},
+ {tr:"Dubai",en:"Dubai",ll:[55.27,25.2],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Birleşik Arap Emirlikleri)",en:"Fairs and trade missions (United Arab Emirates)"}},
+ {tr:"Tunus",en:"Tunis",ll:[10.18,36.81],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Tunus)",en:"Fairs and trade missions (Tunisia)"}},
+ {tr:"Kahire",en:"Cairo",ll:[31.24,30.04],t:"fuar",ac:{tr:"Fuar ve ticaret heyeti (Mısır)",en:"Fairs and trade missions (Egypt)"}}
+];
+const ISTANBUL=[28.98,41.01];
+const VURGU=[840,364,250,276,380,392,826, 643,410,528,56,300,414,752,795,616,112, 788,818,724,784]; // + BAE, İspanya, Tunus, Mısır, Rusya, G.Kore, Hollanda, Belçika, Yunanistan, Kuveyt, İsveç, Türkmenistan, Polonya, Belarus (Hong Kong ayrı bölge, yalnız nokta)
+const RENK={toplanti:"#dc597a",ziyaret:"#008372",fuar:"#1558eb",alim:"#f59e0b",merkez:"#a78bfa"};
+const TIPAD={toplanti:{tr:"Toplantı",en:"Meeting"},ziyaret:{tr:"Resmî ziyaret",en:"Official visit"},fuar:{tr:"Fuar / ticaret heyeti",en:"Fair / trade mission"},alim:{tr:"Alım heyeti",en:"Buyer mission"},merkez:{tr:"Türk Ticaret Merkezi",en:"Turkish Trade Centre"}};
+const sel=document.getElementById('yer');let pins;
+YERLER.forEach((d,i)=>sel.add(new Option(d.tr,i)));
+const mapEl=document.getElementById('harita'),regions=[...document.querySelectorAll('#regions button')];
+function view(i){
+ mapEl.setAttribute('viewBox','0 0 960 500');
+ regions.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+ show()
+}
+function show(){
+ const d=YERLER[sel.selectedIndex];
+ document.getElementById('bilgi').textContent=d.tr+' · '+d.ac.tr.replaceAll(';',',');
+ if(!pins)return;
+ const ratio=mapEl.viewBox.baseVal.width/Math.max(mapEl.clientWidth,1);
+ pins.attr('r',v=>(v===d?11:7)*ratio).style('stroke-width',ratio*2).attr('fill',v=>v===d?'#dd5700':'#1558eb').filter(v=>v===d).raise()
+}
+
+sel.onchange=()=>view(0);show();
+new ResizeObserver(show).observe(mapEl);
+(async()=>{
+  try{
+    const svg=d3.select("#harita");
+    const w=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(r=>r.json());
+    const f=topojson.feature(w,w.objects.countries).features.filter(d=>d.id!=="010");
+    /* Fransa çok parçalı; denizaşırı parçaları (Fransız Guyanası vb.) boyamamak için ayır */
+    const ayir=(id,tut)=>{const k=f.find(d=>d.id===id);if(!k||k.geometry.type!=="MultiPolygon")return;const ic=[],dis=[];
+      k.geometry.coordinates.forEach(p=>(tut(d3.geoCentroid({type:"Polygon",coordinates:p}))?ic:dis).push(p));
+      k.geometry={type:"MultiPolygon",coordinates:ic};if(dis.length)f.push({type:"Feature",id:id+"-disi",geometry:{type:"MultiPolygon",coordinates:dis}})};
+    ayir("250",c=>c[0]>-20);            // Fransa: Fransız Guyanası vb. boyanmasın
+    const proj=d3.geoNaturalEarth1().fitSize([960,500],{type:"FeatureCollection",features:f}),path=d3.geoPath(proj);
+    svg.selectAll("path").data(f).join("path").attr("d",path).attr("class",d=>"land"+(VURGU.includes(+d.id)?" hit":""));
+    const L=()=>document.documentElement.lang==="en"?"en":"tr";
+    svg.selectAll("circle.pin").data(YERLER).join("circle").attr("class","pin").attr("r",5.5)
+      .attr("cx",d=>proj(d.ll)[0]).attr("cy",d=>proj(d.ll)[1]).attr("fill",d=>RENK[d.t]);
+    pins=svg.selectAll('circle.pin').attr('role','button').attr('aria-label',d=>d.tr).on('click',(event,d)=>{sel.value=YERLER.indexOf(d);show()});show();
+    pins.append('title').text(d=>d.tr+' · '+d.ac.tr);
+
+
+    /* İstanbul'dan her yere ince çizgi */
+    svg.insert("g",".pin").selectAll("path").data(YERLER).join("path").attr("fill","none").attr("stroke","#1558eb").attr("stroke-opacity",.35).attr("stroke-width",1)
+      .attr("d",d=>path({type:"LineString",coordinates:[ISTANBUL,d.ll]}));
+    const groups=[null,[8,52],[-95,39],[109,38],[37,30]];
+    regions.forEach((btn,i)=>btn.onclick=()=>{
+      if(i){
+       const [x,y]=proj(groups[i]),w=[0,156,285,320,240][i],h=w*0.57;
+       mapEl.setAttribute('viewBox',[x-w/2,y-h/2,w,h].join(' '));
+       sel.value=YERLER.findIndex(d=>d.tr===['','Paris','New York','Seul','Kahire'][i]);
+       regions.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));show()
+      }else view(0)
+    });
+  }catch(e){document.getElementById('regions').remove();document.getElementById("mapbox").innerHTML='<p style="padding:24px;color:var(--muted)">Çalışmaları aşağıdaki listeden inceleyebilirsiniz.</p>'}
+})();
+</script>
 <section class="wrap career"><h2>Kariyer ve eğitim</h2>
 <p><b>2002–2007 · OMSAN Lojistik</b>Uluslararası lojistik ve müşteri yönetimi alanlarında çalıştım.</p>
 <p><b>2007–2008 · Doğu Karadeniz İhracatçılar Birliği</b>İhracatçı birliklerindeki kariyerime uzman yardımcısı olarak başladım.</p>
