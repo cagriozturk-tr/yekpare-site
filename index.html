@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yekpare · İşletmeler için akıllı dijital çözümler</title><script>
 const params=new URLSearchParams(location.search);
-if(['#bas','#ozellik','#ekranlar','#fiyat','#sorular','#tur'].includes(location.hash)||params.get('utm_source')==='maps'||/^ilk-/.test(params.get('utm_campaign')||'')||['instagram','ig','facebook','fb','meta'].includes((params.get('utm_source')||'').toLowerCase()))location.replace('/randevu/'+location.search+location.hash);
+if(['#bas','#ozellik','#ekranlar','#fiyat','#sorular','#tur'].includes(location.hash)||params.get('utm_source')==='maps'||/^ilk-/.test(params.get('utm_campaign')||'')||(['instagram','ig','facebook','fb','meta'].includes((params.get('utm_source')||'').toLowerCase()) && !['profil','profile','bio','ihracat','crm'].includes((params.get('utm_campaign')||'').toLowerCase())))location.replace('/randevu/'+location.search+location.hash);
 </script>
 <meta name="description" content="Saha deneyimini, veriyi ve yapay zekâyı bir araya getirerek işletmelerin müşterilerine ulaşmasını, süreçlerini yönetmesini ve büyümesini kolaylaştırıyoruz."><meta name="theme-color" content="#1558eb">
 <link rel="canonical" href="https://yekpare.co/"><meta property="og:title" content="Yekpare · İşletmeler için akıllı dijital çözümler"><meta property="og:description" content="Saha deneyimini, veriyi ve yapay zekâyı bir araya getirerek işletmelerin müşterilerine ulaşmasını, süreçlerini yönetmesini ve büyümesini kolaylaştırıyoruz."><meta property="og:url" content="https://yekpare.co/"><meta property="og:image" content="https://yekpare.co/ikon.png">
