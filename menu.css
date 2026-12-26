@@ -1,0 +1,27 @@
+body>header{--blue:#1558eb;color:#0b2045;line-height:1.55;border-bottom:1px solid #dae5f5;position:relative;z-index:3;background:#fff}
+body>header .wrap{width:min(1160px,90%);margin:auto;height:80px;justify-content:space-between;gap:22px}
+body>header .wrap,#menu,.logo{display:flex;align-items:center}
+body>header a:hover,#menu [aria-current]{color:var(--blue)}
+body>header :focus-visible{outline:3px solid #0099c2;outline-offset:4px}
+body>header button{display:none}
+body>header button svg{width:21px;height:21px}
+.logo{font-size:26px;font-weight:760;letter-spacing:-1px;gap:10px}
+.logo img{border-radius:11px;width:39px;height:39px}
+#menu{gap:clamp(16px,2.2vw,36px);font-size:18px;font-weight:600}
+#menu a{display:flex;align-items:center;min-height:44px;gap:8px;white-space:nowrap}
+#menu a::before{content:"";flex:none;width:20px;height:20px;background:var(--icon-color);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+#menu a[href="/ihracat/"]{--icon:url(/menu-ihracat.svg);--icon-color:#1558eb}
+#menu a[href="/randevu/"]{--icon:url(/menu-randevu.svg);--icon-color:#00796b}
+#menu a[href="/crm/"]{--icon:url(/menu-crm.svg);--icon-color:#7042d4}
+#menu a[href="/hakkimizda/"]{--icon:url(/menu-hakkimizda.svg);--icon-color:#485e7c}
+@media(max-width:940px){
+#menu{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:20px 5%;box-shadow:0 12px 15px #15316015}
+#menu.open{display:grid;gap:4px;max-height:calc(100dvh - 82px);overflow:auto}
+body>header button{min-width:44px;min-height:44px;place-items:center}
+body>header button{display:grid;background:white;border:0;color:inherit;padding:6px;cursor:pointer}
+body>header .btn{margin-left:auto}
+}
+@media(max-width:760px){
+body>header .wrap{height:66px;gap:9px}.logo{font-size:22px;gap:7px}.logo img{width:33px;height:33px}
+body>header .btn{font-size:13px;padding:9px 11px;gap:5px}
+}
