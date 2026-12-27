@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- TASLAK: yayın kararı ve Aslı'nın fotoğraf izni gelmeden noindex kalır. -->
-<meta name="robots" content="noindex">
 <title>Nail Artist by Aslı Tanrıverdi · Çekmeköy manikür, pedikür, protez tırnak</title>
 <meta name="description" content="Çekmeköy'de protez tırnak, nail art, manikür, pedikür, kaş ve kirpik, microblading, dudak renklendirme, cilt bakımı, lazer epilasyon ve masaj. Google'da 4,7 puan, 211 yorum.">
 <meta name="theme-color" content="#2B1220">
@@ -17,7 +15,6 @@
 <meta property="og:image" content="https://yekpare.co/salon/asli-tanriverdi/img/vitrin.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B1220'/%3E%3Cpath d='M32 12c-8 0-12 9-12 20v16a12 12 0 0024 0V32c0-11-4-20-12-20z' fill='%23E7A6B4'/%3E%3C/svg%3E">
 
-<!-- Local GEO: ad-adres-telefon burada, sayfadaki metinde ve Google Haritalar kaydında AYNI yazılmalı. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -373,7 +370,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Batık tırnak tedavisi"
+              "name": "Batık tırnak bakımı"
             }
           },
           {
@@ -538,7 +535,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Leke tedavisi"
+              "name": "Leke bakımı"
             }
           },
           {
@@ -719,7 +716,7 @@
 <style>
   :root {
     --murdum:#2B1220; --murdum-2:#43203A; --gul:#E7A6B4; --pudra:#F8E8EA; --krem:#FFF8F5;
-    --altin:#C9A26B; --metin:#2B1220; --ikinci:#6E5664; --cizgi:rgba(43,18,32,.12);
+    --altin:#C9A26B; --altin-koyu:#8A6230; --metin:#2B1220; --ikinci:#6E5664; --cizgi:rgba(43,18,32,.12);
     --serif: "Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
     --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   }
@@ -728,7 +725,6 @@
   body { margin:0; background:var(--krem); color:var(--metin); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   .kap { max-width:1080px; margin:0 auto; padding:0 22px; }
-  .taslak { background:#FFF1C2; color:#6B4E00; font-size:13px; text-align:center; padding:8px 14px; }
 
   /* Üst bölüm */
   .ust { position:relative; overflow:hidden; color:var(--krem);
@@ -741,7 +737,7 @@
   .marka svg { width:22px; height:22px; }
   .ust-izgara { display:grid; gap:36px; margin-top:44px; align-items:center; }
   h1 { font-family:var(--serif); font-weight:400; font-size:clamp(42px, 11vw, 76px); line-height:1.02; margin:0; letter-spacing:-.01em; }
-  h1 em { font-style:italic; color:var(--gul); }
+  h1 em { font-style:normal; color:var(--gul); } /* italikte "ıv" w gibi okunuyor */
   .alt-baslik { font-size:18px; opacity:.85; margin:18px 0 0; max-width:30ch; }
   .puan { display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:8px 14px; border-radius:999px;
     background:rgba(255,248,245,.08); border:1px solid rgba(255,248,245,.18); font-size:15px; text-decoration:none; }
@@ -813,7 +809,7 @@
   .ekip .ekip-buyuk { animation:hale-foto 4s ease-in-out infinite; }
   @keyframes hale-foto { 0%,100% { box-shadow:0 0 0 1px rgba(201,162,107,.35), 0 0 0 rgba(201,162,107,0); } 50% { box-shadow:0 0 0 2px rgba(201,162,107,.75), 0 0 32px rgba(201,162,107,.35); } }
   /* Başlıklarda parıltılı altın kelime */
-  em.altin { font-style:italic; background:linear-gradient(100deg, #B8894A 0%, #C9A26B 35%, #FFF0CF 50%, #C9A26B 65%, #B8894A 100%);
+  em.altin { font-style:italic; background:linear-gradient(100deg, #8A6230 0%, #A0743A 38%, #D9B777 50%, #A0743A 62%, #8A6230 100%);
     background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:isik 4.5s ease-in-out infinite; padding-right:.06em; }
   /* Altın tozu: yavaşça yükselir ve parlar */
   .toz { position:absolute; width:var(--b,8px); height:var(--b,8px); color:#C9A26B; opacity:0; bottom:var(--y,10%); left:var(--x,50%);
@@ -822,7 +818,7 @@
   @keyframes yuksel { 0% { opacity:0; transform:translateY(0) scale(.4) rotate(0deg); } 20% { opacity:1; transform:translateY(-30px) scale(1) rotate(30deg); }
     50% { opacity:.35; } 70% { opacity:1; transform:translateY(-90px) scale(.9) rotate(70deg); } 100% { opacity:0; transform:translateY(-140px) scale(.3) rotate(110deg); } }
   @media (prefers-reduced-motion: reduce) {
-    .toz { display:none; } em.altin { animation:none; color:#B8894A; background:none; }
+    .toz { display:none; } em.altin { animation:none; color:var(--altin-koyu); background:none; }
     .isiltilar.acik { display:none; }
     .ust-yazi::before, .ekip .ekip-buyuk, .hizmet::after, .hizmet:hover::after { animation:none !important; }
     h2.gor::after { width:64px; transition:none; }
@@ -834,7 +830,7 @@
 
   /* Bölümler */
   section { padding:64px 0; }
-  .ust-yazi { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--altin); font-weight:600; margin:0 0 10px; }
+  .ust-yazi { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--altin-koyu); font-weight:600; margin:0 0 10px; }
   h2 { font-family:var(--serif); font-weight:400; font-size:clamp(32px, 7vw, 46px); line-height:1.1; margin:0 0 14px; }
   .giris { color:var(--ikinci); max-width:56ch; margin:0 0 32px; }
 
@@ -845,6 +841,10 @@
   .hizmet p { position:relative; margin:0; color:var(--ikinci); font-size:15px; }
   .hizmet ul { position:relative; list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
   .hizmet li { font-size:13.5px; line-height:1.3; padding:6px 11px; border-radius:999px; background:var(--pudra); color:var(--murdum-2); }
+  .hizmet .liste { position:relative; background:none; border:0; border-radius:0; padding:0; margin:12px 0 0; }
+  .hizmet .liste summary { min-height:44px; padding:0; align-items:center; font-size:15px; color:var(--murdum-2); }
+  .hizmet .liste summary:focus-visible { outline:3px solid var(--altin-koyu); outline-offset:3px; border-radius:8px; }
+  .hizmet .liste ul { margin:8px 0 0; }
   .dipnot { color:var(--ikinci); font-size:14px; margin:18px 0 0; }
 
   .galeri { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); }
@@ -855,7 +855,7 @@
   details { background:#fff; border:1px solid var(--cizgi); border-radius:18px; padding:4px 20px; margin-bottom:10px; }
   summary { cursor:pointer; font-weight:600; padding:16px 0; list-style:none; display:flex; justify-content:space-between; gap:16px; }
   summary::-webkit-details-marker { display:none; }
-  summary::after { content:"+"; font-size:22px; line-height:1; color:var(--altin); transition:transform .2s; }
+  summary::after { content:"+"; font-size:22px; line-height:1; color:var(--altin-koyu); transition:transform .2s; }
   details[open] summary::after { transform:rotate(45deg); }
   details p { margin:0 0 18px; color:var(--ikinci); }
 
@@ -897,7 +897,7 @@
     .kemer { width:min(66vw, 260px); }
     .kemer::before { inset:-9px; }
     section { padding:52px 0; }
-    #hizmetler { padding-top:28px; }
+    #galeri { padding-top:28px; }
     h2 { font-size:clamp(30px, 8.6vw, 38px); }
     .alt-cubuk { transform:translateY(115%); transition:transform .35s ease; }
     .alt-cubuk.acik, html.js-yok .alt-cubuk { transform:none; }
@@ -905,11 +905,11 @@
   @media (min-width: 820px) {
     .ust-izgara { grid-template-columns:1.25fr 1fr; margin-top:clamp(16px, 4vh, 44px); }
     /* Üst bölüm ilk ekrana tam otursun: yükseklik azsa başlık ve fotoğraf küçülür. */
-    .ust { min-height:calc(100vh - 34px); min-height:calc(100svh - 34px); display:flex; flex-direction:column; justify-content:center; }
+    .ust { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; }
     .ust .kap { width:100%; padding-top:24px; padding-bottom:clamp(72px, 10vh, 110px); }
     h1 { font-size:clamp(44px, min(6.5vw, 10.5vh), 76px); }
     .kemer { width:clamp(230px, calc((100vh - 240px) * .8), 380px); }
-    #hizmetler { padding-top:40px; }
+    #galeri { padding-top:40px; }
     .galeri { grid-template-columns:repeat(4, 1fr); }
     .ekip { grid-template-columns:repeat(4, 1fr); grid-template-rows:auto auto; }
     .ekip .ekip-buyuk { grid-column:1 / 3; grid-row:1 / 3; aspect-ratio:auto; height:100%; }
@@ -922,8 +922,6 @@
 </style>
 </head>
 <body>
-
-<div class="taslak" role="note">Taslak sayfa · bilgiler henüz son hâlinde değil</div>
 
 <header class="ust">
   <div class="isiltilar" aria-hidden="true"></div>
@@ -959,78 +957,81 @@
 </header>
 
 <main>
-  <section id="hizmetler">
+  <section id="galeri">
+    <div class="kap">
+      <p class="ust-yazi">Galeri</p>
+      <h2 class="gor">Son <em class="altin">çalışmalar</em></h2>
+      <div class="galeri">
+        <img class="kare gor" src="img/calisma-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve pembe çizgili, yıldız desenli nail art">
+        <img class="kare gor" src="img/calisma-9.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Mavi fransız uçlu, beyaz çiçek desenli badem tırnaklar">
+        <img class="kare gor" src="img/calisma-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı fransız uçlu uzun badem tırnaklar">
+        <img class="kare gor" src="img/calisma-11.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde neon pembe ve siyah desenli tırnaklar">
+        <img class="kare gor" src="img/calisma-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Gri mavi kedi gözü badem tırnaklar">
+        <img class="kare gor" src="img/calisma-10.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde pembe puantiyeli ve çiçekli tırnaklar">
+        <img class="kare gor" src="img/calisma-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Yeşil, bordo ve gri kedi gözü tırnaklar">
+        <img class="kare gor" src="img/calisma-12.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Altın yıldız ve bordo desenli oval tırnaklar">
+        <img class="kare gor" src="img/calisma-6.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde nude badem tırnaklar">
+        <img class="kare gor" src="img/calisma-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve nude tonlarda çizgi desenli kısa tırnaklar">
+        <img class="kare gor" src="img/calisma-7.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde leopar desenli tırnaklar">
+        <img class="kare gor" src="img/calisma-8.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Lila renkli kısa badem tırnaklar">
+      </div>
+      <a class="instagram" href="https://www.instagram.com/nail.artist_asli/" rel="noopener">Daha fazlası Instagram'da: @nail.artist_asli →</a>
+    </div>
+  </section>
+
+  <section id="hizmetler" style="padding-top:0">
     <div class="kap">
       <p class="ust-yazi">Hizmetler</p>
       <h2 class="gor">Tırnaktan cilde, hepsi <em class="altin">tek adreste</em></h2>
-      <!-- Hizmetler işletmenin Instagram profilindeki randevu bağlantısından (randevuyla.com, 7.12.2026); fiyat bilerek yazılmadı. -->
       <p class="giris">Protez tırnaktan nail art'a, kaş ve kirpikten kalıcı makyaja, cilt bakımından lazer epilasyon ve masaja kadar.</p>
       <div class="hizmetler">
         <article class="hizmet gor">
           <h3>Protez ve jel tırnak</h3>
           <p>İstediğiniz uzunluk ve biçimde, sağlam ve doğal tırnaklar.</p>
-          <ul><li>Protez tırnak</li><li>Kapsül (protez) tırnak</li><li>Protez bakımı</li><li>Güçlendirme / jel tırnak</li><li>Jel tırnak bakımı</li><li>Tek tırnak protez (el ve ayak)</li><li>Protez tırnak ayak kalıcı oje</li><li>Protez çıkarma</li><li>Tırnak tamiri</li></ul>
+          <details class="liste"><summary>9 hizmeti gör</summary><ul><li>Protez tırnak</li><li>Kapsül (protez) tırnak</li><li>Protez bakımı</li><li>Güçlendirme / jel tırnak</li><li>Jel tırnak bakımı</li><li>Tek tırnak protez (el ve ayak)</li><li>Protez tırnak ayak kalıcı oje</li><li>Protez çıkarma</li><li>Tırnak tamiri</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Manikür ve kalıcı oje</h3>
           <p>Temiz et bakımı, düzgün şekil, uzun süre dayanan renk.</p>
-          <ul><li>Klasik manikür</li><li>Kuru manikür</li><li>Spa manikür</li><li>Japon manikürü</li><li>İtme manikür kalıcı oje</li><li>İtme manikür jel bazlı kalıcı oje</li><li>Kuru manikür kalıcı oje</li><li>Klasik manikür kalıcı oje</li><li>Kalıcı oje</li><li>Oje yenileme</li><li>Törpü oje</li><li>Kalıcı oje çıkarma</li><li>El peeling</li><li>Erkek manikür</li></ul>
+          <details class="liste"><summary>14 hizmeti gör</summary><ul><li>Klasik manikür</li><li>Kuru manikür</li><li>Spa manikür</li><li>Japon manikürü</li><li>İtme manikür kalıcı oje</li><li>İtme manikür jel bazlı kalıcı oje</li><li>Kuru manikür kalıcı oje</li><li>Klasik manikür kalıcı oje</li><li>Kalıcı oje</li><li>Oje yenileme</li><li>Törpü oje</li><li>Kalıcı oje çıkarma</li><li>El peeling</li><li>Erkek manikür</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Nail art ve süsleme</h3>
           <p>Desen, parlaklık ve küçük detaylarla size özel tasarım.</p>
-          <ul><li>Nail art</li><li>French</li><li>Ombre</li><li>Cat eye / disko oje</li><li>Krom ayna tozu</li><li>İnci tozu</li><li>Taş / charm</li></ul>
+          <details class="liste"><summary>7 hizmeti gör</summary><ul><li>Nail art</li><li>French</li><li>Ombre</li><li>Cat eye / disko oje</li><li>Krom ayna tozu</li><li>İnci tozu</li><li>Taş / charm</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Pedikür</h3>
           <p>Ayak bakımında hijyen ve konfor; medikalden spaya.</p>
-          <ul><li>Klasik pedikür</li><li>Kuru pedikür</li><li>Spa pedikür</li><li>Premium medikal pedikür</li><li>İtme pedikür kalıcı oje</li><li>Kuru pedikür kalıcı oje</li><li>Klasik pedikür kalıcı oje</li><li>Kalıcı oje çıkarma (ayak)</li><li>Topuk ponza peeling</li><li>Ayak peeling</li><li>Batık tırnak tedavisi</li><li>Erkek pedikür</li></ul>
+          <details class="liste"><summary>12 hizmeti gör</summary><ul><li>Klasik pedikür</li><li>Kuru pedikür</li><li>Spa pedikür</li><li>Premium medikal pedikür</li><li>İtme pedikür kalıcı oje</li><li>Kuru pedikür kalıcı oje</li><li>Klasik pedikür kalıcı oje</li><li>Kalıcı oje çıkarma (ayak)</li><li>Topuk ponza peeling</li><li>Ayak peeling</li><li>Batık tırnak bakımı</li><li>Erkek pedikür</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Kaş ve kirpik</h3>
           <p>Yüzünüze uygun kaş, doğal ya da hacimli kirpik.</p>
-          <ul><li>Kaş alımı</li><li>Altın oran kaş alımı</li><li>Kaş laminasyon</li><li>Kirpik lifting</li><li>Kirpik bakımı</li><li>Natural ipek kirpik</li><li>Orta volume kirpik</li><li>Mega volume kirpik</li><li>Kirpik çıkarma</li></ul>
+          <details class="liste"><summary>9 hizmeti gör</summary><ul><li>Kaş alımı</li><li>Altın oran kaş alımı</li><li>Kaş laminasyon</li><li>Kirpik lifting</li><li>Kirpik bakımı</li><li>Natural ipek kirpik</li><li>Orta volume kirpik</li><li>Mega volume kirpik</li><li>Kirpik çıkarma</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Kalıcı makyaj</h3>
           <p>Sabah makyajsız da hazır görünmek için.</p>
-          <ul><li>Microblading</li><li>Pudralama</li><li>Dudak renklendirme</li><li>Eyeliner</li><li>Dipliner</li><li>Kalıcı makyaj silme</li><li>Profesyonel makyaj</li></ul>
+          <details class="liste"><summary>7 hizmeti gör</summary><ul><li>Microblading</li><li>Pudralama</li><li>Dudak renklendirme</li><li>Eyeliner</li><li>Dipliner</li><li>Kalıcı makyaj silme</li><li>Profesyonel makyaj</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Cilt bakımı</h3>
           <p>Arınmış, nemli ve canlı bir cilt.</p>
-          <ul><li>Klasik cilt bakımı</li><li>Medikal cilt bakımı</li><li>Altın maske</li><li>Leke tedavisi</li><li>Sırt bakımı</li></ul>
+          <details class="liste"><summary>5 hizmeti gör</summary><ul><li>Klasik cilt bakımı</li><li>Medikal cilt bakımı</li><li>Altın maske</li><li>Leke bakımı</li><li>Sırt bakımı</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Ağda ve epilasyon</h3>
           <p>Ağda, lazer ve iğneli epilasyonla pürüzsüz bir cilt.</p>
-          <ul><li>Komple yüz ağda</li><li>Dudak üstü / bıyık</li><li>Kaş-bıyık</li><li>Kol altı ağda</li><li>Tüm kol ağda</li><li>Yarım bacak ağda</li><li>Tam bacak ağda</li><li>Genital ağda</li><li>Komple ağda</li><li>Lazer epilasyon: yüz, kol altı, kollar, sırt, genital, yarım ve tüm bacak</li><li>Lazer tüm vücut (kadın ve erkek)</li><li>Lazer 3 bölge</li><li>Lazer tarama</li><li>İğneli epilasyon</li></ul>
+          <details class="liste"><summary>14 hizmeti gör</summary><ul><li>Komple yüz ağda</li><li>Dudak üstü / bıyık</li><li>Kaş-bıyık</li><li>Kol altı ağda</li><li>Tüm kol ağda</li><li>Yarım bacak ağda</li><li>Tam bacak ağda</li><li>Genital ağda</li><li>Komple ağda</li><li>Lazer epilasyon: yüz, kol altı, kollar, sırt, genital, yarım ve tüm bacak</li><li>Lazer tüm vücut (kadın ve erkek)</li><li>Lazer 3 bölge</li><li>Lazer tarama</li><li>İğneli epilasyon</li></ul></details>
         </article>
         <article class="hizmet gor">
           <h3>Masaj</h3>
           <p>Günün yorgunluğunu bırakmanız için.</p>
-          <ul><li>Masaj</li><li>30 dk sırt masajı</li><li>Yüz masajı</li><li>Ayak masajı</li><li>G5 masajı (tek seans ve 8 seans)</li></ul>
+          <details class="liste"><summary>5 hizmeti gör</summary><ul><li>Masaj</li><li>30 dk sırt masajı</li><li>Yüz masajı</li><li>Ayak masajı</li><li>G5 masajı (tek seans ve 8 seans)</li></ul></details>
         </article>
       </div>
       <p class="dipnot gor">Fiyat ve süre bilgisi için WhatsApp'tan yazabilir ya da online randevu sayfasına bakabilirsiniz.</p>
-    </div>
-  </section>
-
-  <section id="galeri" style="padding-top:0">
-    <div class="kap">
-      <p class="ust-yazi">Galeri</p>
-      <h2 class="gor">Son <em class="altin">çalışmalar</em></h2>
-      <div class="galeri">
-        <img class="kare gor" src="img/calisma-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve nude tonlarda çizgi desenli kısa tırnaklar">
-        <img class="kare gor" src="img/calisma-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı ve pembe çizgili, yıldız desenli nail art">
-        <img class="kare gor" src="img/calisma-3.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Gri mavi kedi gözü badem tırnaklar">
-        <img class="kare gor" src="img/calisma-4.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Kırmızı fransız uçlu uzun badem tırnaklar">
-        <img class="kare gor" src="img/calisma-5.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Yeşil, bordo ve gri kedi gözü tırnaklar">
-        <img class="kare gor" src="img/calisma-6.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Pembe çiçekler önünde nude badem tırnaklar">
-        <img class="kare gor" src="img/calisma-7.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Salon logosu önünde leopar desenli tırnaklar">
-        <img class="kare gor" src="img/calisma-8.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Lila renkli kısa badem tırnaklar">
-      </div>
-      <a class="instagram" href="https://www.instagram.com/nail.artist_asli/" rel="noopener">Daha fazlası Instagram'da: @nail.artist_asli →</a>
     </div>
   </section>
 
@@ -1039,7 +1040,6 @@
       <p class="ust-yazi gor">Ekibimiz</p>
       <h2 class="gor">Güler yüzlü, <em class="altin">titiz</em> bir ekip</h2>
       <p class="giris gor">Manikürden kirpiğe, her hizmette alanında deneyimli uzmanlar. Hijyen ve özen bizim için işin ilk adımı.</p>
-      <!-- Ekip üyelerinin adı ve görevi Aslı'dan alınınca her karenin altına yazılacak. -->
       <div class="ekip">
         <img class="ekip-buyuk gor" src="img/ekip-1.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Nail Artist ekibi salonun logolu resepsiyonunda">
         <img class="gor" src="img/ekip-2.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Ekipten bir uzman manikür yaparken">
@@ -1085,7 +1085,6 @@
             <dt>Semt</dt><dd>Çekmeköy, İstanbul</dd>
             <dt>Telefon</dt><dd><a href="tel:+905302127117">0530 212 71 17</a></dd>
             <dt>WhatsApp</dt><dd><a href="https://wa.me/905302127117" rel="noopener">Mesaj gönder</a></dd>
-            <!-- TASLAK: açık adres ve çalışma saatleri Aslı'dan alınacak; Haritalar kaydıyla birebir aynı yazılacak. -->
           </dl>
         </div>
         <a class="harita" href="https://maps.google.com/?cid=4415271898463827249" rel="noopener">
@@ -1113,22 +1112,35 @@
   // Üst bölüme altın ışıltılar
   var kap = document.querySelector('.isiltilar');
   var yildiz = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>';
-  var adet = innerWidth < 700 ? 14 : 24;
-  for (var i = 0; i < adet; i++) {
-    var s = document.createElement('span'); s.className = 'isilti'; s.innerHTML = yildiz;
-    s.style.left = (Math.random() * 96 + 2) + '%'; s.style.top = (Math.random() * 82 + 4) + '%';
-    s.style.setProperty('--b', (6 + Math.random() * 14).toFixed(0) + 'px');
-    s.style.setProperty('--s', (2.4 + Math.random() * 2.8).toFixed(2) + 's');
-    s.style.setProperty('--g', (Math.random() * 4).toFixed(2) + 's');
-    kap.appendChild(s);
+  function yildizlariDiz() {
+    kap.innerHTML = '';
+    var adet = innerWidth < 700 ? 8 : 14;
+    var cerceve = kap.getBoundingClientRect();
+    var dolu = [].map.call(document.querySelectorAll('.marka, h1, .alt-baslik, .puan, .dugmeler, .kemer'), function (o) { return o.getBoundingClientRect(); });
+    for (var i = 0, deneme = 0; i < adet && deneme < 300; deneme++) {
+      // Yazı, düğme ya da fotoğrafın üstüne düşen yer atlanır, başka yer denenir.
+      var sol = Math.random() * 96 + 2, ust = Math.random() * 82 + 4, px = cerceve.left + cerceve.width * sol / 100, py = cerceve.top + cerceve.height * ust / 100;
+      if (dolu.some(function (r) { return px > r.left - 24 && px < r.right + 6 && py > r.top - 24 && py < r.bottom + 6; })) continue;
+      i++;
+      var s = document.createElement('span'); s.className = 'isilti'; s.innerHTML = yildiz;
+      s.style.left = sol + '%'; s.style.top = ust + '%';
+      s.style.setProperty('--b', (6 + Math.random() * 14).toFixed(0) + 'px');
+      s.style.setProperty('--s', (2.4 + Math.random() * 2.8).toFixed(2) + 's');
+      s.style.setProperty('--g', (Math.random() * 4).toFixed(2) + 's');
+      kap.appendChild(s);
+    }
   }
+  yildizlariDiz();
+  // Telefon yan çevrilince ya da pencere daralınca yazının üstüne düşmesinler.
+  var en = innerWidth;
+  addEventListener('resize', function () { if (innerWidth !== en) { en = innerWidth; yildizlariDiz(); } });
   // Açık zeminli bölümlerde yükselen altın tozu
   document.querySelectorAll('main section').forEach(function (b) {
     var k = document.createElement('div'); k.className = 'isiltilar acik'; k.setAttribute('aria-hidden', 'true');
-    var n = innerWidth < 700 ? 9 : 16;
+    var n = innerWidth < 700 ? 4 : 8;
     for (var j = 0; j < n; j++) {
       var e = document.createElement('span'); e.className = 'toz'; e.innerHTML = yildiz;
-      e.style.setProperty('--x', (Math.random() * 96 + 1).toFixed(1) + '%');
+      e.style.setProperty('--x', ((j % 2 ? 96 : 0) + Math.random() * 2).toFixed(1) + '%');   // yalnız kenarlarda
       e.style.setProperty('--y', (Math.random() * 85).toFixed(1) + '%');
       e.style.setProperty('--b', (6 + Math.random() * 10).toFixed(0) + 'px');
       e.style.setProperty('--s', (5 + Math.random() * 5).toFixed(2) + 's');
