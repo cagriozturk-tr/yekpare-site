@@ -12,72 +12,108 @@ if (location.pathname === '/randevu' && !new URLSearchParams(location.search).ha
 </script>
 <link rel="stylesheet" href="stil.css">
 <style>
-  label { display:block; font-weight:600; margin:16px 0 6px; }
-  input[type=text], input[type=tel], input[type=date], select, textarea { width:100%; font:inherit; padding:12px; border:1px solid var(--cizgi); border-radius:10px; background:var(--yuzey); color:var(--metin); }
-  .dilimler { display:flex; flex-wrap:wrap; gap:8px; }
-  .dilimler label { margin:0; font-weight:500; border:1px solid var(--cizgi); border-radius:999px; padding:10px 16px; background:var(--yuzey); cursor:pointer; }
-  .dilimler input { margin-right:6px; }
-  .gunDugmeleri { display:flex; gap:8px; margin-top:8px; }
-  .gunDugmeleri button { flex:1; width:auto; margin:0; padding:10px 8px; background:var(--yuzey); color:var(--metin); border:1px solid var(--cizgi); border-radius:10px; font-weight:600; }
-  .gunDugmeleri button:disabled { opacity:.4; }
-  .dilimler label.pasif { opacity:.38; text-decoration:line-through; cursor:not-allowed; }
-  .dilimler label.secili { border-color:var(--marka); background:var(--marka); color:#fff; }
-  .dilimler input[type=radio] { position:absolute; opacity:0; pointer-events:none; }
-  .dilimler label:has(input:focus-visible) { outline:3px solid var(--marka); outline-offset:2px; }
-  .onay { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; }
-  .onay input { margin-top:4px; width:20px; height:20px; flex:none; }
-  button { font:inherit; font-weight:700; width:100%; margin-top:22px; padding:14px; border:0; border-radius:12px; background:var(--marka); color:#fff; cursor:pointer; }
-  button:disabled { opacity:.6; cursor:default; }
-  .hata { background:#FCEBEB; color:#A32D2D; border-radius:12px; padding:12px 16px; margin:16px 0; }
-  .tamam { background:#EAF3DE; color:#3B6D11; border-radius:12px; padding:16px; margin:16px 0; }
-  .tuzak { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  [hidden] { display:none !important; }
-  header p { color:#fff; }
+:root{--marka:#1756db;--secim:#eaf1ff;--zemin:#f5f8ff;--metin:#102044;--cizgi:#dce4f1;--buton:#1956e5}
+@media(prefers-color-scheme:dark){:root{--zemin:#0d1322;--yuzey:#172138;--metin:#ecf2ff;--marka:#8bb2ff;--secim:#20396d;--cizgi:#344059;--buton:#315ede}}
+[hidden]{display:none!important}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:0 24px}
+header{background:none;color:inherit;display:flex;align-items:center;gap:16px;padding-block:42px 26px}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+header h1{font-size:clamp(20px,3vw,28px);letter-spacing:-.035em;line-height:1.2}
+header p,footer,.soluk,small,.onay{color:var(--ikinci);font-size:14px;opacity:1}
+#simge,.avatar{display:grid;place-items:center;background:var(--secim);color:var(--marka);font-weight:700;border-radius:50%;width:42px;height:42px}
+#simge{background:var(--buton);color:white;flex:none;border-radius:18px;width:60px;height:60px;font-size:22px}
+form{display:grid;grid-template-columns: .93fr 1.07fr;gap:18px;align-items:start}
+section,dialog,.tamam{min-width:0;padding:24px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:22px;color:inherit}
+h2{font-size:19px;letter-spacing:-.025em;display:flex;align-items:center;gap:9px;margin-bottom:16px}
+h2 svg,button svg{width:21px;height:21px;fill:none;stroke:var(--marka);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+hr{border:0;border-top:1px solid var(--cizgi);margin:22px 0}
+small{font-weight:400;letter-spacing:normal}
+button,input,textarea,.sec{font:inherit;color:inherit;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:13px;padding:12px}
+button,.sec{cursor:pointer;font-weight:600;min-height:44px;touch-action:manipulation}
+button:disabled{opacity:.36;cursor:default}
+:focus-visible,.sec:has(input:focus-visible){outline:3px solid var(--marka);outline-offset:2px}
+@media(hover:hover){button:enabled:hover,.sec:hover{border-color:var(--marka)}}
+.yatay,#hizmetAc,#sonuclar button,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#hizmetAc,#sonuclar button{width:100%;text-align:left;overflow-wrap:anywhere}
+#hizmetAc{background:var(--zemin);min-height:58px}
+button small{display:block;margin-top:3px}
+#sonuclar button{font-size:15px;margin-bottom:8px}
+dialog{width:min(480px,95%);max-height:88dvh;overflow:hidden}
+dialog::backdrop{background:#07132788}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{margin:0}
+#ara{margin:14px 0}
+#sonuclar{max-height:52vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
+#calisanlar,#saatler,#gunler{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+#calisanlar{grid-template-columns:repeat(auto-fill,minmax(75px,1fr))}
+.sec{display:grid;justify-items:center;align-content:center;text-align:center;gap:6px;position:relative;font-size:14px;padding:10px 3px;min-width:0;overflow-wrap:anywhere}
+.sec input{position:absolute;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;inset:0}
+.secili,#sonuclar [aria-pressed=true]{color:var(--marka);border-color:var(--marka);background:var(--secim)}
+.secili .avatar,#gunler .secili,#saatler .secili,#gonder{color:white;background:var(--buton);border-color:var(--buton)}
+#gunler{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+#gunler button{font-size:13px;padding:9px 0;min-width:0}
+#gunler b{display:block;font-size:18px}
+.hafta button{font-size:24px;line-height:1;color:var(--marka)}#ay{text-align:center;font-size:15px}#iletisim{scroll-margin-top:16px}.hafta button,#kapat{display:grid;place-items:center;padding:8px;width:44px}
+#ay{font-weight:600}
+#saatler{margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+#saatler .esnek{grid-column:1/-1}
+#iletisim{grid-column:1/-1}
+#ozet{color:var(--marka);margin-bottom:14px;font-weight:600}
+.alanlar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alanlar label{font-weight:600}
+.alanlar input,textarea,#ara{display:block;width:100%;margin-top:6px;background:var(--zemin)}
+textarea{resize:vertical}
+.tam{grid-column:1/-1}
+.onay{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
+.onay input{flex:none;width:20px;height:20px;accent-color:var(--buton);margin:0}
+.tuzak{position:absolute;left:-9999px}
+.hata{color:var(--uyari);background:var(--uyari-z);padding:12px;border-radius:12px;margin-bottom:14px}
+#gonder{width:100%;border-radius:28px;min-height:52px}
+footer{padding-block:24px 38px;flex-wrap:wrap}
+footer a{text-decoration:none;color:inherit}
+footer>a{display:flex;gap:7px;align-items:center}
+footer img{border-radius:6px}
+@media(max-width:760px){form,.alanlar{grid-template-columns:1fr;gap:14px}header,main,footer{max-width:560px;padding-inline:14px}header{gap:12px;padding-block:24px 18px}#simge{width:48px;height:48px;border-radius:15px;font-size:18px}section,dialog{padding:16px;border-radius:18px}hr{margin:18px 0}#calisanlar{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}#calisanlar .sec{font-size:13px}#gunler button{font-size:12px}#gunler b{font-size:16px}footer{justify-content:center}}
 </style>
 </head>
 <body>
-<header><div class="kap"><h1 id="baslik">Randevu talebi</h1><p id="altBaslik">Talebinizi bırakın, size dönüş yapılsın</p></div></header>
+<header><div id="simge" aria-hidden="true">Y</div><div><h1 id="baslik">Randevu talebi</h1><p id="altBaslik">Randevunuz işletmenin onayıyla kesinleşir.</p></div></header>
 <main>
-<p id="yukleniyor" class="soluk">Yükleniyor…</p>
-<div id="bulunamadi" class="hata" hidden>Bu bağlantı şu an kullanılamıyor. İşletmeyle doğrudan iletişime geçebilirsiniz.</div>
-
+<p id="yukleniyor" role="status">Yükleniyor…</p>
+<div id="bulunamadi" class="hata" hidden role="alert">Bu bağlantı şu an kullanılamıyor. İşletmeyle doğrudan iletişime geçebilirsiniz.</div>
+<dialog id="liste" aria-labelledby="listeBaslik">
+  <div class="yatay"><h2 id="listeBaslik">Hizmet seçin</h2><button id="kapat" aria-label="Kapat">✕</button></div>
+  <input type="search" id="ara" placeholder="Hizmet ara" aria-label="Hizmet ara" autocomplete="off">
+  <div id="sonuclar"></div>
+</dialog>
 <form id="form" hidden novalidate>
-  <div class="kutu soluk" id="bilgi">Bu bir <strong>randevu değil, talep</strong> formudur. Günü seçince dolu ve boş saatleri görürsünüz; boş bir saati seçin. İşletme talebinizi onaylayıp sizinle iletişime geçer.</div>
-
-  <label for="hizmet">Hizmet (isteğe bağlı)</label>
-  <select id="hizmet"><option value="">Henüz karar vermedim</option></select>
-
-  <div id="calisanAlani" hidden>
-    <label>Kimden randevu istiyorsunuz?</label>
-    <div class="dilimler" id="calisanlar"></div>
+<section>
+  <h2 id="hizmetBaslik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Hizmet <small>İsteğe bağlı</small></h2>
+  <input type="hidden" id="hizmet">
+  <button type="button" id="hizmetAc" aria-haspopup="dialog" aria-labelledby="hizmetBaslik secilen"><span id="secilen">Henüz karar vermedim</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div id="calisanAlani" hidden><hr>
+    <h2 id="kisi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Personel tercihi</h2>
+    <div id="calisanlar" role="radiogroup" aria-labelledby="kisi"></div>
   </div>
-
-  <label for="gun">Hangi gün?</label>
-  <input type="date" id="gun" required>
-  <div class="gunDugmeleri">
-    <button type="button" id="oncekiGun">‹ Önceki gün</button>
-    <button type="button" id="sonrakiGun">Sonraki gün ›</button>
+</section>
+<section>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Gün seçin</h2>
+  <input type="hidden" id="gun">
+  <div class="yatay hafta"><button type="button" id="geri" aria-label="Önceki hafta">‹</button><span id="ay" aria-live="polite"></span><button type="button" id="ileri" aria-label="Sonraki hafta">›</button></div>
+  <div id="gunler"></div><hr>
+  <h2 id="saat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Saat seçin</h2>
+  <p id="saatBilgi" role="status" class="soluk"></p>
+  <div id="saatler" role="radiogroup" aria-labelledby="saat"></div>
+</section>
+<section id="iletisim" hidden>
+  <h2>İletişim bilgileri</h2><p id="ozet" aria-live="polite"></p>
+  <div class="alanlar">
+  <label>Adınız soyadınız<input type="text" id="ad" autocomplete="name" maxlength="120" required></label>
+  <label>Cep telefonunuz<input type="tel" id="telefon" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="20" required></label>
+  <label class="tam" id="adresAlani" hidden>Adresiniz (mahalle, sokak, kapı no)<textarea id="adres" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
+  <label class="tam">Not <small>İsteğe bağlı</small><textarea id="not" rows="2" maxlength="300"></textarea></label>
   </div>
-
-  <label>Hangi saat?</label>
-  <p id="saatBilgi" class="soluk" style="margin:0 0 8px">Önce günü seçin.</p>
-  <div class="dilimler" id="saatler"></div>
-
-  <label for="ad">Adınız soyadınız</label>
-  <input type="text" id="ad" autocomplete="name" maxlength="120" required>
-
-  <label for="telefon">Cep telefonunuz</label>
-  <input type="tel" id="telefon" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="20" required>
-
-  <!-- Yalnız müşteriye GİDEN işletmelerde (tesisat, elektrik, klima…) görünür: gitmeden adres bilinmeli. -->
-  <div id="adresAlani" hidden>
-    <label for="adres">Adresiniz (mahalle, sokak, kapı no)</label>
-    <textarea id="adres" rows="2" maxlength="300" autocomplete="street-address"></textarea>
-  </div>
-
-  <label for="not">Eklemek istediğiniz not (isteğe bağlı)</label>
-  <textarea id="not" rows="3" maxlength="300"></textarea>
-
   <!-- Gizli tuzak alanı: insan görmez, otomatik programlar doldurur. -->
   <div class="tuzak" aria-hidden="true"><label for="web">Web sitesi</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
 
@@ -85,17 +121,17 @@ if (location.pathname === '/randevu' && !new URLSearchParams(location.search).ha
   <label class="onay"><input type="checkbox" id="iletiIzni"><span><em>İsteğe bağlı:</em> <strong class="isletmeAdi2">işletme</strong> bana kampanya ve fırsat mesajları (örn. boş saat, indirim) gönderebilir. İstediğim zaman “dur” yazarak vazgeçebilirim. Randevu onayı ve hatırlatma mesajları bu seçime bağlı değildir.</span></label>
 
   <div id="hata" class="hata" hidden role="alert"></div>
-  <button type="submit" id="gonder">Talebi gönder</button>
+  <button type="submit" id="gonder">Randevu talebi gönder</button>
+</section>
 </form>
 
 <div id="randevuTamam" class="tamam" hidden role="status"><strong>Randevunuz onaylandı.</strong><br><span id="randevuZamani"></span><br>Değiştirmek ya da iptal etmek için işletmeyle iletişime geçin.</div>
 <div id="tamam" class="tamam" hidden role="status"><strong>Talebiniz alındı.</strong><br>İşletme talebinizi onaylamak için sizinle telefonla ya da WhatsApp'tan iletişime geçecek. Randevunuz bu aşamada kesinleşmemiştir.</div>
 </main>
-<footer><nav><a href="gizlilik.html">Gizlilik</a><a href="destek.html">Destek</a></nav></footer>
+<footer><a href="/"><img src="/ikon.png" width="22" height="22" alt="">Yekpare ile sunulmaktadır</a><nav><a href="gizlilik.html">Gizlilik</a><a href="destek.html">Destek</a></nav></footer>
 
 <script>
 (function () {
-  // Herkese açık anahtar (publishable): yalnız iki açık işleve (online_isletme, online_talep_gonder) erişir; tablolar kapalıdır.
   var API = 'https://vvrsmicxkakfoprihorp.supabase.co/rest/v1/rpc/';
   var ANAHTAR = 'sb_publishable_Tdrenv1t7daOEJEUpsHXzg_zGshYREZ';
   var salon = (new URLSearchParams(location.search).get('salon') || '').toLowerCase().trim();
@@ -108,7 +144,6 @@ if (location.pathname === '/randevu' && !new URLSearchParams(location.search).ha
       body: JSON.stringify(govde)
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
   }
-  function yerel(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   var MESAJ = {
     kvkk: 'Devam etmek için paylaşım onayını işaretleyin.',
@@ -126,123 +161,197 @@ if (location.pathname === '/randevu' && !new URLSearchParams(location.search).ha
   function kapali() { $('yukleniyor').hidden = true; $('bulunamadi').hidden = false; }
   if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(salon)) { kapali(); return; }
 
-  cagir('online_isletme', { p_ad: salon }).then(function (b) {
-    if (!b) { kapali(); return; }
-    document.title = b.ad + ' · Randevu talebi';
-    $('baslik').textContent = b.ad;
-    $('isletmeAdi').textContent = b.ad;
-    document.querySelectorAll('.isletmeAdi2').forEach(function (e) { e.textContent = b.ad; });
-    if (b.tur === 'saha_hizmeti') { $('adresAlani').hidden = false; $('kvkkAdres').hidden = false; }
-    if (b.otomatik) {
-      otomatik = true;
-      $('altBaslik').textContent = 'Boş bir saati seçin, randevunuz hemen onaylansın';
-      $('bilgi').innerHTML = 'Günü seçin ve boş bir saati seçin: <strong>randevunuz hemen onaylanır</strong>. Saat seçmezseniz talebiniz işletmeye iletilir ve işletme sizinle iletişime geçer.';
+  const secim = ad => document.querySelector('input[name="'+ad+'"]:checked');
+  const dugme = (yazi, tikla) => {
+    const d=document.createElement('button');
+    d.type='button'; d.textContent=yazi; d.onclick=tikla;
+    return d;
+  };
+  const harf = ad => ad.trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0)).join('').toLocaleUpperCase('tr');
+  const tarih = deger => new Date(deger+'T12:00:00Z');
+  const yaz = (g,ayar) => tarih(g).toLocaleDateString('tr-TR',{...ayar,timeZone:'UTC'});
+  const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+  function gun(n){
+    const t=tarih(bugun);
+    t.setUTCDate(t.getUTCDate()+n);
+    return t.toISOString().slice(0,10);
+  }
+  let otomatik=false, isletme, hafta=0, sira=0;
+  const belirsiz={id:'',ad:'Henüz karar vermedim'};
+  function hizmetYaz(el,h){
+    el.textContent=h.ad;
+    const detay=[h.sure && h.sure+' dk', Number(h.fiyat)>0 && Number(h.fiyat).toLocaleString('tr-TR')+' ₺'].filter(Boolean);
+    if(detay.length){
+      const bilgi=document.createElement('small');
+      bilgi.textContent=detay.join(' · '); el.append(bilgi);
     }
-    (b.hizmetler || []).forEach(function (h) {
-      var o = document.createElement('option'); o.value = h.id;
-      o.textContent = h.ad + (h.sure ? ' · ' + h.sure + ' dk' : '') + (h.fiyat > 0 ? ' · ' + Number(h.fiyat).toLocaleString('tr-TR') + ' ₺' : '');
-      $('hizmet').appendChild(o);
-    });
-    tumCalisan = b.calisanlar || []; kisitli = b.kisitli || {};
-    calisanlariCiz();
-    var bugun = new Date(), son = new Date(); son.setDate(son.getDate() + 60);
-    $('gun').min = yerel(bugun); $('gun').max = yerel(son);
-    $('yukleniyor').hidden = true; $('form').hidden = false;
-  }).catch(function () {
-    $('yukleniyor').hidden = true;
-    var h = $('bulunamadi'); h.textContent = 'Sayfa şu an açılamadı. Bağlantınızı kontrol edip tekrar deneyin.'; h.hidden = false;
-  });
-
-  // Çalışan düğmeleri seçilen hizmete göre daralır: işletme bir hizmeti yalnız belirli kişilere bağladıysa (kisitli) yalnız onlar görünür.
-  var tumCalisan = [], kisitli = {}, otomatik = false;
-  function calisanlariCiz() {
-    var h = $('hizmet').value, cs = document.querySelector('input[name=calisan]:checked'), onceki = cs ? cs.value : '';
-    var liste = tumCalisan.filter(function (c) { return !h || !kisitli[h] || kisitli[h].indexOf(c.id) >= 0; });
-    var varMi = liste.some(function (c) { return c.id === onceki; });
-    $('calisanAlani').hidden = !liste.length;
-    if (!liste.length) { $('calisanlar').innerHTML = ''; return; }
-    chipler('calisanlar', 'calisan', [{ v: '', y: 'Fark etmez' }].concat(liste.map(function (c) { return { v: c.id, y: c.ad }; })), varMi ? onceki : '', saatleriGetir);
   }
-
-  // Seçim düğmeleri (radyo): liste öğeleri {v: değer, y: yazı, pasif: seçilemez}. Pasifler soluk ve tıklanamaz.
-  function chipler(kapId, ad, liste, secili, degisti) {
-    var k = $(kapId); k.innerHTML = '';
-    liste.forEach(function (o) {
-      var l = document.createElement('label'), i = document.createElement('input');
-      i.type = 'radio'; i.name = ad; i.value = o.v; i.checked = o.v === secili && !o.pasif; i.disabled = !!o.pasif;
-      l.appendChild(i); l.appendChild(document.createTextNode(o.y));
-      l.className = (o.pasif ? 'pasif ' : '') + (i.checked ? 'secili' : '');
-      if (o.pasif) l.title = 'Bu saat dolu';
-      i.addEventListener('change', function () {
-        Array.prototype.forEach.call(k.children, function (c) { c.className = c.className.replace(/\bsecili\b/g, '').trim(); });
-        l.className = (l.className + ' secili').trim();
-        if (degisti) degisti();
+  const sadelestir = s => s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  function hizmetleriCiz(){
+    const aranan=sadelestir($('ara').value.trim());
+    const liste=$('sonuclar');
+    liste.replaceChildren();
+    [belirsiz,...isletme.hizmetler].forEach(h=>{
+      if(!sadelestir(h.ad).includes(aranan))return;
+      const sec=dugme('',()=>{
+        $('hizmet').value=h.id;
+        hizmetYaz($('secilen'),h);
+        $('liste').close();
+        calisanlariCiz(); saatleriGetir();
       });
-      k.appendChild(l);
+      const ad=document.createElement('span');
+      hizmetYaz(ad,h); sec.append(ad);
+      sec.setAttribute('aria-pressed',String(h.id===$('hizmet').value));
+      if(h.id===$('hizmet').value)sec.append('✓');
+      liste.append(sec);
     });
+    if(!liste.children.length)liste.textContent='Bu isimde bir hizmet bulunamadı.';
+    liste.scrollTop=0;
   }
-  // Boş/dolu saatler: gün, hizmet veya çalışan değişince yeniden istenir. Sıra numarası, geç gelen eski yanıtın yenisini ezmesini önler.
-  var sira = 0;
-  function saatleriGetir() {
-    var g = $('gun').value, bilgi = $('saatBilgi'), n = ++sira;
-    var cs = document.querySelector('input[name=calisan]:checked');
-    if (!g) { $('saatler').innerHTML = ''; bilgi.textContent = 'Önce günü seçin.'; return; }
-    bilgi.textContent = 'Saatler yükleniyor…'; $('saatler').innerHTML = '';
-    cagir('online_saatler', { p_ad: salon, p_gun: g, p_hizmet: $('hizmet').value || null, p_personel: cs && cs.value ? cs.value : null }).then(function (l) {
-      if (n !== sira) return;
-      l = Array.isArray(l) ? l : [];
-      var bos = l.filter(function (x) { return x.b; }).length;
-      // Çalışan o gün çalışmıyorsa 24 çizili düğme yerine açık bir cümle (sebep yazılmaz: izin/rapor ayrımı müşteriye açılmaz).
-      if (l.length && l[0].i) {
-        var kim = cs && cs.value ? cs.parentNode.textContent.trim() : '';
-        bilgi.textContent = (kim ? kim + ' bu gün çalışmıyor.' : 'Bu gün randevu alınamıyor.') + ' Başka bir gün' + (kim ? ' ya da kişi' : '') + ' seçebilir, ya da “Fark etmez” ile talep bırakabilirsiniz.';
-        chipler('saatler', 'saat', [{ v: '', y: 'Fark etmez' }], '', null);
-        var fe0 = $('saatler').lastChild; fe0.firstChild.checked = true; fe0.className = 'secili';
-        return;
-      }
-      bilgi.textContent = bos ? 'Soluk saatler dolu. Boş bir saati seçin ya da “Fark etmez”i bırakın.' : 'Bu gün' + (cs && cs.value ? ' bu kişi için' : '') + ' boş saat görünmüyor. Başka bir gün ya da kişi seçebilir, ya da “Fark etmez” ile talep bırakabilirsiniz.';
-      chipler('saatler', 'saat', l.map(function (x) { return { v: x.s, y: x.s, pasif: !x.b }; }).concat([{ v: '', y: 'Fark etmez' }]), '', null);
-      var fe = $('saatler').lastChild; fe.firstChild.checked = true; fe.className = 'secili';
-    }).catch(function () {
-      if (n !== sira) return;
-      bilgi.textContent = 'Saatler getirilemedi. “Fark etmez” ile talep bırakabilirsiniz.';
-      chipler('saatler', 'saat', [{ v: '', y: 'Fark etmez' }], '', null);
-      var fe = $('saatler').lastChild; fe.firstChild.checked = true; fe.className = 'secili';
-    });
-  }
-  // Önceki/sonraki gün kısayolu: tarih kutusunu bir gün kaydırır (bugünden önce ve en çok 60 gün sonrası dışına çıkmaz).
-  function gunDugmeDurum() {
-    var g = $('gun').value;
-    $('oncekiGun').disabled = !g || g <= $('gun').min;
-    $('sonrakiGun').disabled = !!g && g >= $('gun').max;
-  }
-  function gunGit(n) {
-    var g = $('gun').value;
-    var d = g ? new Date(g + 'T12:00:00') : new Date($('gun').min + 'T12:00:00');
-    if (g) d.setDate(d.getDate() + n);
-    var y = yerel(d);
-    if (y < $('gun').min || y > $('gun').max) return;
-    $('gun').value = y;
-    gunDugmeDurum();
-    saatleriGetir();
-  }
-  $('oncekiGun').addEventListener('click', function () { gunGit(-1); });
-  $('sonrakiGun').addEventListener('click', function () { gunGit(1); });
-  $('gun').addEventListener('change', gunDugmeDurum);
-  gunDugmeDurum();
-  $('gun').addEventListener('change', saatleriGetir);
-  $('hizmet').addEventListener('change', function () { calisanlariCiz(); saatleriGetir(); });
+  $('hizmetAc').onclick=()=>{
+    $('ara').value=''; hizmetleriCiz(); $('liste').showModal();
+  };
+  $('kapat').onclick=()=>$('liste').close();
+  $('ara').oninput=hizmetleriCiz;
 
+  function secenek(kap,ad,deger,yazi,secili,degisti){
+    const etiket=document.createElement('label');
+    const i=document.createElement('input');
+    i.type='radio'; i.name=ad; i.value=deger; i.checked=secili;
+    etiket.className=secili?'sec secili':'sec';
+    etiket.append(i);
+    if(ad==='calisan'){
+      const avatar=document.createElement('span');
+      avatar.className='avatar'; avatar.setAttribute('aria-hidden','true');
+      avatar.textContent=deger?harf(yazi):'✧';
+      etiket.append(avatar);
+    }
+    const isim=document.createElement('span');
+    isim.textContent=yazi; etiket.append(isim);
+    i.onchange=()=>{
+      kap.querySelectorAll('.secili').forEach(x=>x.classList.remove('secili'));
+      etiket.classList.add('secili'); degisti();
+    };
+    kap.append(etiket);
+    return etiket;
+  }
+  const kisiAdi = ad => ad.trim().split(/\s+/).map(k=>k.charAt(0).toLocaleUpperCase('tr')+k.slice(1).toLocaleLowerCase('tr')).join(' ');
+  function calisanlariCiz(){
+    const kisit=isletme.kisitli?.[$('hizmet').value];
+    const liste=(isletme.calisanlar||[]).filter(c=>!kisit||kisit.includes(c.id));
+    const onceki=secim('calisan')?.value;
+    const secili=liste.some(c=>c.id===onceki)?onceki:'';
+    $('calisanlar').replaceChildren();
+    $('calisanAlani').hidden=!liste.length;
+    if(!liste.length)return;
+    [{id:'',ad:'Fark etmez'},...liste].forEach(c=>{
+      secenek($('calisanlar'),'calisan',c.id,c.id?kisiAdi(c.ad):c.ad,c.id===secili,saatleriGetir);
+    });
+  }
+  function gunleriCiz(){
+    const son=Math.min(hafta+6,60);
+    const yilDegisiyor=gun(hafta).slice(0,4)!==gun(son).slice(0,4);
+    const ay=n=>yaz(gun(n),{month:'long',year:yilDegisiyor?'numeric':undefined});
+    $('ay').textContent=(ay(hafta)===ay(son)?'':ay(hafta)+' – ')+yaz(gun(son),{month:'long',year:'numeric'});
+    $('geri').disabled=hafta===0; $('ileri').disabled=son===60;
+    $('gunler').replaceChildren();
+    for(let n=hafta;n<=son;n++){
+      const g=gun(n);
+      const d=dugme(yaz(g,{weekday:'short'}),()=>{
+        if($('gun').value===g)return;
+        $('gun').value=g;
+        Array.from($('gunler').children).forEach(el=>{
+          el.setAttribute('aria-pressed',String(el===d)); el.classList.toggle('secili',el===d);
+        });
+        saatleriGetir();
+      });
+      const sayi=document.createElement('b');
+      sayi.textContent=tarih(g).getUTCDate(); d.append(sayi);
+      d.setAttribute('aria-label',yaz(g,{dateStyle:'full'}));
+      d.setAttribute('aria-pressed',String(g===$('gun').value));
+      d.classList.toggle('secili',g===$('gun').value);
+      $('gunler').append(d);
+    }
+  }
+  function haftaAc(n){
+    hafta=n; $('gun').value=gun(n); gunleriCiz(); saatleriGetir();
+  }
+  $('geri').onclick=()=>haftaAc(hafta-7);
+  $('ileri').onclick=()=>haftaAc(hafta+7);
+
+  function iletisimAc(){
+    const saat=secim('saat').value;
+    const kisi=(isletme.calisanlar||[]).find(c=>c.id===secim('calisan')?.value);
+    $('ozet').textContent=[yaz($('gun').value,{dateStyle:'full'}),saat||'Saat fark etmez',kisi && kisiAdi(kisi.ad),
+      isletme.hizmetler.find(h=>h.id===$('hizmet').value)?.ad].filter(Boolean).join(' · ');
+    $('gonder').textContent=otomatik&&saat?'Randevuyu onayla':'Randevu talebi gönder';
+    $('iletisim').hidden=false;
+    if($('ozet').getBoundingClientRect().bottom>window.innerHeight){
+      $('iletisim').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    $('hata').hidden=true;
+  }
+  async function saatleriGetir(){
+    const n=++sira, bilgi=$('saatBilgi'), kap=$('saatler');
+    $('iletisim').hidden=true;
+    kap.replaceChildren(); bilgi.textContent='Saatler yükleniyor…';
+    try{
+      const saatler=await cagir('online_saatler',{p_ad:salon,p_gun:$('gun').value,p_hizmet:$('hizmet').value||null,p_personel:secim('calisan')?.value||null});
+      if(n!==sira)return;
+      const bos=saatler.filter(x=>x.b);
+      bilgi.textContent=saatler[0]?.i?'Seçtiğiniz kişi bu gün çalışmıyor. Başka bir gün veya kişi seçebilirsiniz.':
+        !bos.length?'Bu gün için boş saat kalmadı. Başka bir gün seçebilir veya saat belirtmeden talep bırakabilirsiniz.':'';
+      bos.forEach(x=>secenek(kap,'saat',x.s,x.s,false,iletisimAc));
+    }catch(err){
+      if(n!==sira)return;
+      bilgi.textContent='Saatler yüklenemedi. ';
+      bilgi.append(dugme('Tekrar dene',saatleriGetir));
+    }
+    secenek(kap,'saat','','Saat fark etmez',false,iletisimAc).classList.add('esnek');
+  }
+  cagir('online_isletme',{p_ad:salon}).then(b=>{
+    if(!b){kapali();return;}
+    isletme=b; isletme.hizmetler=b.hizmetler||[];
+    otomatik=!!b.otomatik;
+    document.title=b.ad+' · Randevu talebi';
+    $('simge').textContent=harf(b.ad);
+    $('baslik').textContent=b.ad;
+    $('isletmeAdi').textContent=b.ad;
+    document.querySelectorAll('.isletmeAdi2').forEach(e=>e.textContent=b.ad);
+    if(b.tur==='saha_hizmeti'){$('adresAlani').hidden=false;$('kvkkAdres').hidden=false;}
+    if(otomatik)$('altBaslik').textContent='Saat seçerseniz randevunuz hemen onaylanır. Saat belirtmezseniz işletme size dönüş yapar.';
+    if(!b.hizmetler.length){
+      $('hizmetBaslik').hidden=$('hizmetAc').hidden=true;
+      $('calisanAlani').querySelector('hr').hidden=true;
+      if(!b.calisanlar?.length){
+        $('hizmetAc').parentElement.hidden=true;
+        $('gunler').parentElement.classList.add('tam');
+      }
+    }
+    calisanlariCiz(); haftaAc(0);
+    $('yukleniyor').hidden=true; $('form').hidden=false;
+  }).catch(()=>{
+    kapali(); $('bulunamadi').textContent='Sayfa açılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+  });
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var hata = $('hata'); hata.hidden = true;
     var saatSecim = document.querySelector('input[name=saat]:checked');
+    if (!saatSecim || $('gonder').disabled) return;
     $('gonder').disabled = true;
+    $('form').inert = true;
     cagir('online_talep_gonder', {
       p_ad: salon, p_hizmet: $('hizmet').value || null, p_musteri_ad: $('ad').value, p_telefon: $('telefon').value,
       p_gun: $('gun').value || null, p_dilim: 'farketmez', p_saat: saatSecim && saatSecim.value ? saatSecim.value : null, p_not: $('not').value || null,
       p_kvkk: $('kvkk').checked, p_ileti_izni: $('iletiIzni').checked, p_tuzak: $('web').value, p_adres: $('adres').value || null, p_personel: (document.querySelector('input[name=calisan]:checked') || {}).value || null
     }).then(function (s) {
+      $('form').inert = false;
+      if(s==='saat'){
+        $('gonder').disabled=false;
+        saatleriGetir().then(()=>{ if($('iletisim').hidden) $('saatBilgi').prepend(MESAJ.saat+' '); });
+        $('saat').scrollIntoView({block:'center'}); return;
+      }
+      if(s==='tamam'||s==='randevu')$('altBaslik').hidden=true;
       if (s === 'tamam') { $('form').hidden = true; $('tamam').hidden = false; window.scrollTo(0, 0); return; }
       if (s === 'randevu') {
         var g = $('gun').value.split('-');
@@ -251,6 +360,7 @@ if (location.pathname === '/randevu' && !new URLSearchParams(location.search).ha
       }
       hata.textContent = MESAJ[s] || 'Talep gönderilemedi. Tekrar deneyin.'; hata.hidden = false; $('gonder').disabled = false;
     }).catch(function () {
+      $('form').inert = false;
       hata.textContent = 'Talep gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'; hata.hidden = false; $('gonder').disabled = false;
     });
   });
