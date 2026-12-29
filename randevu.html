@@ -354,7 +354,8 @@ footer img{border-radius:6px}
     $('ozet').textContent=[yaz($('gun').value,{dateStyle:'full'}),coklu()?'Saat salonla belirlenecek':saat||'Saat fark etmez',kisi && kisiAdi(kisi.ad),
       adlar(hizmetler),toplam(hizmetler)].filter(Boolean).join(' · ');
     $('gonder').textContent=otomatik&&saat?'Randevuyu onayla':'Randevu talebi gönder';
-    $('iletisim').hidden=false;
+    $('iletisim').hidden=butik&&adim!==2;
+    if(butik){ozetle();return}
     if(!coklu() && $('ozet').getBoundingClientRect().bottom>window.innerHeight){
       $('iletisim').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
@@ -364,6 +365,7 @@ footer img{border-radius:6px}
     const n=++sira, bilgi=$('saatBilgi'), kap=$('saatler');
     $('iletisim').hidden=true;
     kap.replaceChildren();
+    if(butik&&$('next'))ozetle();
     $('saat').hidden=kap.hidden=coklu();
     if(coklu()){
       bilgi.textContent='Seçtiğiniz gün için tek bir talep göndereceksiniz. Henüz saat ayrılmayacak.';
@@ -383,6 +385,197 @@ footer img{border-radius:6px}
       bilgi.append(dugme('Tekrar dene',saatleriGetir));
     }
     secenek(kap,'saat','','Saat fark etmez',false,iletisimAc).classList.add('esnek');
+  }
+  const butik=salon==='nail-artist-asli-tanriverdi';
+  let adim=0, filtre='Tümü';
+  function butikKur(){
+    const css=document.createElement('style');
+    css.textContent=`:root{color-scheme:light;--zemin:#faf8f5;--yuzey:#fff;--metin:#34242c;--ikinci:#75646b;--cizgi:#e6dcda;--marka:#642d46;--buton:#642d46;--secim:#fbf0f3;--uyari-z:#ffeae8;--uyari:#8d3636}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:var(--zemin);color:var(--metin)}
+header,main,footer{width:90%;max-width:1100px;padding:0;margin:auto}
+header{width:100%;max-width:none;background:white;padding:19px max(5%,(100% - 1100px)/2);border-bottom:1px solid var(--cizgi);gap:12px}
+#simge{background:url(/salon/asli-tanriverdi/img/vitrin.jpg) center/cover;border-radius:50%;width:48px;height:48px;font-size:0}
+header h1{font:26px Georgia;letter-spacing:-1px}
+header i{font:italic 19px Georgia;color:var(--marka);letter-spacing:-.5px}
+header a{margin-left:auto;font-size:13px;color:var(--ikinci);text-decoration:none}
+#altBaslik,#hizmetAc,#hizmetBaslik,#calisanAlani hr{display:none}
+main{margin-top:40px}
+form{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:6%;row-gap:20px}
+#steps{grid-column:1;display:flex;align-items:center;gap:16px}
+#steps button{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;border:none;background:none;padding:0;white-space:nowrap;min-height:36px}
+#steps b{font:14px Arial;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1px solid #a8989d}
+#steps button:not(:disabled) b,#next,.filters .picked,#saatler .secili,#gunler .secili{background:var(--marka);color:white;border-color:var(--marka)}
+#steps button:disabled{opacity:.68}
+#steps span{height:1px;background:#dcced2;flex:1}
+form section,#iletisim{grid-column:1;background:none;border:0;padding:0}
+h2,#iletisim h2{font:normal 44px/1.15 Georgia;letter-spacing:-1.7px;margin:8px 0}
+#intro,#saatBilgi,#ozet{color:var(--ikinci);font-size:15px;font-weight:400;margin:0 0 20px}
+#ara{margin:0;background:white;border-radius:12px;padding:14px 16px 14px 44px;font-size:16px}
+.search{position:relative;display:block}
+.search svg{position:absolute;width:19px;left:15px;top:16px;stroke:var(--ikinci);fill:none;stroke-width:1.7}
+.filters{display:flex;overflow:auto;scrollbar-width:none;gap:8px;padding:4px 0;margin:12px 0}
+.filters button{border-radius:32px;padding:8px 15px;font-size:14px;font-weight:400;min-height:39px;white-space:nowrap;background:transparent}
+#sonuclar{max-height:none;overflow:hidden;background:white;border:1px solid var(--cizgi);border-radius:16px;padding:0}
+#sonuclar button{border:0;border-radius:0;background:white;margin:0;gap:16px;font-size:16px;font-weight:500;padding:16px 19px}
+#sonuclar button+button{border-top:1px solid var(--cizgi)}
+#sonuclar button>span:first-child{flex:1}#sonuclar button small{font-size:13px;color:var(--ikinci)}
+#sonuclar button strong{font-weight:500;font-size:15px}
+#sonuclar button>span:last-child{border:1px solid #d9c7cd;border-radius:50%;font:22px/28px Arial;text-align:center;width:30px;height:30px;color:var(--marka)}
+#sonuclar [aria-pressed=true],#sonuclar button:enabled:hover{background:#fcf2f5}
+#sonuclar [aria-pressed=true]>span:last-child{background:var(--marka);color:white;font-size:16px}
+#sonuclar:focus-within button:focus-visible{outline-offset:-3px}
+#sonuclar p{padding:20px}
+#summary{grid-column:2;grid-row:1/4;position:sticky;top:20px;overflow:hidden;border-radius:19px;border:1px solid var(--cizgi);background:white}
+#summary:before{content:'';display:block;height:154px;background:url(/salon/asli-tanriverdi/img/calisma-6.jpg) center 54%/cover}
+#summary h3{font:27px Georgia;letter-spacing:-1px;margin:22px 22px 12px}
+#rows,#controls{padding:0 22px 18px}
+#rows>div{display:flex;justify-content:space-between;gap:10px;margin:10px 0;align-items:baseline;font-size:14px}
+#rows button,#chosen button{background:none;border:0;min-height:32px;color:var(--marka);padding:0;font-size:14px;text-align:left}
+#chosen{display:flex;flex-wrap:wrap;gap:6px}
+#chosen button{background:var(--secim);padding:6px 10px;font-size:13px}
+#chosen:not(:empty){padding-bottom:14px}
+#next,#gonder{width:100%;border-radius:12px;min-height:50px;font-size:15px}
+#compact{display:none}
+#kisi,#saat,#dates{font:600 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.3px;margin:22px 0 12px}
+#kisi svg,#saat svg,#dates svg{display:none}
+#calisanlar{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+#calisanlar .sec{font-size:13px;font-weight:500;background:transparent;border-color:transparent;min-width:0}
+#calisanlar .secili{background:var(--secim);border-color:var(--marka)}
+#calisanlar .avatar{width:60px;height:60px}
+#calisanlar .sec:first-child{grid-column:1/-1;min-height:42px;padding:8px;border:1px solid var(--cizgi)}
+#calisanlar .sec:first-child .avatar{display:none}
+#calisanlar .secili:first-child{border-color:var(--marka)}
+#calisanlar .secili:first-child span:last-child:before{content:'✓  '}
+#saatler{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.alanlar input,.alanlar textarea{background:white;font-size:16px}
+.onay{font-size:14px}footer{margin:34px auto;padding-bottom:35px}
+@media(max-width:900px){
+main,footer{max-width:660px}main{margin-top:20px}
+header{padding:14px 5%;gap:10px}
+header h1{font-size:21px}header i{display:block;font-size:15px;margin-top:2px}
+#simge{width:43px;height:43px}header a{font-size:12px}
+form{display:block}#steps{gap:8px;margin:0 0 21px}
+#steps button{font-size:13px;gap:5px}#steps b{font-size:12px;width:24px;height:24px}
+h2,#iletisim h2{font-size:34px;letter-spacing:-1.3px}
+#intro,#saatBilgi,#ozet{font-size:14px;margin-bottom:17px}
+.filters{margin:10px -5.5% 10px 0;padding-right:18px}
+.filters button{font-size:13px;padding:8px 13px;min-height:36px}
+#sonuclar button{padding:14px;gap:10px;font-size:15px}#sonuclar button strong{font-size:14px}
+#summary{position:fixed;inset:auto 0 0;z-index:5;border-radius:0;border-width:1px 0 0}
+#summary:before,#summary h3,#rows{display:none}
+#controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 5% calc(13px + env(safe-area-inset-bottom))}
+#compact{display:block;font-weight:600;font-size:14px}#compact small{display:block;font-size:12px}
+#next{width:auto;min-width:43%;padding:12px 16px;font-size:14px;min-height:46px}
+#calisanlar{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#calisanlar .sec{padding:8px 2px}#calisanlar .avatar{width:64px;height:64px}
+footer{padding-bottom:115px}
+}
+`;
+    document.head.append(css);
+    $('baslik').innerHTML='Nail Artist <i>by Aslı Tanrıverdi</i>';
+    document.querySelector('header').insertAdjacentHTML('beforeend','<a href="/salon/asli-tanriverdi/">⌖ Çekmeköy</a>');
+    const ilk=$('hizmetAc').parentElement, zaman=$('gunler').parentElement;
+    ilk.id='services'; zaman.id='time'; zaman.querySelector('h2').id='dates';
+    ilk.hidden=false;
+    ilk.insertAdjacentHTML('afterbegin','<h2>Hizmet seçin</h2><p id="intro">En fazla 5 hizmet seçebilirsiniz. Birden fazla işlemde saati salonla belirlersiniz.</p><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></label><div class="filters"></div><div id="chosen"></div>');
+    zaman.prepend($('calisanAlani'));
+    zaman.insertAdjacentHTML('afterbegin','<h2>Tarih ve saat</h2><p id="pickInfo"></p>');
+    ilk.querySelector('.search').append($('ara')); ilk.append($('sonuclar'));
+    $('form').insertAdjacentHTML('afterbegin','<nav id="steps" aria-label="Randevu adımları"></nav>');
+    $('form').insertAdjacentHTML('beforeend','<aside id="summary"><h3>Randevu özeti</h3><div id="rows"></div><div id="controls"><div id="compact" aria-live="polite"></div><button type="button" id="next"></button></div></aside>');
+    $('iletisim').querySelector('h2').textContent='Özet ve iletişim';
+    $('ara').oninput=listele;
+    $('ara').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+    ['Hizmet','Tarih ve saat','Özet'].forEach((x,i)=>{
+      if(i)$('steps').append(document.createElement('span'));
+      const b=dugme(x,()=>git(i));b.prepend(document.createElement('b'));$('steps').append(b);
+    });
+    const f=ilk.querySelector('.filters');
+    for(const x of ['Tümü','Manikür','Protez','Pedikür','Nail art','Kaş & kirpik','Bakım','Makyaj','Epilasyon','Masaj']){
+      const b=dugme(x,()=>{filtre=x;$('ara').value='';for(const el of f.children)el.classList.toggle('picked',el===b);listele()});
+      b.classList.toggle('picked',x===filtre);f.append(b)
+    }
+    $('next').onclick=()=>{
+      if(adim===0){$('uygula').click();git(1)}
+      else if(adim===1&&(coklu()||secim('saat')))git(2)
+    };
+    $('form').addEventListener('submit',e=>{if(adim!==2){e.stopImmediatePropagation();e.preventDefault()}},true);
+    $('saatler').addEventListener('change',ozetle);
+    listele();git(0);
+  }
+  const duz=s=>sadelestir(s).replace(/\s+/g,' ').trim();
+  function grup(s){
+    if(/agda|lazer|epilasyon|dudak ustu/.test(s))return 'Epilasyon';
+    if(/pedikur|ayak|topuk|batik/.test(s)&&!s.includes('masaj'))return 'Pedikür';
+    if(/protez|guclendirme|tamir/.test(s))return 'Protez';
+    if(/nail|cat eye|tozu|touz|charm/.test(s))return 'Nail art';
+    if(/kas |kirpik/.test(s))return 'Kaş & kirpik';
+    if(/masaj/.test(s))return 'Masaj';
+    if(/makyaj|liner|dudak|microblading/.test(s))return 'Makyaj';
+    if(/cilt|sirt|leke/.test(s))return 'Bakım';
+    return 'Manikür';
+  }
+  const fiyat=h=>Number(h.fiyat)>0?Number(h.fiyat).toLocaleString('tr-TR')+' ₺':'Salona sorun';
+  const etiket=h=>h.ad.toLocaleLowerCase('tr-TR').replace(/^./,x=>x.toLocaleUpperCase('tr-TR')).replace(/\s*\(/g,' (').replace(/\)(?=\S)/g,') ').replace(/Nailart/i,'Nail art');
+  const sure=d=>!d?'Süre belirtilmemiş':[d>=60?Math.floor(d/60)+' sa':'',d%60?d%60+' dk':''].filter(Boolean).join(' ');
+  function degistir(h){
+    if(taslak.includes(h))taslak=taslak.filter(x=>x!==h);
+    else if(taslak.length<5)taslak.push(h);
+    ozetle();
+  }
+  function listele(){
+    const aranan=duz($('ara').value);
+    const oncelik=['kalici oje','protez tirnak','spa (klasik) manikur','spa(klasik) pedikur','guclendirme','nailart'];
+    const siraNo=h=>{const i=oncelik.indexOf(duz(h.ad));return i<0?99:i};
+    const kap=$('sonuclar');kap.replaceChildren();
+    for(const h of [...isletme.hizmetler].sort((a,b)=>siraNo(a)-siraNo(b))){
+      const s=duz(h.ad),g=grup(s);
+      if((filtre!=='Tümü'&&filtre!==g)||!duz(s+' '+g).includes(aranan))continue;
+      const b=dugme('',()=>degistir(h)); b.value=h.id;
+      const name=document.createElement('span');name.textContent=etiket(h);
+      const info=document.createElement('small');info.textContent='◷ '+sure(h.sure);name.append(info);
+      const price=document.createElement('strong');price.textContent=fiyat(h);
+      b.append(name,price,document.createElement('span'));kap.append(b);
+    }
+    if(!kap.children.length){const p=document.createElement('p');p.textContent='Eşleşen hizmet yok. Başka bir kategori veya sözcük deneyin.';kap.append(p)}
+    ozetle()
+  }
+  function ozetle(){
+    const n=taslak.length, tam=n===5;
+    for(const b of $('sonuclar').querySelectorAll('button')){
+      const varMi=taslak.some(x=>x.id===b.value);
+      b.disabled=tam&&!varMi;b.setAttribute('aria-pressed',String(varMi));b.lastElementChild.textContent=varMi?'✓':'+';
+    }
+    const satir=(a,b)=>{const row=document.createElement('div');row.append(a,b);$('rows').append(row)};
+    const metin=x=>{const t=document.createElement('span');t.textContent=x;return t};
+    $('chosen').replaceChildren();$('rows').replaceChildren();
+    for(const h of taslak){
+      $('chosen').append(dugme(etiket(h)+'  ×',()=>degistir(h)));
+      satir(metin(etiket(h)),metin(fiyat(h)));
+    }
+    const uzun=notBasi(taslak).length>300;
+    $('intro').textContent=uzun?'İşlem adları talebe sığmıyor. Bir hizmeti kaldırın.':tam?'5 hizmet seçtiniz. Değiştirmek için önce birini kaldırın.':'En fazla 5 hizmet seçebilirsiniz. Birden fazla işlemde saati salonla belirlersiniz.';
+    const zaman=n&&taslak.every(x=>Number(x.sure)>0)?sure(taslak.reduce((a,x)=>a+Number(x.sure),0)):'';
+    const tl=n&&taslak.every(x=>Number(x.fiyat)>0)?fiyat({fiyat:taslak.reduce((a,x)=>a+Number(x.fiyat),0)}):'';
+    if(n){$('rows').append(document.createElement('hr'));satir(metin('Toplam süre'),metin(zaman||'Salona sorun'));satir(metin('Toplam'),metin(tl||'Salona sorun'))}
+    else $('rows').textContent='Hizmet seçmeden de ilerleyebilirsiniz.';
+    const k=document.createElement('small');k.textContent=n?[n+' hizmet',zaman].filter(Boolean).join(' · '):'Hizmet seçimi';
+    $('compact').replaceChildren(k,n?tl||'Salona sorun':'İsteğe bağlı');
+    $('uygula').disabled=uzun;$('next').disabled=uzun||(adim===1&&!coklu()&&!secim('saat'));
+    $('next').textContent=(adim===0?n?'Devam et':'Seçmeden geç':'Özeti gör')+'  →';
+    if(adim>0){
+      $('pickInfo').textContent=n>1?'İşlemleriniz için saati salon sizinle belirleyecek.':normalBaslik;
+      $('time').firstElementChild.textContent=n>1?'Gün tercihi':'Tarih ve saat';
+      satir(metin('Gün'),metin(yaz($('gun').value,{day:'numeric',month:'long'})));
+      if(secim('saat')?.value)satir(metin('Saat'),metin(secim('saat').value));
+    }
+  }
+  function git(i){
+    adim=i;
+    $('services').hidden=i!==0;$('time').hidden=i!==1;$('iletisim').hidden=i!==2;
+    $('controls').hidden=i===2;$('summary').hidden=i===2&&matchMedia('(max-width:900px)').matches;
+    $('steps').querySelectorAll('button').forEach((b,n)=>{b.disabled=n>i;b.firstChild.textContent=n<i?'✓':n+1;b.setAttribute('aria-current',n===i?'step':'false')});
+    ozetle();window.scrollTo(0,0);
   }
   cagir('online_isletme',{p_ad:salon}).then(b=>{
     if(!b){kapali();return;}
@@ -404,6 +597,7 @@ footer img{border-radius:6px}
       }
     }
     normalBaslik=$('altBaslik').textContent; calisanlariCiz(); haftaAc(0);
+    if(butik)butikKur();
     $('yukleniyor').hidden=true; $('form').hidden=false;
   }).catch(()=>{
     kapali(); $('bulunamadi').textContent='Sayfa açılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
@@ -424,6 +618,7 @@ footer img{border-radius:6px}
     }).then(function (s) {
       $('form').inert = false;
       if(s==='saat'){
+        if(butik)git(1);
         $('gonder').disabled=false;
         saatleriGetir().then(()=>{ if($('iletisim').hidden) $('saatBilgi').prepend(MESAJ.saat+' '); });
         $('saat').scrollIntoView({block:'center'}); return;
