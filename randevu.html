@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; style-src 'self' 'sha256-IdGNMx8GT8MIOU9vi1svMVXweGkYwis5vwcZ9QRm3b8=' 'sha256-leZcQgrgn8gL5Lq8YZJ9y1wVd6oZitCPH2uiMDlgHRA='; script-src 'sha256-gxI8QjyyXVhDznIQHq/wcg6fmxQuTN4xMwqEaf46VlA=' 'sha256-8FZjriD4BW1vifdY3yGD6lQhBD5tydrwPlRgLL/PWtY='; connect-src https://vvrsmicxkakfoprihorp.supabase.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; style-src 'self' 'sha256-IdGNMx8GT8MIOU9vi1svMVXweGkYwis5vwcZ9QRm3b8=' 'sha256-leZcQgrgn8gL5Lq8YZJ9y1wVd6oZitCPH2uiMDlgHRA='; script-src 'sha256-gxI8QjyyXVhDznIQHq/wcg6fmxQuTN4xMwqEaf46VlA=' 'sha256-ix/VCsunPQg35yQhw2WmcP5uNggR0Jb1kNb0XE69oJg='; connect-src https://vvrsmicxkakfoprihorp.supabase.co; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Randevu talebi</title>
@@ -104,9 +104,9 @@ footer img{border-radius:6px}
 </dialog>
 <form id="form" hidden novalidate>
 <section>
-  <h2 id="hizmetBaslik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Hizmet <small>En fazla 5 · İsteğe bağlı</small></h2>
+  <h2 id="hizmetBaslik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Hizmet <small>1–5 hizmet seçin</small></h2>
   <input type="hidden" id="hizmet">
-  <button type="button" id="hizmetAc" aria-haspopup="dialog" aria-labelledby="hizmetBaslik secilen"><span id="secilen">Henüz karar vermedim</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button type="button" id="hizmetAc" aria-haspopup="dialog" aria-labelledby="hizmetBaslik secilen"><span id="secilen">Hizmet seçin</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <div id="calisanAlani" hidden><hr>
     <h2 id="kisi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Personel tercihi</h2>
     <div id="calisanlar" role="radiogroup" aria-labelledby="kisi"></div>
@@ -192,7 +192,6 @@ footer img{border-radius:6px}
     return t.toISOString().slice(0,10);
   }
   let otomatik=false, isletme, hafta=0, sira=0;
-  const belirsiz={id:'',ad:'Henüz karar vermedim'};
   function hizmetYaz(el,h){
     el.textContent=h.ad;
     const detay=[h.sure && h.sure+' dk', Number(h.fiyat)>0 && Number(h.fiyat).toLocaleString('tr-TR')+' ₺'].filter(Boolean);
@@ -224,17 +223,18 @@ footer img{border-radius:6px}
       b.lastElementChild.textContent=secili?'✓':'';
     }
     $('secimOzeti').textContent=[taslak.length+'/5 seçildi',toplam(taslak),dolu?'Değiştirmek için önce bir seçimi kaldırın.':'Birden fazla işlemde saati salonla belirlersiniz.'].filter(Boolean).join(' · ');
-    $('uygula').disabled=notBasi(taslak).length>300;
-    if($('uygula').disabled)$('secimOzeti').textContent='İşlem adları talep alanına sığmıyor. Lütfen bir hizmeti çıkarın.';
-    $('uygula').textContent=taslak.length?taslak.length+' hizmeti seç':'Hizmet seçmeden devam et';
+    $('uygula').disabled=!taslak.length||notBasi(taslak).length>300;
+    if(taslak.length&&$('uygula').disabled)$('secimOzeti').textContent='İşlem adları talep alanına sığmıyor. Lütfen bir hizmeti çıkarın.';
+    $('uygula').textContent=taslak.length?taslak.length+' hizmeti seç':'En az bir hizmet seçin';
   }
   $('uygula').onclick=()=>{
+    if(!taslak.length||taslak.length>5)return;
     hizmetler=taslak.slice();
     $('hizmet').value=hizmetler[0]?.id||'';
     if(coklu()){
       $('secilen').textContent=adlar(hizmetler);
       const alt=document.createElement('small'); alt.textContent=toplam(hizmetler); $('secilen').append(alt);
-    }else hizmetYaz($('secilen'),hizmetler[0]||belirsiz);
+    }else hizmetYaz($('secilen'),hizmetler[0]);
     $('altBaslik').textContent=coklu()?'Birden fazla işlem seçtiniz. Salon saati sizinle birlikte belirleyip randevunuzu onaylayacak.':normalBaslik;
     const kalan=coklu()?Math.max(0,300-notBasi(hizmetler).length-3):300;
     $('not').maxLength=kalan;
@@ -245,11 +245,10 @@ footer img{border-radius:6px}
     const aranan=sadelestir($('ara').value.trim());
     const liste=$('sonuclar');
     liste.replaceChildren();
-    [belirsiz,...isletme.hizmetler].forEach(h=>{
+    isletme.hizmetler.forEach(h=>{
       if(!sadelestir(h.ad).includes(aranan))return;
       const sec=dugme('',()=>{
-        if(!h.id)taslak=[];
-        else if(taslak.some(x=>x.id===h.id))taslak=taslak.filter(x=>x.id!==h.id);
+        if(taslak.some(x=>x.id===h.id))taslak=taslak.filter(x=>x.id!==h.id);
         else if(taslak.length<5)taslak.push(h);
         secimiYaz();
       });
@@ -374,6 +373,7 @@ footer img{border-radius:6px}
       bilgi.textContent='Seçtiğiniz gün için tek bir talep göndereceksiniz. Henüz saat ayrılmayacak.';
       iletisimAc(); return;
     }
+    if(!hizmetler.length){bilgi.textContent='Saatleri görmek için önce hizmet seçin.';return;}
     bilgi.textContent='Saatler yükleniyor…';
     try{
       const saatler=await cagir('online_saatler',{p_ad:salon,p_gun:$('gun').value,p_hizmet:$('hizmet').value||null,p_personel:secim('calisan')?.value||null});
@@ -561,11 +561,11 @@ footer{padding-bottom:115px}
     const zaman=n&&taslak.every(x=>Number(x.sure)>0)?sure(taslak.reduce((a,x)=>a+Number(x.sure),0)):'';
     const tl=n&&taslak.every(x=>Number(x.fiyat)>0)?fiyat({fiyat:taslak.reduce((a,x)=>a+Number(x.fiyat),0)}):'';
     if(n){$('rows').append(document.createElement('hr'));satir(metin('Toplam süre'),metin(zaman||'Salona sorun'));satir(metin('Toplam'),metin(tl||'Salona sorun'))}
-    else $('rows').textContent='Hizmet seçmeden de ilerleyebilirsiniz.';
+    else $('rows').textContent='Devam etmek için en az bir hizmet seçin.';
     const k=document.createElement('small');k.textContent=n?[n+' hizmet',zaman].filter(Boolean).join(' · '):'Hizmet seçimi';
-    $('compact').replaceChildren(k,n?tl||'Salona sorun':'İsteğe bağlı');
-    $('uygula').disabled=uzun;$('next').disabled=uzun||(adim===1&&!coklu()&&!secim('saat'));
-    $('next').textContent=(adim===0?n?'Devam et':'Seçmeden geç':'Özeti gör')+'  →';
+    $('compact').replaceChildren(k,n?tl||'Salona sorun':'En az 1 hizmet');
+    $('uygula').disabled=!n||uzun;$('next').disabled=!n||uzun||(adim===1&&!coklu()&&!secim('saat'));
+    $('next').textContent=(adim===0?n?'Devam et':'Hizmet seçin':'Özeti gör')+'  →';
     if(adim>0){
       $('pickInfo').textContent=n>1?'İşlemleriniz için saati salon sizinle belirleyecek.':normalBaslik;
       $('time').firstElementChild.textContent=n>1?'Gün tercihi':'Tarih ve saat';
@@ -592,12 +592,7 @@ footer{padding-bottom:115px}
     if(b.tur==='saha_hizmeti'){$('adresAlani').hidden=false;$('kvkkAdres').hidden=false;}
     if(otomatik)$('altBaslik').textContent='Saat seçerseniz randevunuz hemen onaylanır. Saat belirtmezseniz işletme size dönüş yapar.';
     if(!b.hizmetler.length){
-      $('hizmetBaslik').hidden=$('hizmetAc').hidden=true;
-      $('calisanAlani').querySelector('hr').hidden=true;
-      if(!b.calisanlar?.length){
-        $('hizmetAc').parentElement.hidden=true;
-        $('gunler').parentElement.classList.add('tam');
-      }
+      kapali(); $('bulunamadi').textContent='Şu anda online randevuya açık hizmet bulunmuyor.'; return;
     }
     normalBaslik=$('altBaslik').textContent; calisanlariCiz(); haftaAc(0);
     if(butik)butikKur();
@@ -609,7 +604,7 @@ footer{padding-bottom:115px}
     e.preventDefault();
     var hata = $('hata'); hata.hidden = true;
     var saatSecim = document.querySelector('input[name=saat]:checked');
-    if ((!coklu()&&!saatSecim) || $('gonder').disabled || hizmetler.length>5) return;
+    if (!hizmetler.length || !$('hizmet').value || (!coklu()&&!saatSecim) || $('gonder').disabled || hizmetler.length>5) return;
     const not=[notBasi(hizmetler),$('not').value.trim()].filter(Boolean).join(' · ');
     if(not.length>300){hata.textContent='Lütfen notunuzu '+(not.length-300)+' karakter kısaltın.';hata.hidden=false;return;}
     $('gonder').disabled = true;
