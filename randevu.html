@@ -75,6 +75,17 @@ footer a{text-decoration:none;color:inherit}
 footer>a{display:flex;gap:7px;align-items:center}
 footer img{border-radius:6px}
 @media(max-width:760px){form,.alanlar{grid-template-columns:1fr;gap:14px}header,main,footer{max-width:560px;padding-inline:14px}header{gap:12px;padding-block:24px 18px}#simge{width:48px;height:48px;border-radius:15px;font-size:18px}section,dialog{padding:16px;border-radius:18px}hr{margin:18px 0}#calisanlar{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}#calisanlar .sec{font-size:13px}#gunler button{font-size:12px}#gunler b{font-size:16px}footer{justify-content:center}}
+#liste[open]{display:flex;flex-direction:column;gap:10px;max-height:92dvh}
+#liste #ara{margin:0;flex:none}
+#liste #sonuclar{min-height:60px;flex:1 1 auto;max-height:49dvh}
+#secimOzeti{font-size:14px;overflow:auto;max-height:12dvh;overflow-wrap:anywhere}
+#uygula{background:var(--buton);color:white;flex:none}
+#secilen,#ozet{overflow-wrap:anywhere}
+#notSinir{display:block}
+.avatar{position:relative;overflow:hidden;width:56px;height:56px}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.secili .avatar:has(img){outline:2px solid var(--marka);outline-offset:2px}
+#calisanlar .sec{padding:12px 3px}
 </style>
 </head>
 <body>
@@ -85,11 +96,13 @@ footer img{border-radius:6px}
 <dialog id="liste" aria-labelledby="listeBaslik">
   <div class="yatay"><h2 id="listeBaslik">Hizmet seçin</h2><button id="kapat" aria-label="Kapat">✕</button></div>
   <input type="search" id="ara" placeholder="Hizmet ara" aria-label="Hizmet ara" autocomplete="off">
+  <div id="secimOzeti" role="status"></div>
   <div id="sonuclar"></div>
+  <button type="button" id="uygula">Seçimi uygula</button>
 </dialog>
 <form id="form" hidden novalidate>
 <section>
-  <h2 id="hizmetBaslik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Hizmet <small>İsteğe bağlı</small></h2>
+  <h2 id="hizmetBaslik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Hizmet <small>En fazla 5 · İsteğe bağlı</small></h2>
   <input type="hidden" id="hizmet">
   <button type="button" id="hizmetAc" aria-haspopup="dialog" aria-labelledby="hizmetBaslik secilen"><span id="secilen">Henüz karar vermedim</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <div id="calisanAlani" hidden><hr>
@@ -112,7 +125,7 @@ footer img{border-radius:6px}
   <label>Adınız soyadınız<input type="text" id="ad" autocomplete="name" maxlength="120" required></label>
   <label>Cep telefonunuz<input type="tel" id="telefon" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="20" required></label>
   <label class="tam" id="adresAlani" hidden>Adresiniz (mahalle, sokak, kapı no)<textarea id="adres" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
-  <label class="tam">Not <small>İsteğe bağlı</small><textarea id="not" rows="2" maxlength="300"></textarea></label>
+  <label class="tam">Not <small>İsteğe bağlı</small><textarea id="not" rows="2" maxlength="300"></textarea><small id="notSinir"></small></label>
   </div>
   <!-- Gizli tuzak alanı: insan görmez, otomatik programlar doldurur. -->
   <div class="tuzak" aria-hidden="true"><label for="web">Web sitesi</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
@@ -187,6 +200,45 @@ footer img{border-radius:6px}
     }
   }
   const sadelestir = s => s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let hizmetler=[], taslak=[], normalBaslik='';
+  const coklu=()=>hizmetler.length>1;
+  const adlar=hs=>hs.map(h=>h.ad).join(' + ');
+  const toplam=hs=>[
+    hs.length && hs.every(h=>Number(h.sure)>0) && hs.reduce((n,h)=>n+Number(h.sure),0)+' dk',
+    hs.length && hs.every(h=>Number(h.fiyat)>0) && hs.reduce((n,h)=>n+Number(h.fiyat),0).toLocaleString('tr-TR')+' ₺'
+  ].filter(Boolean).join(' · ');
+  function notBasi(hs){
+    if(hs.length<2)return '';
+    const sureli=hs.map(h=>h.ad+(Number(h.sure)>0?' ('+h.sure+' dk)':'')).join(' + ');
+    const tam=hs.length+' işlem: '+sureli;
+    return (tam.length<=295?tam:hs.length+' işlem: '+adlar(hs));
+  }
+  function secimiYaz(){
+    const dolu=taslak.length>=5;
+    for(const b of $('sonuclar').querySelectorAll('button')){
+      const secili=b.value?taslak.some(h=>h.id===b.value):!taslak.length;
+      b.disabled=dolu&&!secili&&!!b.value;
+      b.setAttribute('aria-pressed',String(secili));
+      b.lastElementChild.textContent=secili?'✓':'';
+    }
+    $('secimOzeti').textContent=[taslak.length+'/5 seçildi',toplam(taslak),dolu?'Değiştirmek için önce bir seçimi kaldırın.':'Birden fazla işlemde saati salonla belirlersiniz.'].filter(Boolean).join(' · ');
+    $('uygula').disabled=notBasi(taslak).length>300;
+    if($('uygula').disabled)$('secimOzeti').textContent='İşlem adları talep alanına sığmıyor. Lütfen bir hizmeti çıkarın.';
+    $('uygula').textContent=taslak.length?taslak.length+' hizmeti seç':'Hizmet seçmeden devam et';
+  }
+  $('uygula').onclick=()=>{
+    hizmetler=taslak.slice();
+    $('hizmet').value=hizmetler[0]?.id||'';
+    if(coklu()){
+      $('secilen').textContent=adlar(hizmetler);
+      const alt=document.createElement('small'); alt.textContent=toplam(hizmetler); $('secilen').append(alt);
+    }else hizmetYaz($('secilen'),hizmetler[0]||belirsiz);
+    $('altBaslik').textContent=coklu()?'Birden fazla işlem seçtiniz. Salon saati sizinle birlikte belirleyip randevunuzu onaylayacak.':normalBaslik;
+    const kalan=coklu()?Math.max(0,300-notBasi(hizmetler).length-3):300;
+    $('not').maxLength=kalan;
+    $('notSinir').textContent=coklu()?'En fazla '+kalan+' karakter':'';
+    $('liste').close(); calisanlariCiz(); saatleriGetir();
+  };
   function hizmetleriCiz(){
     const aranan=sadelestir($('ara').value.trim());
     const liste=$('sonuclar');
@@ -194,26 +246,35 @@ footer img{border-radius:6px}
     [belirsiz,...isletme.hizmetler].forEach(h=>{
       if(!sadelestir(h.ad).includes(aranan))return;
       const sec=dugme('',()=>{
-        $('hizmet').value=h.id;
-        hizmetYaz($('secilen'),h);
-        $('liste').close();
-        calisanlariCiz(); saatleriGetir();
+        if(!h.id)taslak=[];
+        else if(taslak.some(x=>x.id===h.id))taslak=taslak.filter(x=>x.id!==h.id);
+        else if(taslak.length<5)taslak.push(h);
+        secimiYaz();
       });
       const ad=document.createElement('span');
       hizmetYaz(ad,h); sec.append(ad);
-      sec.setAttribute('aria-pressed',String(h.id===$('hizmet').value));
-      if(h.id===$('hizmet').value)sec.append('✓');
+      sec.value=h.id; sec.append(document.createElement('span'));
       liste.append(sec);
     });
     if(!liste.children.length)liste.textContent='Bu isimde bir hizmet bulunamadı.';
-    liste.scrollTop=0;
+    liste.scrollTop=0; secimiYaz();
   }
   $('hizmetAc').onclick=()=>{
-    $('ara').value=''; hizmetleriCiz(); $('liste').showModal();
+    taslak=hizmetler.slice(); $('ara').value=''; hizmetleriCiz(); $('liste').showModal();
   };
   $('kapat').onclick=()=>$('liste').close();
   $('ara').oninput=hizmetleriCiz;
 
+  const portreler=salon==='nail-artist-asli-tanriverdi'?{
+  "bba0f1ab-ea1e-4c88-910b-5f6f5e4fb5ed": [
+    "yulya",
+    "16%"
+  ],
+  "8ac01de1-e554-462a-938b-89b364ee0ae9": [
+    "miray",
+    "15%"
+  ]
+}:{};
   function secenek(kap,ad,deger,yazi,secili,degisti){
     const etiket=document.createElement('label');
     const i=document.createElement('input');
@@ -224,6 +285,14 @@ footer img{border-radius:6px}
       const avatar=document.createElement('span');
       avatar.className='avatar'; avatar.setAttribute('aria-hidden','true');
       avatar.textContent=deger?harf(yazi):'✧';
+      const portre=portreler[deger];
+      if(portre){
+        const img=new Image();
+        img.alt=''; img.width=img.height=56;
+        img.style.objectPosition='50% '+portre[1];
+        img.onload=()=>avatar.replaceChildren(img);
+        img.src='/salon/asli-tanriverdi/img/uzman-'+portre[0]+'.jpg';
+      }
       etiket.append(avatar);
     }
     const isim=document.createElement('span');
@@ -237,8 +306,8 @@ footer img{border-radius:6px}
   }
   const kisiAdi = ad => ad.trim().split(/\s+/).map(k=>k.charAt(0).toLocaleUpperCase('tr')+k.slice(1).toLocaleLowerCase('tr')).join(' ');
   function calisanlariCiz(){
-    const kisit=isletme.kisitli?.[$('hizmet').value];
-    const liste=(isletme.calisanlar||[]).filter(c=>!kisit||kisit.includes(c.id));
+    const uygun=c=>hizmetler.every(h=>!isletme.kisitli?.[h.id]||isletme.kisitli[h.id].includes(c.id));
+    const liste=(isletme.calisanlar||[]).filter(uygun);
     const onceki=secim('calisan')?.value;
     const secili=liste.some(c=>c.id===onceki)?onceki:'';
     $('calisanlar').replaceChildren();
@@ -280,13 +349,13 @@ footer img{border-radius:6px}
   $('ileri').onclick=()=>haftaAc(hafta+7);
 
   function iletisimAc(){
-    const saat=secim('saat').value;
+    const saat=coklu()?'':secim('saat').value;
     const kisi=(isletme.calisanlar||[]).find(c=>c.id===secim('calisan')?.value);
-    $('ozet').textContent=[yaz($('gun').value,{dateStyle:'full'}),saat||'Saat fark etmez',kisi && kisiAdi(kisi.ad),
-      isletme.hizmetler.find(h=>h.id===$('hizmet').value)?.ad].filter(Boolean).join(' · ');
+    $('ozet').textContent=[yaz($('gun').value,{dateStyle:'full'}),coklu()?'Saat salonla belirlenecek':saat||'Saat fark etmez',kisi && kisiAdi(kisi.ad),
+      adlar(hizmetler),toplam(hizmetler)].filter(Boolean).join(' · ');
     $('gonder').textContent=otomatik&&saat?'Randevuyu onayla':'Randevu talebi gönder';
     $('iletisim').hidden=false;
-    if($('ozet').getBoundingClientRect().bottom>window.innerHeight){
+    if(!coklu() && $('ozet').getBoundingClientRect().bottom>window.innerHeight){
       $('iletisim').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
     $('hata').hidden=true;
@@ -294,7 +363,13 @@ footer img{border-radius:6px}
   async function saatleriGetir(){
     const n=++sira, bilgi=$('saatBilgi'), kap=$('saatler');
     $('iletisim').hidden=true;
-    kap.replaceChildren(); bilgi.textContent='Saatler yükleniyor…';
+    kap.replaceChildren();
+    $('saat').hidden=kap.hidden=coklu();
+    if(coklu()){
+      bilgi.textContent='Seçtiğiniz gün için tek bir talep göndereceksiniz. Henüz saat ayrılmayacak.';
+      iletisimAc(); return;
+    }
+    bilgi.textContent='Saatler yükleniyor…';
     try{
       const saatler=await cagir('online_saatler',{p_ad:salon,p_gun:$('gun').value,p_hizmet:$('hizmet').value||null,p_personel:secim('calisan')?.value||null});
       if(n!==sira)return;
@@ -328,7 +403,7 @@ footer img{border-radius:6px}
         $('gunler').parentElement.classList.add('tam');
       }
     }
-    calisanlariCiz(); haftaAc(0);
+    normalBaslik=$('altBaslik').textContent; calisanlariCiz(); haftaAc(0);
     $('yukleniyor').hidden=true; $('form').hidden=false;
   }).catch(()=>{
     kapali(); $('bulunamadi').textContent='Sayfa açılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
@@ -337,12 +412,14 @@ footer img{border-radius:6px}
     e.preventDefault();
     var hata = $('hata'); hata.hidden = true;
     var saatSecim = document.querySelector('input[name=saat]:checked');
-    if (!saatSecim || $('gonder').disabled) return;
+    if ((!coklu()&&!saatSecim) || $('gonder').disabled || hizmetler.length>5) return;
+    const not=[notBasi(hizmetler),$('not').value.trim()].filter(Boolean).join(' · ');
+    if(not.length>300){hata.textContent='Lütfen notunuzu '+(not.length-300)+' karakter kısaltın.';hata.hidden=false;return;}
     $('gonder').disabled = true;
     $('form').inert = true;
     cagir('online_talep_gonder', {
       p_ad: salon, p_hizmet: $('hizmet').value || null, p_musteri_ad: $('ad').value, p_telefon: $('telefon').value,
-      p_gun: $('gun').value || null, p_dilim: 'farketmez', p_saat: saatSecim && saatSecim.value ? saatSecim.value : null, p_not: $('not').value || null,
+      p_gun: $('gun').value || null, p_dilim: 'farketmez', p_saat: coklu()?null:(saatSecim?.value||null), p_not: not||null,
       p_kvkk: $('kvkk').checked, p_ileti_izni: $('iletiIzni').checked, p_tuzak: $('web').value, p_adres: $('adres').value || null, p_personel: (document.querySelector('input[name=calisan]:checked') || {}).value || null
     }).then(function (s) {
       $('form').inert = false;
