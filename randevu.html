@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; style-src 'self' 'sha256-IdGNMx8GT8MIOU9vi1svMVXweGkYwis5vwcZ9QRm3b8=' 'sha256-leZcQgrgn8gL5Lq8YZJ9y1wVd6oZitCPH2uiMDlgHRA='; script-src 'sha256-gxI8QjyyXVhDznIQHq/wcg6fmxQuTN4xMwqEaf46VlA=' 'sha256-ix/VCsunPQg35yQhw2WmcP5uNggR0Jb1kNb0XE69oJg='; connect-src https://vvrsmicxkakfoprihorp.supabase.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; style-src 'self' 'sha256-IdGNMx8GT8MIOU9vi1svMVXweGkYwis5vwcZ9QRm3b8=' 'sha256-leZcQgrgn8gL5Lq8YZJ9y1wVd6oZitCPH2uiMDlgHRA='; script-src 'sha256-gxI8QjyyXVhDznIQHq/wcg6fmxQuTN4xMwqEaf46VlA=' 'sha256-xDxcF+fgxxxZVbB8rG5CJulYMR1+gv/jn4NtAQ3/Jzc='; connect-src https://vvrsmicxkakfoprihorp.supabase.co; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Randevu talebi</title>
@@ -267,6 +267,7 @@ footer img{border-radius:6px}
   $('ara').oninput=hizmetleriCiz;
 
   const portreler=salon==='nail-artist-asli-tanriverdi'?{
+  "3b9bd030-83b5-46b0-b469-9e7ac51a5e01": ["sevim","0%"],
   "6b657501-12e3-4e9e-b5f0-6e2c70b7244f": ["aleyna","20%"],
   "bba0f1ab-ea1e-4c88-910b-5f6f5e4fb5ed": [
     "yulya",
@@ -292,6 +293,7 @@ footer img{border-radius:6px}
         const img=new Image();
         img.alt=''; img.width=img.height=56;
         img.style.objectPosition='50% '+portre[1];
+        if(portre[0]==="sevim"){img.style.transformOrigin="46% 40%";img.style.transform="scale(1.65)";}
         img.onload=()=>avatar.replaceChildren(img);
         img.src='/salon/asli-tanriverdi/img/uzman-'+portre[0]+'.jpg';
       }
