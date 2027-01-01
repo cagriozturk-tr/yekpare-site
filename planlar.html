@@ -47,12 +47,117 @@ tr:last-child td { border-bottom:0; }
 nav a { margin-right:14px; }
 footer { color:var(--ikinci); font-size:14px; max-width:760px; margin:0 auto; padding:0 20px 40px; }
 
-  .planlar { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin:16px 0; }
-  .plan { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:14px; padding:18px; }
-  .plan h3 { margin:0 0 4px; font-size:19px; }
-  .plan .fiyat { font-size:30px; font-weight:800; margin:8px 0 0; letter-spacing:-.5px; }
-  .plan .fiyat small { font-size:15px; font-weight:600; color:var(--ikinci); }
-  .plan p { margin:6px 0 0; font-size:15px; color:var(--ikinci); }
+.planlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  background: var(--yuzey);
+  overflow-wrap: anywhere;
+}
+
+.plan h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.plan .fiyat {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+}
+
+.plan .fiyat small {
+  color: var(--ikinci);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.plan p {
+  margin: 6px 0 0;
+  color: var(--ikinci);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.plan .yillik {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+.plan.ucretsiz {
+  grid-column: 1 / -1;
+}
+
+.plan .kapasite {
+  margin-top: 10px;
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.farklar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding: 14px 0;
+  border-block: 1px solid var(--cizgi);
+}
+
+.farklar h4 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.farklar p {
+  margin-top: 4px;
+}
+
+.plan .gecis {
+  margin-top: 14px;
+}
+
+.plan strong {
+  color: var(--metin);
+}
+
+.plan a:focus-visible {
+  outline: 3px solid var(--marka);
+  outline-offset: 3px;
+}
+
+@media (max-width: 359px) {
+  .plan { padding: 14px; }
+  .plan .fiyat { font-size: 28px; }
+}
+
+  .cihazlar { display:grid; grid-template-columns:2.1fr 1fr; gap:22px 20px; align-items:end; margin:16px 0; }
+  .cihazlar figure { margin:0; min-width:0; }
+  .cihazlar .bilgisayar { grid-column:1/-1; }
+  .cihazlar img { display:block; width:100%; height:auto; border:7px solid #0F1F3D; border-radius:16px; background:#F3F8FF; }
+  .cihazlar .telefon img { border-radius:26px; }
+  .cihazlar figcaption { margin-top:8px; font-size:15px; color:var(--ikinci); }
+  .cihazlar figcaption strong { display:block; color:var(--metin); }
+  @media (prefers-color-scheme: dark) { .cihazlar img { border-color:#3A4A68; } }
   label { display:block; font-weight:600; margin:16px 0 6px; }
   input[type=text], input[type=tel], input[type=email], select, textarea { width:100%; font:inherit; padding:12px; border:1px solid var(--cizgi); border-radius:10px; background:var(--yuzey); color:var(--metin); }
   .secenekler { display:flex; flex-wrap:wrap; gap:8px; }
@@ -69,6 +174,17 @@ footer { color:var(--ikinci); font-size:14px; max-width:760px; margin:0 auto; pa
   .tuzak { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   [hidden] { display:none !important; }
   header p { color:#fff; }
+/* Koyu temada mevcut koyu zemin rengini kullan. */
+@media (prefers-color-scheme: dark) {
+  header,
+  header p,
+  .secenekler label.secili,
+  button {
+    color: var(--zemin);
+  }
+
+  header p { opacity: 1; }
+}
 </style>
 <!-- Microsoft Clarity (D-009, 5.12.2026): ekran kaydı ve ısı haritası; yalnız yekpare.co'de, botlarda çalışmaz. Çerez yazılmaz: consentv2 "denied" ile çerezsiz kipte çalışır (her sayfa açılışı ayrı kayıt). -->
 <script>if(location.hostname==='yekpare.co'&&!/bot|crawl|spider|externalads|externalhit|headless|lighthouse/i.test(navigator.userAgent||'')){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zo9g4p0m9f");clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'})}</script>
@@ -78,18 +194,86 @@ footer { color:var(--ikinci); font-size:14px; max-width:760px; margin:0 auto; pa
 <header><div class="kap"><h1>Salon randevu programı fiyatları</h1><p>Önce 21 gün ücretsiz deneyin, sonra size uygun planı seçin.</p></div></header>
 <main>
 <p>Kuaför ve güzellik salonları için randevu, müşteri ve kasa takibi. <a href="/randevu/">Özellikleri görün</a></p>
-<div class="kutu"><strong>21 gün ücretsiz, kart gerekmez.</strong> <a href="https://app.yekpare.xyz/?kayit=1">Hemen deneyin</a>. Ödemeyi şimdilik elle, sizinle konuşarak alıyoruz: aşağıdaki formu doldurun, sizi arayalım ve en uygun yolu (kart ya da havale) birlikte belirleyelim.</div>
+<div class="kutu"><strong>21 gün ücretsiz deneyin, kart gerekmez.</strong> Ücretli plan seçmezseniz ücretsiz planla devam edersiniz. <a href="https://app.yekpare.xyz/?kayit=1">Hemen deneyin</a></div>
 
 <h2>Planlar</h2>
 <div class="planlar">
-  <div class="plan"><h3>Tek</h3><div class="fiyat">599 ₺ <small>/ ay · KDV dahil</small></div><p>Tek kişilik işletme (yalnız siz). Yıllık 5.999 ₺ (KDV dahil).</p></div>
-  <div class="plan"><h3>Orta</h3><div class="fiyat">999 ₺ <small>/ ay · KDV dahil</small></div><p>2–5 kişilik ekip (siz dahil), tek şube. Yıllık 9.999 ₺ (KDV dahil).</p></div>
-  <div class="plan"><h3>Çok şubeli</h3><div class="fiyat">1.199 ₺ <small>/ ay · KDV dahil</small></div><p>2 şubeye kadar, bütün şubelerde toplam en çok 10 kişi (siz dahil). Yıllık 11.999 ₺ (KDV dahil).</p></div>
-  <div class="plan"><h3>Kurumsal</h3><div class="fiyat">Size özel</div><p>3 ve daha fazla şube <strong>ya da</strong> 10'dan fazla kişi. <a href="#form" onclick="var r=document.querySelector('input[name=plan][value=kurumsal]');if(r)r.checked=true;">Bize ulaşın</a>, size özel teklif hazırlayalım.</p></div>
+  <article class="plan">
+    <h3>Tek</h3>
+    <div class="fiyat">599 ₺ <small>/ ay · KDV dahil</small></div>
+    <p>Yalnızca siz</p>
+    <p class="yillik">Yıllık 5.999 ₺</p>
+  </article>
+
+  <article class="plan">
+    <h3>Orta</h3>
+    <div class="fiyat">999 ₺ <small>/ ay · KDV dahil</small></div>
+    <p>2–5 kişi (siz dahil) · 1 şube</p>
+    <p class="yillik">Yıllık 9.999 ₺</p>
+  </article>
+
+  <article class="plan">
+    <h3>Çok şubeli</h3>
+    <div class="fiyat">1.199 ₺ <small>/ ay · KDV dahil</small></div>
+    <p>Toplam en fazla 10 kişi (siz dahil) · En fazla 2 şube</p>
+    <p class="yillik">Yıllık 11.999 ₺</p>
+  </article>
+
+  <article class="plan">
+    <h3>Kurumsal</h3>
+    <div class="fiyat">Size özel</div>
+    <p>3 veya daha fazla şube ya da 10'dan fazla kişi</p>
+    <p class="yillik">
+      <a href="#form" onclick="
+        const r = document.querySelector('input[name=plan][value=kurumsal]');
+        if (r) {
+          r.checked = true;
+          r.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      ">Teklif isteyin</a>
+    </p>
+  </article>
+
+  <article class="plan ucretsiz">
+    <h3>Ücretsiz</h3>
+    <div class="fiyat">0 ₺ <small>· Süre sınırı yok</small></div>
+
+    <p class="kapasite">
+      1 kişi · 1 şube<br>
+      100 müşteri · Ayda 50 yeni randevu
+    </p>
+
+    <div class="farklar">
+      <div>
+        <h4>Ücretsiz planda açık</h4>
+        <p>Takvim, müşteri kayıtları, hizmet listesi ve kasa.</p>
+      </div>
+      <div>
+        <h4>Ücretli planlarda</h4>
+        <p>WhatsApp mesajları, online randevu, paket, stok ve prim.</p>
+      </div>
+    </div>
+
+    <p class="gecis">
+      21 günlük denemeniz bitince ücretli plan seçmezseniz
+      kendiliğinden ücretsiz plana geçersiniz.
+      <strong>Kayıtlarınız silinmez.</strong>
+    </p>
+  </article>
 </div>
 <p class="soluk">Tüm fiyatlara %20 KDV dahildir. Faturalandırma koşullarını ödeme öncesinde yazılı olarak bildiririz. Onayınız olmadan ödeme alınmaz.</p>
 
+<h2>Telefonda, tablette ve bilgisayarda</h2>
+<p>Aynı hesapla üçünde de kullanın; randevu ve kasa kayıtlarınız hepsinde aynıdır.</p>
+<div class="cihazlar">
+  <figure class="bilgisayar"><img src="/ekran/cihaz-bilgisayar-takvim.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Bilgisayarda Yekpare takvimi: üç çalışanın günlük randevuları yan yana"><figcaption><strong>Bilgisayar</strong>Ekibin günü tek takvimde</figcaption></figure>
+  <figure class="tablet"><img src="/ekran/cihaz-tablet-kasa.webp" width="820" height="1100" loading="lazy" decoding="async" alt="Tablette Yekpare kasası: günün tahsilatı, gideri, alacak ve borç"><figcaption><strong>Tablet</strong>Günün kasası</figcaption></figure>
+  <figure class="telefon"><img src="/ekran/cihaz-telefon-bugun.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Telefonda Yekpare Bugün ekranı: sıradaki randevu ve günün devamı"><figcaption><strong>Telefon</strong>Sıradaki randevu</figcaption></figure>
+</div>
+<p class="soluk">Görüntülerdeki kişiler ve tutarlar örnektir.</p>
+
 <h2>Talebinizi bırakın</h2>
+<p>Formu doldurun, sizi arayalım. Ödeme yöntemini (kart ya da havale) birlikte belirleyelim.</p>
 <form id="form" novalidate>
   <label for="ad">Adınız soyadınız</label>
   <input type="text" id="ad" autocomplete="name" maxlength="120" required>
